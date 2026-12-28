@@ -89,6 +89,21 @@ def main():
         for bad in forbidden:
             assert bad not in txt, f'Forbidden string {bad!r} in {tf.name}'
 
+    en_figures = [
+        'banner.png', 'colors.png', 'accent.png', 'type.png', 'grid.png', 'marks.png',
+        'clearance.png', 'misuse.png', 'crop.png', 'series.png', 'talk.png', 'print.png',
+        'dataviz-metrics.png', 'dataviz-icons.png', 'dataviz-dots.png', 'dataviz-composition.png',
+        'dataviz-rings.png', 'dataviz-breakdown.png', 'dataviz-trend.png', 'dataviz-range.png',
+    ]
+    en_readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    zh_readme = (ROOT / 'README.zh-CN.md').read_text(encoding='utf-8')
+    for name in en_figures:
+        fp = ROOT / 'art' / 'en' / name
+        assert fp.exists() and fp.stat().st_size > 0, f'Missing English figure art/en/{name}'
+        assert f'](art/en/{name})' in en_readme, f'English README missing art/en/{name}'
+        assert f'](art/{name})' not in en_readme, f'English README still uses Chinese figure art/{name}'
+        assert f'](art/{name})' in zh_readme, f'Chinese README missing art/{name}'
+
     print(f'PASS: KIGLAND Design System v{T["version"]} ({len(svgs)} SVGs, {len(logo_files)} zip entries, WCAG + links + privacy OK)')
 
 if __name__ == '__main__':

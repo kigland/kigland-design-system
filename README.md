@@ -6,7 +6,7 @@
 >
 > Quick downloads: [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
 
-![KIGLAND Design System Cover](art/banner.png)
+![KIGLAND Design System Cover](art/en/banner.png)
 
 ## Overview
 
@@ -28,7 +28,7 @@ Read the KIGLAND Design System at https://github.com/kigland/kigland-design-syst
 
 Presentations default to the **dark theme**. Long-form reading reports default to the **light theme**.
 
-![Contrast ratios of four text levels against canvas background](art/colors.png)
+![Contrast ratios of four text levels against canvas background](art/en/colors.png)
 *Contrast ratios of four text levels against the page canvas*
 
 | Role | Dark Theme | Light Theme | Token |
@@ -62,7 +62,7 @@ The last two hex digits of divider tokens denote alpha transparency (`14` ≈ 8%
 
 ### Magenta Restraint
 
-![Correct vs incorrect magenta usage](art/accent.png)
+![Correct vs incorrect magenta usage](art/en/accent.png)
 
 Highlight **at most one focal point per slide**, keeping total magenta area **below 8%** of the slide.
 
@@ -70,7 +70,7 @@ Highlight **at most one focal point per slide**, keeping total magenta area **be
 
 Use [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) for Chinese copy and [Outfit](https://fonts.google.com/specimen/Outfit) for Latin text and numerals. Both are SIL OFL open-source typefaces free for commercial use. Chinese presentation headings may use Bold (`700`) as the maximum weight; body copy uses Regular (`400`).
 
-![Noto Sans SC and Outfit specimen](art/type.png)
+![Noto Sans SC and Outfit specimen](art/en/type.png)
 
 | Scenario | Headings | Body | Captions / Footnotes |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ When scaling a `1920 × 1080 px` design canvas onto a `960 × 540 pt` slide, `2 
 
 Reading decks use a **12-column grid** with `24 px` gutters, `120 px` left/right margins, `96 px` top margin, and `64 px` bottom margin.
 
-![12-column presentation grid](art/grid.png)
+![12-column presentation grid](art/en/grid.png)
 
 - **Reading Deck**: body line-height `1.6×`; `12 px` between image and caption; `24 px` within a content group; at least `48 px` between distinct groups.
 - **Long-Form Web**: cap body measure at `680 px`, line-height `1.65×`.
@@ -99,7 +99,7 @@ Use rounded corners only where physical craft or explicit UI layout requires the
 
 ## Brand Marks
 
-![KIGLAND brand marks overview](art/marks.png)
+![KIGLAND brand marks overview](art/en/marks.png)
 
 The mask icon mark and `偶域 KIGLAND` wordmark are registered trademarks. The `OPENDOLL` (`开源人形`) corporate mark is owned by **Suzhou Opendoll Tech Co., Ltd.**.
 
@@ -134,13 +134,13 @@ Maintain clear space around every mark equal to at least **1/4 of the mark's hei
 
 On screen, recommended minimum widths are **`40 px`** for standalone icon marks, **`144 px`** for horizontal lockups and corporate signatures, and **`160 px`** for product lockups.
 
-![Brand mark clear space and minimum width](art/clearance.png)
+![Brand mark clear space and minimum width](art/en/clearance.png)
 
 Always scale marks proportionally and preserve the **`0.5` back-mask opacity** on standard layered files. Inspect the dual-layer mask silhouette, circular eye cutout, and star cutout at final output size, and print [`logos/KIGLAND-print-test.pdf`](logos/KIGLAND-print-test.pdf) at 100% scale before mass production. For single-color processes that do not support transparency (silkscreen, foil stamping, embroidery, laser engraving, rubber stamps), use the zero-opacity solid monochrome SVGs (`logo-mark-mono-black.svg` / `logo-mark-mono-white.svg`); contact `service@kig.land` if a monochrome lockup is required.
 
 ### Mark Misuse
 
-![Brand mark misuse examples](art/misuse.png)
+![Brand mark misuse examples](art/en/misuse.png)
 
 Do not stretch marks, change brand colors, or add drop shadows. Over busy photography, move the mark onto a clean solid area.
 
@@ -152,7 +152,7 @@ Crop landscape, portrait, and square frames individually. Following portrait rul
 
 The cover and left crop below intentionally trim the tips of Remi's cat ears slightly so the face commands more of the frame and draws immediate focus to the eyes and expression. Keep the ear silhouette clear and hair accessories intact. Product pages may use tight facial close-ups; deck covers and card backs may combine cutouts with circular backdrops.
 
-![Portrait cropping rules for landscape, portrait, and square frames](art/crop.png)
+![Portrait cropping rules for landscape, portrait, and square frames](art/en/crop.png)
 
 Never place text, logos, or graphic ornaments over the face. Anchor titles and marks in clean negative space; separate photo and typography when backgrounds are busy. Photos may bleed to page edges — rely on alignment and whitespace rather than heavy borders.
 
@@ -160,7 +160,7 @@ Never place text, logos, or graphic ornaments over the face. Anchor titles and m
 
 ### Chart Palette
 
-![Chart series colors in dark and light themes](art/series.png)
+![Chart series colors in dark and light themes](art/en/series.png)
 
 Use **at most three data colors per chart**. When categories exceed three, fold minor items into "Other" or split into small multiples. Keep colors, line styles, and point markers consistent for the same series across charts. Use `chart.focus` for emphasized lines, `accent.fill` for emphasized bars, and `accent.text` for callout labels. Reserve `chart.axis` strictly for axis lines — render tick labels in `text.primary` or `text.muted`. Start bar charts at zero and verify series remain distinguishable in grayscale print.
 
@@ -178,35 +178,35 @@ Select templates by the analytical question, or design custom views following th
 
 - **What are the values across groups?** — Side-by-side KPI metrics
 
-![Side-by-side KPI metrics](art/dataviz-metrics.png)
+![Side-by-side KPI metrics](art/en/dataviz-metrics.png)
 
 - **How many items belong to each category?** — Unit / icon matrix
 
-![Unit icon matrix](art/dataviz-icons.png)
+![Unit icon matrix](art/en/dataviz-icons.png)
 
 - **How far apart are the options?** — Dot plot
 
-![Dot plot](art/dataviz-dots.png)
+![Dot plot](art/en/dataviz-dots.png)
 
 - **How do totals and composition differ?** — Stacked horizontal bars
 
-![Stacked bar chart](art/dataviz-composition.png)
+![Stacked bar chart](art/en/dataviz-composition.png)
 
 - **What share does one factor hold in each group?** — Small-multiple donut charts
 
-![Small-multiple donut charts](art/dataviz-rings.png)
+![Small-multiple donut charts](art/en/dataviz-rings.png)
 
 - **How to show share alongside detail?** — Donut paired with bars or breakdown table
 
-![Donut with breakdown](art/dataviz-breakdown.png)
+![Donut with breakdown](art/en/dataviz-breakdown.png)
 
 - **How do values evolve over time?** — Line chart
 
-![Line chart](art/dataviz-trend.png)
+![Line chart](art/en/dataviz-trend.png)
 
 - **What are the lower and upper bounds per group?** — Range / dumbbell chart
 
-![Range comparison chart](art/dataviz-range.png)
+![Range comparison chart](art/en/dataviz-range.png)
 
 ### Tables
 
@@ -216,7 +216,7 @@ Left-align text, right-align numbers, and align decimals along the decimal point
 
 ### Live Presentations
 
-![Projection slide example with Remi](art/talk.png)
+![Projection slide example with Remi](art/en/talk.png)
 *Live projection example (`38 pt` heading, `22 pt` body) featuring official character Remi on stage.*
 
 - Dedicate each slide to **one key takeaway**; leave detail for spoken narration. Keep key numbers and units at least as large as body text; citations may use `14 pt`.
@@ -226,7 +226,7 @@ Left-align text, right-align numbers, and align decimals along the decimal point
 
 ### Print Production
 
-![Print bleed, trim, and safe margin diagram](art/print.png)
+![Print bleed, trim, and safe margin diagram](art/en/print.png)
 
 - **Bleed** extends artwork beyond the trim line (typically `2–3 mm` per side). Keep text and logos at least `4 mm` inside the trim edge, deferring to your print vendor's exact die-line.
 - Confirm bleed, ICC color profile, and file format before prepress export; inspect final dimensions, image DPI, and font embedding/outlining after export.
@@ -273,5 +273,5 @@ Offline single-file HTML snapshots are attached to each [GitHub Release](https:/
 
 ### Changelog
 
-- **`v1.0.1` (`2026-12-28`)**: Unified black and white icon mark geometry (`512 × 466`), added zero-opacity solid monochrome icon SVGs (`logo-mark-mono-black.svg`, `logo-mark-mono-white.svg`) and light-background product lockup (`logo-lockup-dark.svg`), rebuilt single-page A4 print proof (`KIGLAND-print-test.pdf`), added W3C DTCG and Tailwind CSS v4 token presets, switched default GitHub `README.md` to English with `README.zh-CN.md`, fixed the `Noto Sans SC` URL encoding in Feishu, tightened Feishu public comment permissions, and added GitHub Actions CI verification.
+- **`v1.0.1` (`2026-12-28`)**: Unified black and white icon mark geometry (`512 × 466`), added zero-opacity solid monochrome icon SVGs (`logo-mark-mono-black.svg`, `logo-mark-mono-white.svg`) and light-background product lockup (`logo-lockup-dark.svg`), rebuilt single-page A4 print proof (`KIGLAND-print-test.pdf`), added W3C DTCG and Tailwind CSS v4 token presets, switched default GitHub `README.md` to English with `README.zh-CN.md`, added English-labeled figures under `art/en/` for the English README, fixed the `Noto Sans SC` URL encoding in Feishu, tightened Feishu public comment permissions, and added GitHub Actions CI verification.
 - **`v1.0.0` (`2026-12-28`)**: First public release. Established public repository, CC BY 4.0 + trademark licensing, legal entity attribution, portrait privacy cleanup, standardized SVG parameters, transparent white `OPENDOLL-white.svg`, and sanitized public design tokens.
