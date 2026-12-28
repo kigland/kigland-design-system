@@ -1,0 +1,606 @@
+{
+  "name": "KIGLAND 设计系统",
+  "version": "1.0.0",
+  "released": "2026-12-28",
+  "guide": "https://github.com/kigland/kigland-design-system",
+  "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
+  "repository": "https://github.com/kigland/kigland-design-system",
+  "writingGuide": "https://github.com/kigland/kigland-writing",
+  "website": "https://www.kig.land",
+  "contact": "service@kig.land",
+  "brand": {
+    "nameCn": "偶域",
+    "nameEn": "KIGLAND",
+    "fullName": "偶域 KIGLAND",
+    "operatorCn": "苏州开源人形科技有限公司",
+    "operatorEn": "OPENDOLL",
+    "founded": 2024,
+    "missionCn": "重现角色，成就愉悦。",
+    "missionEn": "Recreate. Deliver delight.",
+    "mascot": "Remi"
+  },
+  "license": {
+    "docsAndTokens": "CC-BY-4.0",
+    "docsAndTokensUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "marksAndTrademarks": "All rights reserved",
+    "trademarkNote": "面具图形标、「偶域 KIGLAND」字样及开源人形 OPENDOLL 标识归苏州开源人形科技有限公司所有，仅限按本规范在授权场景内使用。"
+  },
+  "usage": "本指南面向 KIGLAND 团队及外部合作方、媒体、设计与印前伙伴，用于统一品牌视觉、演示稿、报告、图表与印刷品。当前范围不含软件 UI 交互组件。先按阅读、投影或印刷场景选版式，再选配色、字号和间距。用 Agent 重排报告时，提供公开仓库链接、原稿和阅读场景，保留原有数据、单位、统计口径、来源和结论。演示封面默认用独立图形标。重绘图表可参考 charts.patterns，按读者的问题选图。",
+  "colorSpace": "sRGB",
+  "encoding": [
+    "#RRGGBB",
+    "#RRGGBBAA"
+  ],
+  "themes": {
+    "dark": {
+      "bg.canvas": "#08080A",
+      "bg.surface": "#101014",
+      "bg.inset": "#17171C",
+      "text.primary": "#FAFAFA",
+      "text.secondary": "#B6B6C1",
+      "text.muted": "#9494A2",
+      "accent.fill": "#E0106A",
+      "accent.onFill": "#FFFFFF",
+      "accent.text": "#FF6FA5",
+      "accent.soft": "#361223",
+      "line.subtle": "#FFFFFF14",
+      "chart.grid": "#FFFFFF0F",
+      "chart.axis": "#82828E",
+      "chart.focus": "#FF6FA5",
+      "chart.base": "#B6B6C1",
+      "state.success.text": "#76E2AB",
+      "state.success.bg": "#103127",
+      "state.warning.text": "#FFD183",
+      "state.warning.bg": "#3B2911",
+      "state.error.text": "#FF9D96",
+      "state.error.bg": "#40191B",
+      "state.info.text": "#92C8FF",
+      "state.info.bg": "#132D49",
+      "chart.primary": "#FAFAFA"
+    },
+    "light": {
+      "bg.canvas": "#F2F2F4",
+      "bg.surface": "#FFFFFF",
+      "bg.inset": "#E4E4E9",
+      "text.primary": "#0B0B0F",
+      "text.secondary": "#55555F",
+      "text.muted": "#62626C",
+      "accent.fill": "#E0106A",
+      "accent.onFill": "#FFFFFF",
+      "accent.text": "#A50B4D",
+      "accent.soft": "#FBE4EE",
+      "line.subtle": "#0B0B0F14",
+      "chart.grid": "#0B0B0F0F",
+      "chart.axis": "#777781",
+      "chart.focus": "#E0106A",
+      "chart.base": "#55555F",
+      "state.success.text": "#12643F",
+      "state.success.bg": "#E2F6E9",
+      "state.warning.text": "#794200",
+      "state.warning.bg": "#FFF0CE",
+      "state.error.text": "#9D202A",
+      "state.error.bg": "#FEE7E7",
+      "state.info.text": "#17558F",
+      "state.info.bg": "#E5F2FF",
+      "chart.primary": "#0B0B0F"
+    }
+  },
+  "roles": {
+    "bg.canvas": "页面背景",
+    "bg.surface": "内容区背景",
+    "bg.inset": "表头或内嵌区域",
+    "text.primary": "标题与正文",
+    "text.secondary": "辅助文字",
+    "text.muted": "注释与来源",
+    "accent.fill": "品牌色块、强调柱和强调条段",
+    "accent.onFill": "品红色块上的文字",
+    "accent.text": "强调文字和带下划线的行内链接",
+    "accent.soft": "浅色强调底，搭配正文或强调文字",
+    "line.subtle": "装饰分隔线（末两位十六进制 14 约 8% 透明度）",
+    "chart.grid": "图表辅助网格（末两位十六进制 0F 约 6% 透明度）",
+    "chart.axis": "坐标轴线（图形对比度 ≥ 3:1；坐标轴刻度与标签文字请改用 text.primary、text.secondary 或 text.muted）",
+    "chart.focus": "强调折线、数据点等图形。小字用 accent.text。",
+    "chart.base": "对照数据，配合虚线使用",
+    "state.success.text": "成功提示文字",
+    "state.success.bg": "成功提示背景",
+    "state.warning.text": "警告文字",
+    "state.warning.bg": "警告背景",
+    "state.error.text": "错误提示文字",
+    "state.error.bg": "错误提示背景",
+    "state.info.text": "说明文字",
+    "state.info.bg": "说明背景",
+    "chart.primary": "主要数据，用于未强调的数据组"
+  },
+  "contrast": {
+    "normalTextMin": 4.5,
+    "essentialGraphicsMin": 3,
+    "rules": [
+      "品红色块用 accent.fill，色块上的白字用 accent.onFill。",
+      "在页面背景上强调文字时用 accent.text。",
+      "状态文字与同名背景配对。图表用标签、点形或线型区分系列。",
+      "图表文字默认用 text.primary，重点数字用 accent.text，品红色块上的数字用 accent.onFill。照片上叠字时核对实际背景。",
+      "装饰线和辅助网格不单独用于区分数据。状态提示写明结果或原因。"
+    ]
+  },
+  "typography": {
+    "cn": "Noto Sans SC",
+    "latin": "Outfit",
+    "digits": "Outfit",
+    "office": {
+      "fontSources": {
+        "cn": "https://fonts.google.com/noto/specimen/Noto+Sans+SC",
+        "latin": "https://fonts.google.com/specimen/Outfit"
+      },
+      "whenUnavailable": {
+        "windows": {
+          "cn": "Microsoft YaHei",
+          "latin": "Arial"
+        },
+        "macOS": {
+          "cn": "PingFang SC",
+          "latin": "Arial"
+        }
+      },
+      "checks": [
+        "优先安装或嵌入原字体。使用替代字体时，检查标题换行、表格数字和文字溢出。",
+        "在播放设备上逐页检查。保留可编辑文件，另存 PDF 备用。"
+      ]
+    },
+    "license": "SIL Open Font License 1.1"
+  },
+  "scenes": {
+    "presentation": {
+      "label": "阅读用演示稿（PDF）",
+      "theme": "dark",
+      "canvasPx": [
+        1920,
+        1080
+      ],
+      "marginPx": {
+        "x": 120,
+        "top": 96,
+        "bottom": 64
+      },
+      "columns": 12,
+      "gutterPx": 24,
+      "contentWidthPx": 1680,
+      "measurePx": 680,
+      "gapPx": [
+        4,
+        12,
+        24,
+        48,
+        80,
+        128
+      ],
+      "fontSizePx": {
+        "display": 160,
+        "statement": 112,
+        "h1": 80,
+        "h2": 56,
+        "lead": 40,
+        "body": 28,
+        "label": 24,
+        "small": 20
+      },
+      "lineHeight": {
+        "display": 0.94,
+        "tight": 1.1,
+        "snug": 1.25,
+        "body": 1.6
+      },
+      "trackingEm": {
+        "label": 0.12,
+        "cn": 0.02
+      },
+      "maxCjkWeight": 700,
+      "exampleWeight": {
+        "title": 700,
+        "body": 400
+      },
+      "maxAccentAreaPercent": 8,
+      "spacingExamplePx": {
+        "imageToCaption": 12,
+        "withinGroup": 24,
+        "betweenGroupsMin": 48
+      }
+    },
+    "projection": {
+      "label": "现场投影 PPT",
+      "theme": "dark",
+      "fontSizePt": {
+        "titleRange": [
+          36,
+          40
+        ],
+        "bodyRange": [
+          20,
+          24
+        ],
+        "note": 14
+      },
+      "check": "在播放设备上检查缺字和换行。最后一排应能读清标题、正文、关键数字和单位。",
+      "pageSizePt": [
+        960,
+        540
+      ],
+      "aspectRatio": "16:9",
+      "essentialLabelMinPt": 20,
+      "noteUse": "仅用于不影响理解的来源等补充信息。详细说明放在讲者备注或讲义。",
+      "fitOrder": [
+        "精简文字",
+        "调整图文比例",
+        "拆页"
+      ],
+      "autoShrink": false,
+      "designPxPerPt": 2,
+      "scaleNote": "1920 × 1080 px 设计稿等比铺满 960 × 540 pt 幻灯片时，2 px 对应 1 pt。",
+      "example": {
+        "required": false,
+        "layout": "左侧一个问题、一句回答，右侧用实拍照片说明。可把细节留给讲者。"
+      }
+    },
+    "report": {
+      "label": "长文网页与屏幕报告",
+      "theme": "light",
+      "titlePx": 32,
+      "subheadingPx": 22,
+      "bodyPx": 17,
+      "footnotePx": 14,
+      "leading": 1.65,
+      "measurePx": 680
+    },
+    "print": {
+      "label": "A4 报告",
+      "theme": "light",
+      "format": "A4",
+      "marginMm": 18,
+      "bodyPt": 11,
+      "notePt": 9,
+      "h1Pt": 22,
+      "h2Pt": 15,
+      "headingWeight": 700,
+      "bodyWeight": 400,
+      "h1LineHeightPt": 29,
+      "h2LineHeightPt": 21,
+      "bodyLineHeightPt": 17,
+      "paragraphAfterPt": 6,
+      "noteLineHeightPt": 14,
+      "headingBeforePt": 16,
+      "headingAfterPt": 6,
+      "captionPt": 9,
+      "keepHeadingWithNext": true,
+      "keepCaptionWithFigure": true,
+      "paperBackground": "unprinted",
+      "repeatTableHeader": true,
+      "textMarginXMm": 28,
+      "marginUse": "textMarginXMm 用于正文左右边距，表格和图片可放宽到 marginMm。上下边距用 marginMm。"
+    }
+  },
+  "marks": {
+    "bundle": "KIGLAND-logos.zip",
+    "assetRoot": "logos/",
+    "pathRule": "解压 bundle 后，在 assetRoot 下按文件名查找标志。根据标志所在区域的实际底色选版本。",
+    "default": "standalone",
+    "onDark": "logo-mark-white.svg",
+    "onLight": "logo-mark-black.svg",
+    "standalone": {
+      "onDark": "logo-mark-white.svg",
+      "onLight": "logo-mark-black.svg",
+      "squareOnDark": "logo-mark.svg",
+      "pngOnDark": "logo-icon-white.png"
+    },
+    "card": "KIGLAND-card-dark.svg",
+    "leaflet": "KIGLAND-fold-white.svg",
+    "cardBackground": "light",
+    "leafletBackground": "dark",
+    "product": {
+      "onDark": "logo-lockup.svg",
+      "onDarkPng": "logo-full-white.png",
+      "onLight": "logo-icon-dark.png",
+      "onLightKind": "深棕色图形标",
+      "onDarkKind": "KIG.LAND 组合标"
+    },
+    "company": {
+      "onLight": "OPENDOLL-ink.svg",
+      "onLightWithPlate": "OPENDOLL-ink-on-paper.svg",
+      "onDark": "OPENDOLL-white.svg",
+      "onDarkWithPlate": "OPENDOLL-reverse-on-black.svg"
+    },
+    "svgSpec": {
+      "outlinedText": true,
+      "ink": "#0B0B0F",
+      "white": "#FFFFFF",
+      "paperPlate": "#F2F2F4",
+      "darkPlate": "#08080A",
+      "backLayerOpacity": 0.5
+    },
+    "sizing": {
+      "clearSpaceHeightRatio": 0.25,
+      "measure": "标志整体高度为 H，四边各留至少 H/4。网页宽度按实际显示的 CSS 像素计，印刷尺寸单独打样。",
+      "minScreenWidthPx": {
+        "standalone": 40,
+        "card": 144,
+        "leaflet": 144,
+        "productLockup": 160,
+        "productIcon": 40,
+        "company": 144
+      }
+    },
+    "handling": "保持原有比例和透明度。照片背景杂乱时移到纯色区。品牌和公司同时出现时，品牌图形标放在主视觉区，公司署名单独放在页脚。",
+    "monoPrintNote": "丝印、烫金、刺绣、激光雕刻等不支持半透明的单色工艺，请联系 service@kig.land 确认单色线稿或打样效果。",
+    "misuse": [
+      "拉伸",
+      "更换颜色",
+      "添加投影",
+      "压在杂乱的照片上"
+    ]
+  },
+  "sourcePolicy": {
+    "newWork": "本规范覆盖的场景优先读取同版 JSON。规范中的数值用作排版起点，按实际输出复核。",
+    "existingWork": "已定稿的项目或合作物料可沿用既有版式；若文字对比度不足，按当前主题更换文字颜色。"
+  },
+  "charts": {
+    "series": [
+      {
+        "role": "chart.focus",
+        "label": "强调数据",
+        "line": "solid",
+        "marker": "circle",
+        "markerFill": "solid"
+      },
+      {
+        "role": "chart.primary",
+        "label": "主要数据",
+        "line": "solid",
+        "marker": "circle",
+        "markerFill": "open"
+      },
+      {
+        "role": "chart.base",
+        "label": "对照数据",
+        "line": "dashed",
+        "marker": "square"
+      }
+    ],
+    "label": "text.primary",
+    "barBaseline": 0,
+    "stackSeparator": "use actual chart background",
+    "rules": [
+      "图表底板、柱条和色块用直角，半径为 0。",
+      "每张图最多用三种数据色，同组数据跨图保持配色、点形和线型一致。",
+      "重点折线用 chart.focus，实心强调条用 accent.fill，强调文字用 accent.text。",
+      "条形从零起画。黑白输出时，核对组名、线型和标记是否可辨。",
+      "分类超过 3 组时，合并次要项为「其他」或拆分为多张并列小图。"
+    ],
+    "table": {
+      "textAlign": "left",
+      "numericAlign": "right",
+      "decimalAlign": true,
+      "sharedUnits": "columnHeader",
+      "repeatHeader": true,
+      "missingValue": "—",
+      "missingMeaning": "缺失值用破折号，表下注明含义。数值为零时写 0。"
+    },
+    "anatomy": {
+      "required": false,
+      "header": "标题可放左上，单位可放右上。",
+      "body": "可通栏或分栏，用留白和细线分组。",
+      "footnote": "需要解释估算依据时，可在图下注明方法。"
+    },
+    "patterns": [
+      {
+        "id": "kpi-card",
+        "label": "并列指标",
+        "useWhen": "比较同一指标在不同组的数值",
+        "focusRule": "可用等宽分栏突出一个数值。",
+        "annotations": "可补充比较基准或所占比例。",
+        "required": false,
+        "exampleImage": "dataviz-metrics.png"
+      },
+      {
+        "id": "pictogram-array",
+        "label": "图标阵列",
+        "useWhen": "对象不多，想数清各类有几件，或区分可用、借出等状态。",
+        "focusRule": "可用一个图标代表一个对象，按类别排列，用颜色和图标细节区分类别。",
+        "annotations": "可在旁边列出各类名称和件数，注明一个图标代表的数量。",
+        "required": false,
+        "exampleImage": "dataviz-icons.png"
+      },
+      {
+        "id": "unit-grid",
+        "label": "点阵图",
+        "useWhen": "想看不同方案、假设或情景下的数量差距。",
+        "focusRule": "可让各组共用相同的行列数和每点代表的数量，用实心点表示数值。",
+        "annotations": "可在上方标总量，下方列各方案条件。不能整点表示时可改用条形图。",
+        "required": false,
+        "exampleImage": "dataviz-dots.png"
+      },
+      {
+        "id": "stacked-bar",
+        "label": "堆叠条形图",
+        "useWhen": "比较各组的总量和构成",
+        "focusRule": "可用品红标出关注的部分。",
+        "annotations": "总量可在右侧对齐，窄段数值可移到图外。",
+        "required": false,
+        "exampleImage": "dataviz-composition.png"
+      },
+      {
+        "id": "small-multiple-donuts",
+        "label": "并列环形图",
+        "useWhen": "多组数据既要看总量，又要比较某一类的占比。",
+        "focusRule": "可并排放置等大的圆环，弧长表示占比，环心写各组总量。",
+        "annotations": "组名和占比可放在下方。需要精确比较接近的比例时，也可用对齐的条形图。",
+        "required": false,
+        "exampleImage": "dataviz-rings.png"
+      },
+      {
+        "id": "donut-breakdown",
+        "label": "环形图配条形图或明细表",
+        "useWhen": "先看一个重点占比，再查同一总体下各项的人数、份额或计算明细。",
+        "focusRule": "可在环心突出占比，旁边用条形对比各项。若要解释总量来源，环心可写合计，旁边列出分项与小计。",
+        "annotations": "可以在明细表内嵌条形图。只需要结论时可省略明细。",
+        "required": false,
+        "exampleImage": "dataviz-breakdown.png"
+      },
+      {
+        "id": "trend-line",
+        "label": "折线图",
+        "useWhen": "观察随时间的变化",
+        "focusRule": "可用实线和虚线区分两组数据。",
+        "annotations": "可在折线末端直接标组名。",
+        "required": false,
+        "exampleImage": "dataviz-trend.png"
+      },
+      {
+        "id": "range-compare",
+        "label": "区间对比图",
+        "useWhen": "比较多组数据的上下限",
+        "focusRule": "可突出需要关注的一组。",
+        "annotations": "可用空心点和实心点表示下限和上限，右侧列出范围。",
+        "required": false,
+        "exampleImage": "dataviz-range.png"
+      }
+    ],
+    "patternPolicy": {
+      "required": false,
+      "allowOtherFormats": true,
+      "exampleData": "示意数据均为虚构，使用时替换为自己的数据。",
+      "selection": "先想读者要比较什么，再按 useWhen 选图。可使用其他形式，示例版式和估算方法说明均可选。"
+    }
+  },
+  "composition": {
+    "defaultBrandMark": "standalone",
+    "image": "优先选用真人佩戴头壳的实拍照片。演示保留现场环境和光影，商品主图可以抠图。",
+    "framing": "横版、竖版和方形分别裁切。眼睛放在画面上方约三分之一处，人物占画面约七成。景别越近，头顶留白越少。",
+    "grouping": "用留白和对齐分组，照片可延伸至版边。",
+    "character": "Remi 是 KIGLAND 的官方代表角色，人物示例以新版造型为准。外部媒体或合作方如需官方实拍图库，请联系 service@kig.land。",
+    "cropping": {
+      "keepWhole": [
+        "面部",
+        "发饰"
+      ],
+      "exception": "商品页可用脸部特写。",
+      "portraitRatio": {
+        "eyesFromTop": "1/3",
+        "subjectFill": "约 70%",
+        "headroom": "随景别收紧"
+      },
+      "mayCropEarTips": true,
+      "portrait": "为突出人物，可略裁耳尖，保留清晰可辨的猫耳轮廓和发饰。"
+    },
+    "faceOverlay": {
+      "allowed": false,
+      "appliesTo": [
+        "文字",
+        "标志",
+        "装饰"
+      ],
+      "placement": "标题和标志放在留白处，背景杂乱时分开排图和文字。"
+    },
+    "cutout": {
+      "presentation": false,
+      "productMainImage": true,
+      "exception": {
+        "layout": "抠图加圆盘",
+        "appliesTo": [
+          "演示封面",
+          "名片背面"
+        ],
+        "mayCropEarTips": true
+      }
+    },
+    "corners": {
+      "defaultRadiusPx": 0,
+      "square": [
+        "图表底板",
+        "柱形和条形",
+        "表格",
+        "色块",
+        "正文配图"
+      ],
+      "exceptions": {
+        "printedCardRadiusMm": 4.9,
+        "productPage": "沿用已定稿的胶囊标签。"
+      },
+      "note": "按物料的裁切或既有组件规范使用圆角。保留标志原形、圆形数据点和人像圆盘。"
+    }
+  },
+  "prepress": {
+    "proof": "logos/KIGLAND-print-test.pdf",
+    "calibrationMm": 50,
+    "minimumPrintWidthMm": null,
+    "confirmWithPrinter": [
+      "成品尺寸",
+      "出血和裁切安全距离",
+      "色彩配置文件",
+      "图片有效分辨率",
+      "PDF 规格"
+    ],
+    "preflight": [
+      "字体嵌入",
+      "图片链接",
+      "文字溢出",
+      "成品尺寸和出血"
+    ],
+    "proofOnStock": [
+      "品牌品红",
+      "深色层次",
+      "面具的半透明后层、圆孔和星形镂空",
+      "小字"
+    ],
+    "colorReference": "按纸张和工艺保留签样。屏幕 sRGB 色值不能直接作为通用 CMYK 标准。",
+    "cmyk": null,
+    "pantone": null,
+    "printRules": {
+      "bleedMmPerSide": [
+        2,
+        3
+      ],
+      "safeDistanceMm": 4,
+      "qrCode": "导出后扫码验证。",
+      "precedence": "印厂另有要求时，以印厂要求为准。",
+      "cardAndLeafletBleedMmPerSide": 3
+    }
+  },
+  "delivery": {
+    "note": "电商商品页与展会背板两行仅作参考示例；实际尺寸、色彩配置和导出规格以合作方或搭建方图纸为准。",
+    "items": [
+      {
+        "name": "名片",
+        "size": "90 × 54 mm，圆角 R4.9 mm",
+        "bleed": "每边 3 mm",
+        "file": "CMYK（默认 Coated FOGRA39，以印厂为准）；矢量 PDF 含裁切框和出血框"
+      },
+      {
+        "name": "折页",
+        "size": "展开 285 × 210 mm，四栏各 71.25 mm",
+        "bleed": "每边 3 mm",
+        "file": "CMYK（按印厂指定配置）；优先矢量 PDF，位图交付用 300 dpi"
+      },
+      {
+        "name": "演示稿",
+        "size": "1920 × 1080 px",
+        "bleed": "—",
+        "file": "sRGB；PDF 每页 960 × 540 pt，导出图 2560 × 1440 JPG"
+      },
+      {
+        "name": "电商商品页（参考）",
+        "size": "画布宽 1440 px，主图 1440 × 1440 px",
+        "bleed": "—",
+        "file": "sRGB；正文不小于 42 px，左右各留 64 px"
+      },
+      {
+        "name": "展会背板（参考）",
+        "size": "按搭建方图纸确定",
+        "bleed": "按搭建方要求",
+        "file": "sRGB；按视距导出 70–150 dpi"
+      }
+    ],
+    "notes": [
+      "名片和折页每边出血 3 mm。送印 PDF 中的文字、标志和二维码转为矢量路径。二维码用浅底，导出后扫码验证。",
+      "印刷品按印厂要求嵌入 CMYK 色彩配置（如 Coated FOGRA39 或 Japan Color 2001 Coated）。屏幕物料用 sRGB。照片用实拍，不用 AI 生成或重绘。",
+      "折页三道折痕距左裁边 71.25、142.5、213.75 mm。商品主图可抠图，由修图软件完成。"
+    ]
+  }
+}

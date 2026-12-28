@@ -1,0 +1,62 @@
+/* KIGLAND Design System v1.0.0 (2026-12-28)
+ * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+ * Source: https://github.com/kigland/kigland-design-system
+ */
+
+:root,
+[data-theme="light"] {
+  --kig-bg-canvas: #F2F2F4;
+  --kig-bg-surface: #FFFFFF;
+  --kig-bg-inset: #E4E4E9;
+  --kig-text-primary: #0B0B0F;
+  --kig-text-secondary: #55555F;
+  --kig-text-muted: #62626C;
+  --kig-accent-fill: #E0106A;
+  --kig-accent-onFill: #FFFFFF;
+  --kig-accent-text: #A50B4D;
+  --kig-accent-soft: #FBE4EE;
+  --kig-line-subtle: #0B0B0F14;
+  --kig-chart-grid: #0B0B0F0F;
+  --kig-chart-axis: #777781;
+  --kig-chart-focus: #E0106A;
+  --kig-chart-base: #55555F;
+  --kig-state-success-text: #12643F;
+  --kig-state-success-bg: #E2F6E9;
+  --kig-state-warning-text: #794200;
+  --kig-state-warning-bg: #FFF0CE;
+  --kig-state-error-text: #9D202A;
+  --kig-state-error-bg: #FEE7E7;
+  --kig-state-info-text: #17558F;
+  --kig-state-info-bg: #E5F2FF;
+  --kig-chart-primary: #0B0B0F;
+  --kig-font-cn: "Noto Sans SC", sans-serif;
+  --kig-font-latin: "Outfit", sans-serif;
+  --kig-radius-default: 0px;
+}
+
+[data-theme="dark"] {
+  --kig-bg-canvas: #08080A;
+  --kig-bg-surface: #101014;
+  --kig-bg-inset: #17171C;
+  --kig-text-primary: #FAFAFA;
+  --kig-text-secondary: #B6B6C1;
+  --kig-text-muted: #9494A2;
+  --kig-accent-fill: #E0106A;
+  --kig-accent-onFill: #FFFFFF;
+  --kig-accent-text: #FF6FA5;
+  --kig-accent-soft: #361223;
+  --kig-line-subtle: #FFFFFF14;
+  --kig-chart-grid: #FFFFFF0F;
+  --kig-chart-axis: #82828E;
+  --kig-chart-focus: #FF6FA5;
+  --kig-chart-base: #B6B6C1;
+  --kig-state-success-text: #76E2AB;
+  --kig-state-success-bg: #103127;
+  --kig-state-warning-text: #FFD183;
+  --kig-state-warning-bg: #3B2911;
+  --kig-state-error-text: #FF9D96;
+  --kig-state-error-bg: #40191B;
+  --kig-state-info-text: #92C8FF;
+  --kig-state-info-bg: #132D49;
+  --kig-chart-primary: #FAFAFA;
+}
