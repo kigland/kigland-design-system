@@ -1,28 +1,51 @@
 # KIGLAND Design System
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> Version `v1.0.1` · Released `2026-12-28` · Public visual identity, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+> Version `v1.1.0` · Released `2026-12-28` · Official public visual identity, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 >
 > Quick downloads: [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
 
 ![KIGLAND Design System Cover](art/en/banner.png)
 
-## Overview
+## Overview & Quick Start
 
 | Topic | Details |
 | --- | --- |
-| **Purpose** | Official public visual and production guide for KIGLAND (`偶域 KIGLAND`), built for external partners, media, designers, and prepress vendors. Covers themes, color, typography, brand marks, photography, presentations, data visualization, and print delivery. |
-| **Scope** | Covers **presentations, reports, charts, brand marks, and print collateral**. Software UI / interactive UX components are out of scope for v1. |
+| **Purpose** | Official public visual and production guide for KIGLAND (`偶域 KIGLAND`), built for external partners, media, designers, frontend engineers, and prepress vendors. |
+| **Scope** | Covers **presentations, reports, charts, brand marks, photography, and print collateral**. Software UX / interactive component libraries are out of scope for `v1.x`. |
 | **Brand Naming** | Write `KIGLAND` in all caps in English (never `Kigland`). In Chinese copy, write the full name `偶域 KIGLAND` on first mention, then `KIGLAND`. |
-| **AI / Agent Usage** | Send this repository URL (`https://github.com/kigland/kigland-design-system`), your source draft, and the prompt below to any coding or design agent. No Feishu permissions are needed to read tokens or assets. |
 | **Writing Standard** | Follow [KIGLAND Writing Guide (`kigland-writing`)](https://github.com/kigland/kigland-writing) for Chinese copy. External readers and agents should treat this GitHub repository as the canonical public mirror (synced with the [Feishu primary doc](https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd)). Specific partner or print-shop specifications take precedence when explicitly provided. |
 
-### AI / Agent Prompt
+### Quick Start by Role
+
+- **Designers & Media**: Download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (18 outlined SVGs + 2 PNGs + 2-page A4 print proof) and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit).
+- **Frontend Developers**: Import the complete CSS variables (colors, scrims, type scale, spacing, measure) and optional Tailwind CSS v4 `@theme` preset:
+
+```css
+@import "./tokens/kigland.tokens.css";
+@import "./tokens/kigland.tailwind.css"; /* optional: Tailwind CSS v4 */
+```
+
+```html
+<html lang="en" data-theme="light"> <!-- or data-theme="dark" for decks/hero surfaces -->
+```
+
+- **Style Dictionary / Figma Tokens Studio**: Import [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) (W3C DTCG format with primitive & semantic tokens and English descriptions).
+- **AI / Design Agents**: Point your agent to [`llms.txt`](llms.txt) or paste the prompt below alongside your source draft:
 
 ```text
-Read the KIGLAND Design System at https://github.com/kigland/kigland-design-system (including tokens/kigland.tokens.json), and redesign this report into a clean light-theme reading layout. Standardize heading hierarchy, type sizes, and spacing. Follow the "Chart Templates" section to redraw charts around the questions readers care about most. Preserve all original numbers, units, definitions, sources, and conclusions verbatim.
+Read the KIGLAND Design System at https://github.com/kigland/kigland-design-system (start with llms.txt and tokens/kigland.tokens.json), and redesign this report into a clean light-theme reading layout. Standardize heading hierarchy, type sizes, and spacing. Follow the "Chart Templates" section to redraw charts around the questions readers care about most. Preserve all original numbers, units, definitions, sources, and conclusions verbatim.
 ```
+
+### Design Principles
+
+When designing for a new medium or co-branded format not explicitly listed below, decide using these four principles:
+
+1. **Character First, Chrome Steps Back** — Real wearers and character expression carry the emotion; neutral canvases, crisp type, and quiet rules step back.
+2. **One Focal Point, Magenta Restraint** — Use brand magenta as a single anchor (<= 8% of slide area); group with whitespace and subtle rules rather than stacked boxes or gradients.
+3. **Real Photography Over Synthetic** — Use authentic photographs of physical masks with natural ambient light; never AI-generate or repaint product imagery.
+4. **Precise Structure, Gentle Voice** — Sharp 0 px geometry, tabular numerals, WCAG AA contrast, and verifiable data paired with clear, warm, non-exaggerated copy.
 
 ## Themes & Color
 
@@ -44,7 +67,9 @@ Presentations default to the **dark theme**. Long-form reading reports default t
 
 **Use white text on magenta fills (`4.72:1` contrast).** Brand magenta `#E0106A` fails small-text contrast on both page canvases — use soft pink `#FF6FA5` for accent text on dark backgrounds and deep magenta `#A50B4D` on light backgrounds.
 
-Maintain at least **4.5:1** contrast for normal text and **3:1** for key graphics and axis lines. When overlaying text on photography, check contrast against the actual pixels directly behind the text.
+Maintain at least **4.5:1** contrast for normal text and **3:1** for key graphics and axis lines. When overlaying white text on photography, apply a dark gradient scrim (`--kig-scrim-dark-bottom`: `rgba(8,8,10,0)` to `rgba(8,8,10,0.72)`, or `--kig-scrim-dark-left`: `0.78` to `0`) and **never cover the subject's face**.
+
+**Accessibility & Non-Color Redundancy**: Never rely on color alone to convey meaning. Pair chart colors and semantic states with solid vs. dashed lines, filled vs. hollow point shapes, or direct text labels so red-green colorblind readers and grayscale printouts remain legible. On the web, respect `prefers-color-scheme` when no explicit `data-theme` is set and honor `prefers-reduced-motion`.
 
 ### Surfaces & Semantic States
 
@@ -79,23 +104,38 @@ Use [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) for Chi
 | A4 Report | H1 `22 pt`, H2 `15 pt` | `11 pt` | `9 pt` |
 | Long-Form Web Article | H1 `32 px`, H2 `22 px` | `17 px` | `14 px` |
 
-When scaling a `1920 × 1080 px` design canvas onto a `960 × 540 pt` slide, `2 px = 1 pt`.
+When scaling a `1920 × 1080 px` design canvas onto a `960 × 540 pt` slide, `2 px = 1 pt`. Extended presentation display steps (`display 160 px`, `statement 112 px`, `lead 40 px`, `label 24 px`) are exposed in `tokens/kigland.tokens.json`, `tokens/kigland.dtcg.tokens.json`, and `tokens/kigland.tokens.css`.
 
-### Grid & Spacing
+### Grid, Spacing & Micro-Typography
 
 Reading decks use a **12-column grid** with `24 px` gutters, `120 px` left/right margins, `96 px` top margin, and `64 px` bottom margin.
 
 ![12-column presentation grid](art/en/grid.png)
 
-- **Reading Deck**: body line-height `1.6×`; `12 px` between image and caption; `24 px` within a content group; at least `48 px` between distinct groups.
+| Token | CSS Variable | Value | Role |
+| --- | --- | --- | --- |
+| `space.1` | `--kig-space-1` | `4 px` | Micro gap (icon-to-label, tight badge padding) |
+| `space.2` | `--kig-space-2` | `12 px` | Image-to-caption gap (12 px) |
+| `space.3` | `--kig-space-3` | `24 px` | Within-group spacing & presentation grid gutter (24 px) |
+| `space.4` | `--kig-space-4` | `48 px` | Minimum separation between distinct groups (48 px) |
+| `space.5` | `--kig-space-5` | `80 px` | Major section separation on slides (80 px) |
+| `space.6` | `--kig-space-6` | `128 px` | Hero / cover breathing space (128 px) |
+
+- **Reading Deck**: body line-height `1.6×`.
 - **Long-Form Web**: cap body measure at `680 px`, line-height `1.65×`.
 - **A4 Report**: `28 mm` left/right body margins (~40 CJK characters per line), `18 mm` top/bottom margins (charts may expand to `18 mm` side margins); bold headings, `17 pt` body leading, `6 pt` space after paragraphs, `9 pt` captions and sources. Keep headings with their opening paragraph and captions attached to their figures.
+- **Micro-Typography**: Enable `font-variant-numeric: tabular-nums` (`.kig-tabular`) in tables and KPI figures. Insert one half-width space between Chinese characters and Latin words or numerals (never around full-width Chinese punctuation). Use `0.12em` tracking on uppercase section labels and `0.02em` on CJK body/headings.
 
 ### Sharp vs. Rounded Corners
 
 Chart panels, bars, tables, color blocks, and inline body images default to **sharp corners (`0 px` radius)**. Group content with whitespace or subtle rules.
 
 Use rounded corners only where physical craft or explicit UI layout requires them — such as die-cut business cards (`R4.9 mm`) and pill badges on product pages. Preserve original geometry on brand marks, data points, and portrait discs.
+
+### Iconography & QR Codes
+
+- **Icons**: Design or select monochrome icons on a **`24 px` grid** with **`1.5–2 px` uniform stroke**, colored using `text.primary`, `text.secondary`, or `accent.text`. Do not mix outlined and filled icons in one group, and avoid multi-color gradients or 3D skeuomorphic icons.
+- **QR Codes**: Minimum print width **`15 mm`** with a quiet zone of at least **4 modules** on a clean light solid plate (`#FFFFFF` or `#F2F2F4`). Export as vector paths in print PDFs and scan-test every exported proof on a real phone.
 
 ## Brand Marks
 
@@ -108,25 +148,29 @@ Default to the standalone mask icon mark on presentation covers and primary exte
 | Mark Variant & Use Case | Preview | Download Original |
 | --- | --- | --- |
 | **White Icon Mark**<br/>Dark surfaces such as presentation covers | <img src="art/preview-01.png" alt="White Icon Mark" width="140"/> | [`logo-mark-white.svg`](logos/logo-mark-white.svg) |
-| **Black Icon Mark**<br/>Light regions on presentation or report covers | <img src="art/preview-02.png" alt="Black Icon Mark" width="140"/> | [`logo-mark-black.svg`](logos/logo-mark-black.svg) |
+| **Black Icon Mark**<br/>Light regions on report covers and light product pages | <img src="art/preview-02.png" alt="Black Icon Mark" width="140"/> | [`logo-mark-black.svg`](logos/logo-mark-black.svg) |
 | **White Icon Mark (Padded Square)**<br/>Dark square avatars and app icons | <img src="art/preview-03.png" alt="White Icon Mark (Padded Square)" width="140"/> | [`logo-mark.svg`](logos/logo-mark.svg) |
 | **White Icon Mark (PNG)**<br/>Dark surfaces when raster PNG is required | <img src="art/preview-04.png" alt="White Icon Mark (PNG)" width="140"/> | [`logo-icon-white.png`](logos/logo-icon-white.png) |
 | **Monochrome Black Icon Mark**<br/>Single-color processes on light stock (foil, silkscreen, stamp, laser) | <img src="art/preview-05.png" alt="Monochrome Black Icon Mark" width="140"/> | [`logo-mark-mono-black.svg`](logos/logo-mark-mono-black.svg) |
 | **Monochrome White Icon Mark**<br/>Single-color processes on dark stock (silkscreen, embroidery, deboss) | <img src="art/preview-06.png" alt="Monochrome White Icon Mark" width="140"/> | [`logo-mark-mono-white.svg`](logos/logo-mark-mono-white.svg) |
-| **Ink Horizontal Lockup**<br/>Horizontal signature on white or light backgrounds | <img src="art/preview-07.png" alt="Ink Horizontal Lockup" width="140"/> | [`KIGLAND-card-dark.svg`](logos/KIGLAND-card-dark.svg) |
-| **White Horizontal Lockup**<br/>Horizontal signature on dark covers or brochures | <img src="art/preview-08.png" alt="White Horizontal Lockup" width="140"/> | [`KIGLAND-fold-white.svg`](logos/KIGLAND-fold-white.svg) |
-| **Dark Brown Icon Mark (PNG)**<br/>Light product pages displaying the mask icon alone | <img src="art/preview-09.png" alt="Dark Brown Icon Mark (PNG)" width="140"/> | [`logo-icon-dark.png`](logos/logo-icon-dark.png) |
-| **White Product Lockup**<br/>Dark product pages showing KIG.LAND with icon | <img src="art/preview-10.png" alt="White Product Lockup" width="140"/> | [`logo-lockup.svg`](logos/logo-lockup.svg) |
-| **Ink Product Lockup**<br/>Light product pages showing KIG.LAND with icon | <img src="art/preview-11.png" alt="Ink Product Lockup" width="140"/> | [`logo-lockup-dark.svg`](logos/logo-lockup-dark.svg) |
-| **White Product Lockup (PNG)**<br/>Dark product pages when raster PNG is required | <img src="art/preview-12.png" alt="White Product Lockup (PNG)" width="140"/> | [`logo-full-white.png`](logos/logo-full-white.png) |
-| **Ink Corporate Signature (Transparent)**<br/>Company decks or footers over an existing light surface | <img src="art/preview-13.png" alt="Ink Corporate Signature (Transparent)" width="140"/> | [`OPENDOLL-ink.svg`](logos/OPENDOLL-ink.svg) |
-| **Ink Corporate Signature (Light Plate)**<br/>Exhibition backdrops or photos requiring a light backing plate | <img src="art/preview-14.png" alt="Ink Corporate Signature (Light Plate)" width="140"/> | [`OPENDOLL-ink-on-paper.svg`](logos/OPENDOLL-ink-on-paper.svg) |
-| **White Corporate Signature (Transparent)**<br/>Dark partner walls or existing dark backgrounds | <img src="art/preview-15.png" alt="White Corporate Signature (Transparent)" width="140"/> | [`OPENDOLL-white.svg`](logos/OPENDOLL-white.svg) |
-| **White Corporate Signature (Near-Black Plate)**<br/>Dark company decks or exhibition backdrops | <img src="art/preview-16.png" alt="White Corporate Signature (Near-Black Plate)" width="140"/> | [`OPENDOLL-reverse-on-black.svg`](logos/OPENDOLL-reverse-on-black.svg) |
+| **Web Favicon**<br/>Browser tabs, bookmarks, and PWA icon source (`512 × 512`) | <img src="art/preview-07.png" alt="Web Favicon" width="140"/> | [`favicon.svg`](logos/favicon.svg) |
+| **Ink Horizontal Lockup**<br/>Horizontal signature on white or light backgrounds | <img src="art/preview-08.png" alt="Ink Horizontal Lockup" width="140"/> | [`KIGLAND-card-dark.svg`](logos/KIGLAND-card-dark.svg) |
+| **White Horizontal Lockup**<br/>Horizontal signature on dark covers or brochures | <img src="art/preview-09.png" alt="White Horizontal Lockup" width="140"/> | [`KIGLAND-fold-white.svg`](logos/KIGLAND-fold-white.svg) |
+| **Monochrome Black Horizontal Lockup**<br/>Single-color light-stock print, packaging, and tote bags | <img src="art/preview-10.png" alt="Monochrome Black Horizontal Lockup" width="140"/> | [`KIGLAND-card-mono-black.svg`](logos/KIGLAND-card-mono-black.svg) |
+| **Monochrome White Horizontal Lockup**<br/>Single-color dark-stock silkscreen, apparel, and packaging | <img src="art/preview-11.png" alt="Monochrome White Horizontal Lockup" width="140"/> | [`KIGLAND-fold-mono-white.svg`](logos/KIGLAND-fold-mono-white.svg) |
+| **White Product Lockup**<br/>Dark product pages showing `KIG.LAND` with icon | <img src="art/preview-12.png" alt="White Product Lockup" width="140"/> | [`logo-lockup.svg`](logos/logo-lockup.svg) |
+| **Ink Product Lockup**<br/>Light product pages showing `KIG.LAND` with icon | <img src="art/preview-13.png" alt="Ink Product Lockup" width="140"/> | [`logo-lockup-dark.svg`](logos/logo-lockup-dark.svg) |
+| **White Product Lockup (PNG)**<br/>Dark product pages when raster PNG is required | <img src="art/preview-14.png" alt="White Product Lockup (PNG)" width="140"/> | [`logo-full-white.png`](logos/logo-full-white.png) |
+| **Ink Corporate Signature (Transparent)**<br/>Company decks or footers over an existing light surface | <img src="art/preview-15.png" alt="Ink Corporate Signature (Transparent)" width="140"/> | [`OPENDOLL-ink.svg`](logos/OPENDOLL-ink.svg) |
+| **Ink Corporate Signature (Light Plate)**<br/>Exhibition backdrops or photos requiring a light backing plate | <img src="art/preview-16.png" alt="Ink Corporate Signature (Light Plate)" width="140"/> | [`OPENDOLL-ink-on-paper.svg`](logos/OPENDOLL-ink-on-paper.svg) |
+| **White Corporate Signature (Transparent)**<br/>Dark partner walls or existing dark backgrounds | <img src="art/preview-17.png" alt="White Corporate Signature (Transparent)" width="140"/> | [`OPENDOLL-white.svg`](logos/OPENDOLL-white.svg) |
+| **White Corporate Signature (Near-Black Plate)**<br/>Dark company decks or exhibition backdrops | <img src="art/preview-18.png" alt="White Corporate Signature (Near-Black Plate)" width="140"/> | [`OPENDOLL-reverse-on-black.svg`](logos/OPENDOLL-reverse-on-black.svg) |
+| **Monochrome Black Corporate Signature**<br/>Single-color light-stock print, official letters, and stamps | <img src="art/preview-19.png" alt="Monochrome Black Corporate Signature" width="140"/> | [`OPENDOLL-mono-black.svg`](logos/OPENDOLL-mono-black.svg) |
+| **Monochrome White Corporate Signature**<br/>Single-color dark-stock silkscreen and packaging | <img src="art/preview-20.png" alt="Monochrome White Corporate Signature" width="140"/> | [`OPENDOLL-mono-white.svg`](logos/OPENDOLL-mono-white.svg) |
 
-Ink and white horizontal lockups pair with light and dark backgrounds respectively — pick the matching original file directly. Product lockups retain the dot in `KIG.LAND` (`logo-lockup.svg` for dark backgrounds, `logo-lockup-dark.svg` for light backgrounds); in running copy always write `KIGLAND` (Chinese: `偶域 KIGLAND`).
+Ink and white horizontal lockups pair with light and dark backgrounds respectively — pick the matching original file directly. Product lockups retain the dot in `KIG.LAND` (`logo-lockup.svg` for dark backgrounds, `logo-lockup-dark.svg` for light backgrounds); on light product pages displaying the mask alone, use `logo-mark-black.svg` (the legacy dark-brown raster `logo-icon-dark.png` was deprecated and removed in `v1.1.0`).
 
-- **Complete Logo Bundle** (13 outlined SVGs, 3 PNGs, and A4 print proof PDF): [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (see [`logos/README.md`](logos/README.md) for full inventory)
+- **Complete Logo Bundle** (18 outlined SVGs, 2 PNGs, and 2-page A4 print proof PDF): [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (see [`logos/README.md`](logos/README.md) for full inventory)
 
 ### Clear Space & Minimum Width
 
@@ -136,13 +180,30 @@ On screen, recommended minimum widths are **`40 px`** for standalone icon marks,
 
 ![Brand mark clear space and minimum width](art/en/clearance.png)
 
-Always scale marks proportionally and preserve the **`0.5` back-mask opacity** on standard layered files. Inspect the dual-layer mask silhouette, circular eye cutout, and star cutout at final output size, and print [`logos/KIGLAND-print-test.pdf`](logos/KIGLAND-print-test.pdf) at 100% scale before mass production. For single-color processes that do not support transparency (silkscreen, foil stamping, embroidery, laser engraving, rubber stamps), use the zero-opacity solid monochrome SVGs (`logo-mark-mono-black.svg` / `logo-mark-mono-white.svg`); contact `service@kig.land` if a monochrome lockup is required.
+Always scale marks proportionally and preserve the **`0.5` back-mask opacity** on standard layered files. Print [`logos/KIGLAND-print-test.pdf`](logos/KIGLAND-print-test.pdf) (2-page A4 proof) at 100% scale before mass production to inspect dual-layer mask cutouts. For single-color processes without transparency (silkscreen, foil stamping, embroidery, laser engraving, stamps), use the **6 zero-opacity monochrome SVGs (`*-mono-*.svg`)** covering standalone icons, horizontal lockups, and OPENDOLL corporate signatures.
 
 ### Mark Misuse
 
 ![Brand mark misuse examples](art/en/misuse.png)
 
 Do not stretch marks, change brand colors, or add drop shadows. Over busy photography, move the mark onto a clean solid area.
+
+### Brand Architecture & Co-branding
+
+`偶域 KIGLAND`, `KIG.LAND`, `开源人形 OPENDOLL`, and official character `Remi` serve distinct roles and must not be mixed:
+
+| Entity Layer | Role | Usage Boundary |
+| --- | --- | --- |
+| **偶域 KIGLAND** | Primary consumer brand (Kigurumi wearable character masks & M.A.G.I.C product line) | Chinese copy writes 偶域 KIGLAND on first mention, then KIGLAND; English copy always writes KIGLAND (all caps). |
+| **KIG.LAND** | Official domain & e-commerce product lockup | Retains the dot only inside the KIG.LAND graphic lockup and URLs; never use KIG.LAND as running-copy brand name. |
+| **开源人形 OPENDOLL** | Legal operating entity (Suzhou Opendoll Tech Co., Ltd. / 苏州开源人形科技有限公司, founded 2024) | Used in corporate disclosures, footers, press Boilerplate, partner walls, and legal notices; separate from hero KIGLAND marks. |
+| **Remi** | Official brand representative character | All portrait examples follow Remi current costume; never overlay text, logos, or stickers onto the face. |
+| **Licensed IP / Co-brand Partners** | Authorized character SKUs, venues, exhibitions, and media collaborations | Lead partner on the left; match visual cap height (H), use identical background tone, switch both marks to monochrome when color contrast clashes. |
+
+![Co-branding horizontal lockup specification](art/en/cobranding.png)
+*Co-branding geometry: equal visual height `H`, centered `1 px` hairline divider, `0.5H` gap on each side, outer clear space `>= 0.25H`.*
+
+Place the lead partner on the left. Match visual cap height (`H`) across both marks on an identical background tone; if color palettes clash, switch both marks to solid monochrome.
 
 ## Photography
 
@@ -239,39 +300,49 @@ E-commerce product pages and exhibition backdrops below serve as reference examp
 
 | Deliverable | Trim / Output Size | Bleed | File Format & Color |
 | --- | --- | --- | --- |
-| Business Card | `90 × 54 mm`, `R4.9 mm` corners | `3 mm` per side | CMYK (default `Coated FOGRA39`, per printer); vector PDF with TrimBox & BleedBox |
-| 4-Panel Brochure | `285 × 210 mm` flat (`71.25 mm` × 4 panels) | `3 mm` per side | CMYK (per printer ICC); vector PDF preferred, raster backup `300 DPI` TIFF/PNG |
-| Presentation PDF | `1920 × 1080 px` (16:9) | `—` | sRGB, PDF |
-| Live Projection PPT | `16:9` widescreen | `—` | sRGB, PPTX (embedded fonts) + PDF backup |
-| A4 Report | `210 × 297 mm` | `—` | sRGB (screen) or CMYK (print), PDF |
-| E-Commerce Product Page | `750 px` wide (`1440 px` desktop) | `—` | sRGB, PNG / JPG (`≥ 2×` raster) |
-| Exhibition Backdrop | Per booth construction drawing | Per fabricator | CMYK (per fabricator), vector PDF or `150 DPI` full-scale TIFF |
+| Business Card | 90 × 54 mm, rounded corners R4.9 mm | 3 mm per side | CMYK (default Coated FOGRA39, per printer); vector PDF with TrimBox & BleedBox |
+| 4-Panel Brochure | 285 × 210 mm flat (4 panels × 71.25 mm) | 3 mm per side | CMYK (per printer ICC profile); vector PDF preferred, raster backup 300 dpi |
+| Presentation Deck | 1920 × 1080 px | — | sRGB; PDF at 960 × 540 pt per slide, image exports at 2560 × 1440 JPG |
+| E-Commerce Product Page (Ref.) | 1440 px canvas width; hero image 1440 × 1440 px | — | sRGB; body text >= 42 px, 64 px left & right margins |
+| Exhibition Backdrop (Ref.) | Per booth construction drawing | Per fabricator spec | sRGB; export 70–150 dpi based on viewing distance |
 
 - Business cards and brochures use `3 mm` bleed on all sides. Outline text, marks, and QR codes as vectors in print PDFs; place QR codes on light surfaces and test-scan exported files.
 - Embed the printer's requested CMYK ICC profile (e.g., `Coated FOGRA39` or `Japan Color 2001 Coated`) for print; use `sRGB` for screens. Use real photography — no AI generation or repainting.
 - Brochure fold creases sit at `71.25`, `142.5`, and `213.75 mm` from the left trim edge. Product hero shots may be masked cleanly in photo-editing software.
 
-## Design Tokens & Downloads
+### Pre-Delivery Acceptance Checklist
 
-Design tokens expose every color, typography, grid, and mark rule in machine-readable form for design tools, frontend builds, and AI agents:
+Run through these 10 checks before shipping any external presentation, report, product page, or print file:
+
+| # | Acceptance Criterion |
+| --- | --- |
+| **1** | Brand naming: 偶域 KIGLAND on first CN mention (then KIGLAND); always all-caps KIGLAND in EN. |
+| **2** | Theme & magenta: Dark default for decks, light default for long reports; magenta <= 8% area and <= 1 focal point per slide. |
+| **3** | Contrast: Text >= 4.5:1 (white on #E0106A is 4.72:1); graphics/axes >= 3:1; photo overlays use scrim and never cover faces. |
+| **4** | Typography: Noto Sans SC + Outfit; CJK max weight 700; tabular-nums on tables/metrics; projection auto-shrink disabled. |
+| **5** | Geometry: Sharp 0 px corners on charts, tables, blocks, and body images (exceptions only for die-cut cards R4.9 mm and product pills). |
+| **6** | Brand marks: Original SVG used proportionally; clear space >= H/4; single-color crafts use *-mono-*.svg; co-branding uses 1 px divider with 0.5H gap. |
+| **7** | Photography: Real-world mask photos only (no AI generation/repainting); eyes near upper third; no text/marks over face. |
+| **8** | Charts & tables: <= 3 data series per chart; bars start at 0; distinguishable in grayscale; left-aligned text, right-aligned numbers, — for missing values. |
+| **9** | Print prepress: Bleed 3 mm on cards/brochures, safe margin >= 4 mm, outlined vectors, QR >= 15 mm on light plate and scan-tested. |
+| **10** | Proofing & licensing: 100% physical proof printed from KIGLAND-print-test.pdf on final stock; CC BY 4.0 attribution and trademark limits respected. |
+
+## Design Tokens, License & Governance
 
 | File | Format | Intended Consumer |
 | --- | --- | --- |
-| [`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) | Canonical KIGLAND JSON | AI agents, scripts, full spec + photography guidance |
-| [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) | [W3C DTCG](https://tr.designtokens.org/format/) (`$value` / `$type`) | Style Dictionary, Figma Tokens Studio, multi-platform pipelines |
-| [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) | CSS Custom Properties (`[data-theme="light"\|"dark"]`) | Plain HTML/CSS, React, Vue, static reports |
-| [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) | Tailwind CSS v4 `@theme` preset | Tailwind v4 websites and web applications |
-| [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) | ZIP archive (18 files) | All 13 outlined SVGs, 3 PNGs, A4 print proof PDF, and `logos/README.md` |
+| [`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) | Canonical KIGLAND JSON | AI agents, scripts, full spec + brand architecture + checklist |
+| [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) | [W3C DTCG](https://tr.designtokens.org/format/) (`$value` / `$type`, English) | Style Dictionary, Figma Tokens Studio, multi-platform pipelines |
+| [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) | Complete CSS Custom Properties (`[data-theme="light"\|"dark"]`) | Colors, scrims, type scale, spacing, `.kig-tabular` |
+| [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) | Tailwind CSS v4 `@theme` preset | Colors, fonts, type scale, tracking, spacing, `0px` radius |
+| [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) | ZIP archive (22 files) | 18 outlined SVGs (incl. 6 mono & `favicon.svg`), 2 PNGs, 2-page A4 proof |
+| [`llms.txt`](llms.txt) | Agent-readable manifest | Coding & design agents fetching raw tokens and rules |
 
 Offline single-file HTML snapshots are attached to each [GitHub Release](https://github.com/kigland/kigland-design-system/releases).
 
-### License & Contact
+### Versioning, License & Contact
 
+- **Versioning (SemVer)**: `PATCH` fixes typos/tooling without changing tokens; `MINOR` adds new tokens, marks, or guidelines without breaking existing names; `MAJOR` renames or removes tokens/assets with a deprecation notice in [`CHANGELOG.md`](CHANGELOG.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for feedback and contribution workflow.
 - **Documentation & Design Tokens**: Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution to KIGLAND (Suzhou Opendoll Tech Co., Ltd.).
 - **Brand Marks, Trademarks & Character Photography**: **All Rights Reserved** by Suzhou Opendoll Tech Co., Ltd. Permitted strictly for accurate reporting, approved partnerships, and scenarios defined in this guide; no commercial resale, alteration, or implied endorsement without written consent. See [`LICENSE`](LICENSE).
 - **Contact**: [`service@kig.land`](mailto:service@kig.land) · [www.kig.land](https://www.kig.land)
-
-### Changelog
-
-- **`v1.0.1` (`2026-12-28`)**: Unified black and white icon mark geometry (`512 × 466`), added zero-opacity solid monochrome icon SVGs (`logo-mark-mono-black.svg`, `logo-mark-mono-white.svg`) and light-background product lockup (`logo-lockup-dark.svg`), rebuilt single-page A4 print proof (`KIGLAND-print-test.pdf`), added W3C DTCG and Tailwind CSS v4 token presets, switched default GitHub `README.md` to English with `README.zh-CN.md`, added English-labeled figures under `art/en/` for the English README, fixed the `Noto Sans SC` URL encoding in Feishu, tightened Feishu public comment permissions, and added GitHub Actions CI verification.
-- **`v1.0.0` (`2026-12-28`)**: First public release. Established public repository, CC BY 4.0 + trademark licensing, legal entity attribution, portrait privacy cleanup, standardized SVG parameters, transparent white `OPENDOLL-white.svg`, and sanitized public design tokens.

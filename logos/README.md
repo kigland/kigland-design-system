@@ -1,56 +1,41 @@
-# KIGLAND & OPENDOLL Brand Marks
+# KIGLAND Brand Marks (`v1.1.0`)
 
-**KIGLAND (偶域 KIGLAND)** was founded in 2024 and is operated by **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司 / OPENDOLL)**. Use the standalone mask mark by default on covers and hero sections. When both brand and legal entity appear together, place the KIGLAND mark in the primary visual area and the OPENDOLL signature in the footer.
+All SVG files in this directory use **outlined vector paths** (no external fonts required) and follow the unified `v1.1.0` specification:
 
-Public Design System: https://github.com/kigland/kigland-design-system
+- **Ink**: `#0B0B0F` · **White**: `#FFFFFF` · **Light Plate**: `#F2F2F4` · **Dark Plate**: `#08080A`
+- **Standard Layered Marks**: Back mask layer opacity fixed at `0.5`
+- **Monochrome Marks (`*-mono-*.svg`)**: Pure solid single-color vectors with **zero transparency** for silkscreen, foil stamping, embroidery, laser engraving, and rubber stamps
 
-## KIGLAND Brand Marks
+## File Inventory
 
-| Use case | Variant | File |
+| File | Variant | Recommended Use |
 | --- | --- | --- |
-| Standalone mark on dark background | White mark | [logo-mark-white.svg](logo-mark-white.svg) |
-| Standalone mark on light background | Black mark | [logo-mark-black.svg](logo-mark-black.svg) |
-| Square avatar / app icon on dark background | White mark with vertical padding | [logo-mark.svg](logo-mark.svg) |
-| Dark background (PNG required) | White mark, transparent PNG | [logo-icon-white.png](logo-icon-white.png) |
-| Single-color print on light (foil, silkscreen, laser, stamp) | Solid mono black (no opacity) | [logo-mark-mono-black.svg](logo-mark-mono-black.svg) |
-| Single-color print on dark (foil, silkscreen, laser) | Solid mono white (no opacity) | [logo-mark-mono-white.svg](logo-mark-mono-white.svg) |
-| Horizontal lockup on light background | Ink horizontal lockup | [KIGLAND-card-dark.svg](KIGLAND-card-dark.svg) |
-| Horizontal lockup on dark background | White horizontal lockup | [KIGLAND-fold-white.svg](KIGLAND-fold-white.svg) |
-| Product page on light background (standalone) | Dark brown mark, transparent PNG | [logo-icon-dark.png](logo-icon-dark.png) |
-| Product page lockup on dark background | White `KIG.LAND` lockup | [logo-lockup.svg](logo-lockup.svg) |
-| Product page lockup on light background | Ink `KIG.LAND` lockup | [logo-lockup-dark.svg](logo-lockup-dark.svg) |
-| Product page lockup on dark (PNG required) | White `KIG.LAND` lockup, transparent PNG | [logo-full-white.png](logo-full-white.png) |
+| `logo-mark-white.svg` | White icon mark (`512 × 466`) | Dark backgrounds (covers, hero slides, web headers) |
+| `logo-mark-black.svg` | Black icon mark (`512 × 466`) | Light backgrounds (reports, light product pages, print) |
+| `logo-mark.svg` | White icon mark (`512 × 512`, padded) | Dark square avatars and app icons |
+| `logo-icon-white.png` | White icon mark PNG (transparent) | Dark backgrounds when raster PNG is required |
+| `logo-mark-mono-black.svg` | Solid monochrome black icon (no opacity) | Single-color light-stock processes (foil, silkscreen, stamp, laser) |
+| `logo-mark-mono-white.svg` | Solid monochrome white icon (no opacity) | Single-color dark-stock processes (silkscreen, embroidery, deboss) |
+| `favicon.svg` | Web favicon (`512 × 512`, `#08080A` tile) | Browser tabs, bookmarks, and PWA icon source |
+| `KIGLAND-card-dark.svg` | Ink horizontal lockup (`偶域 KIGLAND`) | Light horizontal signatures (business cards, headers) |
+| `KIGLAND-fold-white.svg` | White horizontal lockup (`偶域 KIGLAND`) | Dark horizontal signatures (covers, brochures) |
+| `KIGLAND-card-mono-black.svg` | Solid monochrome black horizontal lockup | Single-color light-stock print, packaging, tote bags |
+| `KIGLAND-fold-mono-white.svg` | Solid monochrome white horizontal lockup | Single-color dark-stock print, apparel, silkscreen |
+| `logo-lockup.svg` | White product lockup (`KIG.LAND`, `848 × 214`) | Dark product pages and store banners |
+| `logo-lockup-dark.svg` | Ink product lockup (`KIG.LAND`, `848 × 214`) | Light product pages and store banners |
+| `logo-full-white.png` | White product lockup PNG (transparent) | Dark product pages when raster PNG is required |
+| `OPENDOLL-ink.svg` | Ink corporate signature (`开源人形 OPENDOLL`, transparent) | Company decks and footers on existing light surfaces |
+| `OPENDOLL-ink-on-paper.svg` | Ink corporate signature with `#F2F2F4` plate | Backdrops or photos requiring a light backing plate |
+| `OPENDOLL-white.svg` | White corporate signature (transparent) | Dark partner walls and footers on existing dark surfaces |
+| `OPENDOLL-reverse-on-black.svg` | White corporate signature with `#08080A` plate | Dark company decks and exhibition backdrops |
+| `OPENDOLL-mono-black.svg` | Solid monochrome black corporate signature | Single-color light-stock print, contracts, stamps |
+| `OPENDOLL-mono-white.svg` | Solid monochrome white corporate signature | Single-color dark-stock print, packaging, silkscreen |
+| `KIGLAND-print-test.pdf` | 2-page A4 100% print proof sheet (50 mm ruler) | Prepress proof before mass printing |
 
-The `KIG.LAND` product lockup retains the dot. In prose, write **KIGLAND** (all caps) in English, or **偶域 KIGLAND** on first mention in Chinese followed by **KIGLAND**.
+> **Deprecated in `v1.1.0`**: `logo-icon-dark.png` (legacy dark-brown raster icon) has been removed. Use `logo-mark-black.svg` or `logo-lockup-dark.svg` on light product pages instead.
 
-## OPENDOLL Company Signatures
+## Clear Space & Trademark Notice
 
-Use in company profiles, legal footers, partner walls, or exhibition backboards according to the underlying background color.
-
-| Use case | Variant | File |
-| --- | --- | --- |
-| Existing light background | Ink signature, transparent | [OPENDOLL-ink.svg](OPENDOLL-ink.svg) |
-| Needs a light backing plate | Ink signature on `#F2F2F4` plate | [OPENDOLL-ink-on-paper.svg](OPENDOLL-ink-on-paper.svg) |
-| Existing dark background | White signature, transparent | [OPENDOLL-white.svg](OPENDOLL-white.svg) |
-| Needs a near-black backing plate | White signature on `#08080A` plate | [OPENDOLL-reverse-on-black.svg](OPENDOLL-reverse-on-black.svg) |
-
-## Technical Specs, Clear Space & Minimum Width
-
-- All 13 SVGs use outlined vector paths (no live `<text>`). Standard ink is `#0B0B0F`, light plate `#F2F2F4`, dark plate `#08080A`, and two-layer back-mask opacity is uniformly `0.5` (mono variants have no transparency).
-- Scale proportionally. Do not stretch, recolor, add drop shadows, or place over busy imagery.
-- Minimum clear space on all four sides: **H / 4** (where H is the mark height).
-
-| Mark | Recommended minimum screen width |
-| --- | ---: |
-| Standalone mark (layered or mono) | 40 px |
-| Horizontal lockup | 144 px |
-| Product lockup (`KIG.LAND`) | 160 px |
-| Company signature (`OPENDOLL`) | 144 px |
-
-## Print Proof Sheet
-
-Print [KIGLAND-print-test.pdf](KIGLAND-print-test.pdf) at **100% scale** on A4 production stock (disable "Fit to page") and verify the 50 mm calibration ruler. Check the two-layer mask separation, circular eye, star cutout, and small text under the actual paper and press process.
-
-## Trademark & License
-
-All marks, logos, and brand names (`偶域 KIGLAND`, `KIG.LAND`, `开源人形 OPENDOLL`) are owned by **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司)**. All rights reserved. Permitted solely for accurate editorial coverage, approved partnerships, and guideline-compliant scenarios. Commercial resale, alteration, or implied endorsement without written consent is prohibited. Inquiries: **service@kig.land**.
+- Leave clear space around every mark equal to at least **1/4 of the mark's height** (`H / 4`).
+- Recommended minimum screen widths: `40 px` (standalone icon), `144 px` (horizontal lockup & corporate signature), `160 px` (product lockup).
+- All brand marks and trademarks are **All Rights Reserved** by **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司)**. Contact `service@kig.land` for licensing inquiries.

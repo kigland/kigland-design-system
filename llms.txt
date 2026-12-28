@@ -1,0 +1,25 @@
+# KIGLAND Design System (v1.1.0)
+
+> Official public visual identity, brand marks, typography, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+
+## Canonical Documentation
+- [English Guide (Default)](https://raw.githubusercontent.com/kigland/kigland-design-system/main/README.md): Complete visual identity, tokens, brand architecture, co-branding, charts, print specs, and 10-item acceptance checklist.
+- [Simplified Chinese Guide](https://raw.githubusercontent.com/kigland/kigland-design-system/main/README.zh-CN.md): Full Chinese edition synced with the Feishu primary document.
+- [Logo Inventory](https://raw.githubusercontent.com/kigland/kigland-design-system/main/logos/README.md): 18 outlined SVGs (including 6 zero-opacity monochrome marks & `favicon.svg`), 2 PNGs, and 2-page A4 print proof.
+- [Changelog & SemVer Policy](https://raw.githubusercontent.com/kigland/kigland-design-system/main/CHANGELOG.md): Version history and deprecation notes.
+- [Chinese Writing Standard](https://github.com/kigland/kigland-writing): Official KIGLAND prose and punctuation rules.
+
+## Machine-Readable Design Tokens
+- [Canonical JSON (Full Spec + Rules + Checklist)](https://raw.githubusercontent.com/kigland/kigland-design-system/main/tokens/kigland.tokens.json)
+- [W3C DTCG Tokens (Primitive + Semantic, English)](https://raw.githubusercontent.com/kigland/kigland-design-system/main/tokens/kigland.dtcg.tokens.json)
+- [CSS Custom Properties (Light/Dark + Scrims + Type + Spacing)](https://raw.githubusercontent.com/kigland/kigland-design-system/main/tokens/kigland.tokens.css)
+- [Tailwind CSS v4 @theme Preset](https://raw.githubusercontent.com/kigland/kigland-design-system/main/tokens/kigland.tailwind.css)
+
+## Non-Negotiable Rules for Agents
+1. Brand naming: Always write `KIGLAND` in all caps in English; in Chinese write `偶域 KIGLAND` on first mention, then `KIGLAND`.
+2. Theme & Accent: Dark default (`#08080A`) for decks, light default (`#F2F2F4`) for long reading reports. Brand magenta `#E0106A` <= 8% area and <= 1 focal point per slide. Never use `#E0106A` for small text on canvas (use `#FF6FA5` on dark, `#A50B4D` on light, `#FFFFFF` on `#E0106A` fill).
+3. Typography: `Noto Sans SC` (CN, max weight 700) + `Outfit` (Latin/numerals, `tabular-nums` in tables/KPIs).
+4. Geometry: Sharp `0px` corners on charts, tables, blocks, and body images.
+5. Photography: Real physical kigurumi mask photography only; never AI-generate or repaint product photos; never place text, marks, or scrims over faces.
+6. Brand Marks: Clear space >= H/4; use `*-mono-*.svg` for single-color crafts without transparency; co-branding uses equal height `H`, `1px` divider, `0.5H` gap each side.
+7. Licensing: Docs & tokens are CC BY 4.0; all marks, trademarks, and Remi photography are All Rights Reserved (`service@kig.land`).

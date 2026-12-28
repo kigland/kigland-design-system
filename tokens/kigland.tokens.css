@@ -1,4 +1,4 @@
-/* KIGLAND Design System v1.0.1 (2026-12-28)
+/* KIGLAND Design System v1.1.0 (2026-12-28)
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
  * Source: https://github.com/kigland/kigland-design-system
  */
@@ -29,8 +29,51 @@
   --kig-state-info-text: #17558F;
   --kig-state-info-bg: #E5F2FF;
   --kig-chart-primary: #0B0B0F;
+
+  /* Photo overlay scrims (keep text >= 4.5:1; never cover faces) */
+  --kig-scrim-dark-bottom: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%);
+  --kig-scrim-dark-left: linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%);
+  --kig-scrim-dark-full: rgba(8, 8, 10, 0.56);
+
+  /* Typography */
   --kig-font-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --kig-font-latin: "Outfit", Arial, sans-serif;
+  --kig-font-weight-regular: 400;
+  --kig-font-weight-bold: 700;
+  --kig-tracking-label: 0.12em;
+  --kig-tracking-cn: 0.02em;
+
+  /* Web / Report Type Scale */
+  --kig-text-h1: 32px;
+  --kig-text-h2: 22px;
+  --kig-text-body: 17px;
+  --kig-text-footnote: 14px;
+  --kig-leading-body: 1.65;
+  --kig-measure-body: 680px;
+
+  /* Presentation Type Scale (1920x1080 reference) */
+  --kig-deck-display: 160px;
+  --kig-deck-statement: 112px;
+  --kig-deck-h1: 80px;
+  --kig-deck-h2: 56px;
+  --kig-deck-lead: 40px;
+  --kig-deck-body: 28px;
+  --kig-deck-label: 24px;
+  --kig-deck-small: 20px;
+  --kig-leading-display: 0.94;
+  --kig-leading-tight: 1.1;
+  --kig-leading-snug: 1.25;
+  --kig-leading-deck-body: 1.6;
+
+  /* Spacing Scale */
+  --kig-space-1: 4px;
+  --kig-space-2: 12px;
+  --kig-space-3: 24px;
+  --kig-space-4: 48px;
+  --kig-space-5: 80px;
+  --kig-space-6: 128px;
+
+  /* Geometry */
   --kig-radius-default: 0px;
 }
 
@@ -59,4 +102,8 @@
   --kig-state-info-text: #92C8FF;
   --kig-state-info-bg: #132D49;
   --kig-chart-primary: #FAFAFA;
+}
+
+.kig-tabular {
+  font-variant-numeric: tabular-nums;
 }

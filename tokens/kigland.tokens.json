@@ -1,6 +1,6 @@
 {
   "name": "KIGLAND 设计系统",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "released": "2026-12-28",
   "guide": "https://github.com/kigland/kigland-design-system",
   "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
@@ -128,7 +128,7 @@
     "digits": "Outfit",
     "office": {
       "fontSources": {
-        "cn": "https://fonts.google.com/noto/specimen/Noto+Sans+SC",
+        "cn": "https://github.com/notofonts/noto-cjk/tree/main/Sans",
         "latin": "https://fonts.google.com/specimen/Outfit"
       },
       "whenUnavailable": {
@@ -290,7 +290,8 @@
       "squareOnDark": "logo-mark.svg",
       "pngOnDark": "logo-icon-white.png",
       "monoOnLight": "logo-mark-mono-black.svg",
-      "monoOnDark": "logo-mark-mono-white.svg"
+      "monoOnDark": "logo-mark-mono-white.svg",
+      "favicon": "favicon.svg"
     },
     "card": "KIGLAND-card-dark.svg",
     "leaflet": "KIGLAND-fold-white.svg",
@@ -299,16 +300,18 @@
     "product": {
       "onDark": "logo-lockup.svg",
       "onDarkPng": "logo-full-white.png",
-      "onLight": "logo-icon-dark.png",
-      "onLightKind": "深棕色图形标",
-      "onDarkKind": "KIG.LAND 组合标",
+      "onLight": "logo-mark-black.svg",
+      "onLightKind": "黑色图形标（替代已废弃的深棕色位图）",
+      "onDarkKind": "KIG.LAND 深底组合标",
       "onLightLockup": "logo-lockup-dark.svg"
     },
     "company": {
       "onLight": "OPENDOLL-ink.svg",
       "onLightWithPlate": "OPENDOLL-ink-on-paper.svg",
       "onDark": "OPENDOLL-white.svg",
-      "onDarkWithPlate": "OPENDOLL-reverse-on-black.svg"
+      "onDarkWithPlate": "OPENDOLL-reverse-on-black.svg",
+      "monoOnLight": "OPENDOLL-mono-black.svg",
+      "monoOnDark": "OPENDOLL-mono-white.svg"
     },
     "svgSpec": {
       "outlinedText": true,
@@ -317,7 +320,9 @@
       "paperPlate": "#F2F2F4",
       "darkPlate": "#08080A",
       "backLayerOpacity": 0.5,
-      "monoOpacity": null
+      "monoOpacity": null,
+      "totalSvgs": 18,
+      "totalPngs": 2
     },
     "sizing": {
       "clearSpaceHeightRatio": 0.25,
@@ -332,12 +337,22 @@
       }
     },
     "handling": "保持原有比例和透明度。照片背景杂乱时移到纯色区。品牌和公司同时出现时，品牌图形标放在主视觉区，公司署名单独放在页脚。",
-    "monoPrintNote": "丝印、烫金、刺绣、激光雕刻等不支持半透明的单色工艺，请直接使用无透明度实色矢量原件 logo-mark-mono-black.svg 或 logo-mark-mono-white.svg；如需组合标单色稿请联系 service@kig.land。",
+    "monoPrintNote": "丝印、烫金、刺绣、激光雕刻、印章等不支持半透明的单色工艺，请直接使用标志包内的 6 份零透明度单色实色矢量原件（logo-mark-mono-*.svg、KIGLAND-*-mono-*.svg、OPENDOLL-mono-*.svg）。",
     "misuse": [
       "拉伸",
       "更换颜色",
       "添加投影",
       "压在杂乱的照片上"
+    ],
+    "cardMono": "KIGLAND-card-mono-black.svg",
+    "leafletMono": "KIGLAND-fold-mono-white.svg",
+    "deprecated": [
+      {
+        "file": "logo-icon-dark.png",
+        "since": "1.1.0",
+        "replacement": "logo-mark-black.svg / logo-lockup-dark.svg",
+        "reason": "Legacy dark-brown raster icon with no vector master or defined palette token."
+      }
     ]
   },
   "sourcePolicy": {
@@ -612,5 +627,159 @@
     "dtcg": "tokens/kigland.dtcg.tokens.json",
     "css": "tokens/kigland.tokens.css",
     "tailwind": "tokens/kigland.tailwind.css"
-  }
+  },
+  "principles": [
+    {
+      "id": "character-first",
+      "nameCn": "角色居中，版面退后",
+      "nameEn": "Character First, Chrome Steps Back",
+      "ruleCn": "真人佩戴头壳与角色神态承载情绪；页面底色、字体和线条保持中性克制，不抢主体风头。",
+      "ruleEn": "Real wearers and character expression carry the emotion; neutral canvases, crisp type, and quiet rules step back."
+    },
+    {
+      "id": "single-focus",
+      "nameCn": "一页一重点，克制用品红",
+      "nameEn": "One Focal Point, Magenta Restraint",
+      "ruleCn": "品牌品红仅作单一视觉锚点（演示稿面积不超过 8%）；用留白、对齐和细线分组，避免多层卡片与装饰渐变。",
+      "ruleEn": "Use brand magenta as a single anchor (<= 8% of slide area); group with whitespace and subtle rules rather than stacked boxes or gradients."
+    },
+    {
+      "id": "real-over-synthetic",
+      "nameCn": "实拍优先，拒绝伪造",
+      "nameEn": "Real Photography Over Synthetic",
+      "ruleCn": "产品和人物统一使用实物实拍并保留现场光影；不用 AI 生成或重绘产品与角色照片。",
+      "ruleEn": "Use authentic photographs of physical masks with natural ambient light; never AI-generate or repaint product imagery."
+    },
+    {
+      "id": "precision-and-warmth",
+      "nameCn": "结构精准，表达温柔",
+      "nameEn": "Precise Structure, Gentle Voice",
+      "ruleCn": "直角几何、等宽数字、WCAG 达标对比度与可追溯数据构成专业骨架；文案保持清晰、克制、温柔、不夸大。",
+      "ruleEn": "Sharp 0 px geometry, tabular numerals, WCAG AA contrast, and verifiable data paired with clear, warm, non-exaggerated copy."
+    }
+  ],
+  "brandArchitecture": {
+    "layers": [
+      {
+        "entity": "偶域 KIGLAND",
+        "role": "Primary consumer brand (Kigurumi wearable character masks & M.A.G.I.C product line)",
+        "defaultMark": "logo-mark-white.svg / logo-mark-black.svg",
+        "namingRule": "Chinese copy writes 偶域 KIGLAND on first mention, then KIGLAND; English copy always writes KIGLAND (all caps)."
+      },
+      {
+        "entity": "KIG.LAND",
+        "role": "Official domain & e-commerce product lockup",
+        "defaultMark": "logo-lockup.svg / logo-lockup-dark.svg",
+        "namingRule": "Retains the dot only inside the KIG.LAND graphic lockup and URLs; never use KIG.LAND as running-copy brand name."
+      },
+      {
+        "entity": "开源人形 OPENDOLL",
+        "role": "Legal operating entity (Suzhou Opendoll Tech Co., Ltd. / 苏州开源人形科技有限公司, founded 2024)",
+        "defaultMark": "OPENDOLL-ink.svg / OPENDOLL-white.svg",
+        "namingRule": "Used in corporate disclosures, footers, press Boilerplate, partner walls, and legal notices; separate from hero KIGLAND marks."
+      },
+      {
+        "entity": "Remi",
+        "role": "Official brand representative character",
+        "defaultMark": "Real-world portrait photography (current costume)",
+        "namingRule": "All portrait examples follow Remi current costume; never overlay text, logos, or stickers onto the face."
+      },
+      {
+        "entity": "Licensed IP / Co-brand Partners",
+        "role": "Authorized character SKUs, venues, exhibitions, and media collaborations",
+        "defaultMark": "Co-branding horizontal lockup (1 px divider, 0.5H gap)",
+        "namingRule": "Lead partner on the left; match visual cap height (H), use identical background tone, switch both marks to monochrome when color contrast clashes."
+      }
+    ],
+    "coBranding": {
+      "dividerWidthPx": 1,
+      "dividerHeightRatio": 1.0,
+      "gapEachSideRatio": 0.5,
+      "outerClearSpaceRatio": 0.25,
+      "equalVisualHeight": true,
+      "diagram": "art/cobranding.png"
+    }
+  },
+  "scrim": {
+    "darkBottom": "linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%)",
+    "darkLeft": "linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%)",
+    "darkFull": "rgba(8, 8, 10, 0.56)",
+    "rule": "照片上叠放白字时，用暗色渐暗遮罩保证文字与下方实际背景对比度 ≥ 4.5:1；遮罩严禁覆盖人物面部。"
+  },
+  "spacing": {
+    "scalePx": {
+      "1": 4,
+      "2": 12,
+      "3": 24,
+      "4": 48,
+      "5": 80,
+      "6": 128
+    },
+    "semantics": {
+      "1": "Micro gap (icon-to-label, tight badge padding)",
+      "2": "Image-to-caption gap (12 px)",
+      "3": "Within-group spacing & presentation grid gutter (24 px)",
+      "4": "Minimum separation between distinct groups (48 px)",
+      "5": "Major section separation on slides (80 px)",
+      "6": "Hero / cover breathing space (128 px)"
+    }
+  },
+  "microTypography": {
+    "numerals": "tabular-nums",
+    "cjkLatinSpacing": "Insert one half-width space between CJK text and Latin words or Arabic numerals; no space before full-width CJK punctuation.",
+    "maxCjkWeight": 700,
+    "trackingEm": {
+      "label": 0.12,
+      "cn": 0.02,
+      "latinDisplay": -0.02
+    },
+    "writingStandard": "https://github.com/kigland/kigland-writing"
+  },
+  "graphics": {
+    "icons": {
+      "gridPx": 24,
+      "strokePx": [
+        1.5,
+        2.0
+      ],
+      "colors": [
+        "text.primary",
+        "text.secondary",
+        "accent.text"
+      ],
+      "avoid": [
+        "Multi-color gradients",
+        "3D skeuomorphic icons",
+        "Mixed outline and filled styles in one group"
+      ]
+    },
+    "qrCode": {
+      "minPrintSizeMm": 15,
+      "quietZoneModules": 4,
+      "surface": "Light solid plate (#FFFFFF or #F2F2F4)",
+      "export": "Vector paths; mandatory scan test after PDF export"
+    }
+  },
+  "accessibility": {
+    "wcagLevel": "AA",
+    "normalTextContrastMin": 4.5,
+    "graphicsContrastMin": 3.0,
+    "nonColorRedundancy": "Always pair color with solid/dashed line styles, filled/hollow markers, or direct text labels so red-green colorblind readers and grayscale printouts remain legible.",
+    "webPreferences": [
+      "Respect prefers-color-scheme when no explicit data-theme is set",
+      "Respect prefers-reduced-motion for transitions"
+    ]
+  },
+  "acceptanceChecklist": [
+    "Brand naming: 偶域 KIGLAND on first CN mention (then KIGLAND); always all-caps KIGLAND in EN.",
+    "Theme & magenta: Dark default for decks, light default for long reports; magenta <= 8% area and <= 1 focal point per slide.",
+    "Contrast: Text >= 4.5:1 (white on #E0106A is 4.72:1); graphics/axes >= 3:1; photo overlays use scrim and never cover faces.",
+    "Typography: Noto Sans SC + Outfit; CJK max weight 700; tabular-nums on tables/metrics; projection auto-shrink disabled.",
+    "Geometry: Sharp 0 px corners on charts, tables, blocks, and body images (exceptions only for die-cut cards R4.9 mm and product pills).",
+    "Brand marks: Original SVG used proportionally; clear space >= H/4; single-color crafts use *-mono-*.svg; co-branding uses 1 px divider with 0.5H gap.",
+    "Photography: Real-world mask photos only (no AI generation/repainting); eyes near upper third; no text/marks over face.",
+    "Charts & tables: <= 3 data series per chart; bars start at 0; distinguishable in grayscale; left-aligned text, right-aligned numbers, — for missing values.",
+    "Print prepress: Bleed 3 mm on cards/brochures, safe margin >= 4 mm, outlined vectors, QR >= 15 mm on light plate and scan-tested.",
+    "Proofing & licensing: 100% physical proof printed from KIGLAND-print-test.pdf on final stock; CC BY 4.0 attribution and trademark limits respected."
+  ]
 }

@@ -1,9 +1,12 @@
-/* KIGLAND Design System v1.0.1 (2026-12-28) — Tailwind CSS v4 @theme preset
+/* KIGLAND Design System v1.1.0 (2026-12-28) — Tailwind CSS v4 @theme preset
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
- * Usage: @import "./kigland.tokens.css"; @import "./kigland.tailwind.css";
+ * Usage:
+ *   @import "./kigland.tokens.css";
+ *   @import "./kigland.tailwind.css";
  */
 
 @theme {
+  /* Colors */
   --color-kig-canvas: var(--kig-bg-canvas);
   --color-kig-surface: var(--kig-bg-surface);
   --color-kig-inset: var(--kig-bg-inset);
@@ -29,7 +32,25 @@
   --color-kig-info: var(--kig-state-info-text);
   --color-kig-info-bg: var(--kig-state-info-bg);
 
+  /* Typography */
   --font-kig-cn: var(--kig-font-cn);
   --font-kig-display: var(--kig-font-latin);
+  --text-kig-h1: var(--kig-text-h1);
+  --text-kig-h2: var(--kig-text-h2);
+  --text-kig-body: var(--kig-text-body);
+  --text-kig-footnote: var(--kig-text-footnote);
+  --tracking-kig-label: var(--kig-tracking-label);
+  --tracking-kig-cn: var(--kig-tracking-cn);
+
+  /* Spacing & Measure */
+  --spacing-kig-1: var(--kig-space-1);
+  --spacing-kig-2: var(--kig-space-2);
+  --spacing-kig-3: var(--kig-space-3);
+  --spacing-kig-4: var(--kig-space-4);
+  --spacing-kig-5: var(--kig-space-5);
+  --spacing-kig-6: var(--kig-space-6);
+  --container-kig-measure: var(--kig-measure-body);
+
+  /* Geometry */
   --radius-kig: 0px;
 }

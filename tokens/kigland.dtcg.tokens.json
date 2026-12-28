@@ -1,95 +1,166 @@
 {
-  "$description": "KIGLAND Design System v1.0.1 (2026-12-28) — W3C DTCG Design Tokens. License: CC-BY-4.0.",
+  "$description": "KIGLAND Design System v1.1.0 (2026-12-28) — W3C DTCG Design Tokens. License: CC-BY-4.0.",
+  "primitive": {
+    "color": {
+      "magenta": {
+        "500": {
+          "$value": "#E0106A",
+          "$type": "color",
+          "$description": "Signature KIGLAND brand magenta"
+        },
+        "300": {
+          "$value": "#FF6FA5",
+          "$type": "color",
+          "$description": "Dark-theme accessible accent pink"
+        },
+        "700": {
+          "$value": "#A50B4D",
+          "$type": "color",
+          "$description": "Light-theme accessible deep magenta"
+        }
+      },
+      "neutral": {
+        "0": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "50": {
+          "$value": "#FAFAFA",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#F2F2F4",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#E4E4E9",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#B6B6C1",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#9494A2",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#62626C",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#55555F",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#17171C",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#101014",
+          "$type": "color"
+        },
+        "980": {
+          "$value": "#0B0B0F",
+          "$type": "color"
+        },
+        "1000": {
+          "$value": "#08080A",
+          "$type": "color"
+        }
+      }
+    }
+  },
   "color": {
     "dark": {
       "bg": {
         "canvas": {
           "$value": "#08080A",
           "$type": "color",
-          "$description": "页面背景"
+          "$description": "Primary page canvas background"
         },
         "surface": {
           "$value": "#101014",
           "$type": "color",
-          "$description": "内容区背景"
+          "$description": "Elevated content card or container background"
         },
         "inset": {
           "$value": "#17171C",
           "$type": "color",
-          "$description": "表头或内嵌区域"
+          "$description": "Table header or recessed inset surface"
         }
       },
       "text": {
         "primary": {
           "$value": "#FAFAFA",
           "$type": "color",
-          "$description": "标题与正文"
+          "$description": "Primary headings and body copy"
         },
         "secondary": {
           "$value": "#B6B6C1",
           "$type": "color",
-          "$description": "辅助文字"
+          "$description": "Secondary supporting copy"
         },
         "muted": {
           "$value": "#9494A2",
           "$type": "color",
-          "$description": "注释与来源"
+          "$description": "Captions, footnotes, and data sources"
         }
       },
       "accent": {
         "fill": {
           "$value": "#E0106A",
           "$type": "color",
-          "$description": "品牌色块、强调柱和强调条段"
+          "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface"
         },
         "onFill": {
           "$value": "#FFFFFF",
           "$type": "color",
-          "$description": "品红色块上的文字"
+          "$description": "Text on brand magenta fill (4.72:1 contrast)"
         },
         "text": {
           "$value": "#FF6FA5",
           "$type": "color",
-          "$description": "强调文字和带下划线的行内链接"
+          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on canvas/surface)"
         },
         "soft": {
           "$value": "#361223",
           "$type": "color",
-          "$description": "浅色强调底，搭配正文或强调文字"
+          "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text"
         }
       },
       "line": {
         "subtle": {
           "$value": "#FFFFFF14",
           "$type": "color",
-          "$description": "装饰分隔线（末两位十六进制 14 约 8% 透明度）"
+          "$description": "Decorative hairline divider (last two hex digits 14 ~= 8% alpha)"
         }
       },
       "chart": {
         "grid": {
           "$value": "#FFFFFF0F",
           "$type": "color",
-          "$description": "图表辅助网格（末两位十六进制 0F 约 6% 透明度）"
+          "$description": "Subtle chart gridline (last two hex digits 0F ~= 6% alpha)"
         },
         "axis": {
           "$value": "#82828E",
           "$type": "color",
-          "$description": "坐标轴线（图形对比度 ≥ 3:1；坐标轴刻度与标签文字请改用 text.primary、text.secondary 或 text.muted）"
+          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
         },
         "focus": {
           "$value": "#FF6FA5",
           "$type": "color",
-          "$description": "强调折线、数据点等图形。小字用 accent.text。"
+          "$description": "Emphasized chart line or point series"
         },
         "base": {
           "$value": "#B6B6C1",
           "$type": "color",
-          "$description": "对照数据，配合虚线使用"
+          "$description": "Comparison / baseline data series (pair with dashed lines)"
         },
         "primary": {
           "$value": "#FAFAFA",
           "$type": "color",
-          "$description": "主要数据，用于未强调的数据组"
+          "$description": "Primary unemphasized data series"
         }
       },
       "state": {
@@ -97,48 +168,48 @@
           "text": {
             "$value": "#76E2AB",
             "$type": "color",
-            "$description": "成功提示文字"
+            "$description": "Success semantic foreground text"
           },
           "bg": {
             "$value": "#103127",
             "$type": "color",
-            "$description": "成功提示背景"
+            "$description": "Success semantic background tint"
           }
         },
         "warning": {
           "text": {
             "$value": "#FFD183",
             "$type": "color",
-            "$description": "警告文字"
+            "$description": "Warning semantic foreground text"
           },
           "bg": {
             "$value": "#3B2911",
             "$type": "color",
-            "$description": "警告背景"
+            "$description": "Warning semantic background tint"
           }
         },
         "error": {
           "text": {
             "$value": "#FF9D96",
             "$type": "color",
-            "$description": "错误提示文字"
+            "$description": "Error semantic foreground text"
           },
           "bg": {
             "$value": "#40191B",
             "$type": "color",
-            "$description": "错误提示背景"
+            "$description": "Error semantic background tint"
           }
         },
         "info": {
           "text": {
             "$value": "#92C8FF",
             "$type": "color",
-            "$description": "说明文字"
+            "$description": "Informational semantic foreground text"
           },
           "bg": {
             "$value": "#132D49",
             "$type": "color",
-            "$description": "说明背景"
+            "$description": "Informational semantic background tint"
           }
         }
       }
@@ -148,90 +219,90 @@
         "canvas": {
           "$value": "#F2F2F4",
           "$type": "color",
-          "$description": "页面背景"
+          "$description": "Primary page canvas background"
         },
         "surface": {
           "$value": "#FFFFFF",
           "$type": "color",
-          "$description": "内容区背景"
+          "$description": "Elevated content card or container background"
         },
         "inset": {
           "$value": "#E4E4E9",
           "$type": "color",
-          "$description": "表头或内嵌区域"
+          "$description": "Table header or recessed inset surface"
         }
       },
       "text": {
         "primary": {
           "$value": "#0B0B0F",
           "$type": "color",
-          "$description": "标题与正文"
+          "$description": "Primary headings and body copy"
         },
         "secondary": {
           "$value": "#55555F",
           "$type": "color",
-          "$description": "辅助文字"
+          "$description": "Secondary supporting copy"
         },
         "muted": {
           "$value": "#62626C",
           "$type": "color",
-          "$description": "注释与来源"
+          "$description": "Captions, footnotes, and data sources"
         }
       },
       "accent": {
         "fill": {
           "$value": "#E0106A",
           "$type": "color",
-          "$description": "品牌色块、强调柱和强调条段"
+          "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface"
         },
         "onFill": {
           "$value": "#FFFFFF",
           "$type": "color",
-          "$description": "品红色块上的文字"
+          "$description": "Text on brand magenta fill (4.72:1 contrast)"
         },
         "text": {
           "$value": "#A50B4D",
           "$type": "color",
-          "$description": "强调文字和带下划线的行内链接"
+          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on canvas/surface)"
         },
         "soft": {
           "$value": "#FBE4EE",
           "$type": "color",
-          "$description": "浅色强调底，搭配正文或强调文字"
+          "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text"
         }
       },
       "line": {
         "subtle": {
           "$value": "#0B0B0F14",
           "$type": "color",
-          "$description": "装饰分隔线（末两位十六进制 14 约 8% 透明度）"
+          "$description": "Decorative hairline divider (last two hex digits 14 ~= 8% alpha)"
         }
       },
       "chart": {
         "grid": {
           "$value": "#0B0B0F0F",
           "$type": "color",
-          "$description": "图表辅助网格（末两位十六进制 0F 约 6% 透明度）"
+          "$description": "Subtle chart gridline (last two hex digits 0F ~= 6% alpha)"
         },
         "axis": {
           "$value": "#777781",
           "$type": "color",
-          "$description": "坐标轴线（图形对比度 ≥ 3:1；坐标轴刻度与标签文字请改用 text.primary、text.secondary 或 text.muted）"
+          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
         },
         "focus": {
           "$value": "#E0106A",
           "$type": "color",
-          "$description": "强调折线、数据点等图形。小字用 accent.text。"
+          "$description": "Emphasized chart line or point series"
         },
         "base": {
           "$value": "#55555F",
           "$type": "color",
-          "$description": "对照数据，配合虚线使用"
+          "$description": "Comparison / baseline data series (pair with dashed lines)"
         },
         "primary": {
           "$value": "#0B0B0F",
           "$type": "color",
-          "$description": "主要数据，用于未强调的数据组"
+          "$description": "Primary unemphasized data series"
         }
       },
       "state": {
@@ -239,48 +310,48 @@
           "text": {
             "$value": "#12643F",
             "$type": "color",
-            "$description": "成功提示文字"
+            "$description": "Success semantic foreground text"
           },
           "bg": {
             "$value": "#E2F6E9",
             "$type": "color",
-            "$description": "成功提示背景"
+            "$description": "Success semantic background tint"
           }
         },
         "warning": {
           "text": {
             "$value": "#794200",
             "$type": "color",
-            "$description": "警告文字"
+            "$description": "Warning semantic foreground text"
           },
           "bg": {
             "$value": "#FFF0CE",
             "$type": "color",
-            "$description": "警告背景"
+            "$description": "Warning semantic background tint"
           }
         },
         "error": {
           "text": {
             "$value": "#9D202A",
             "$type": "color",
-            "$description": "错误提示文字"
+            "$description": "Error semantic foreground text"
           },
           "bg": {
             "$value": "#FEE7E7",
             "$type": "color",
-            "$description": "错误提示背景"
+            "$description": "Error semantic background tint"
           }
         },
         "info": {
           "text": {
             "$value": "#17558F",
             "$type": "color",
-            "$description": "说明文字"
+            "$description": "Informational semantic foreground text"
           },
           "bg": {
             "$value": "#E5F2FF",
             "$type": "color",
-            "$description": "说明背景"
+            "$description": "Informational semantic background tint"
           }
         }
       }
@@ -295,7 +366,7 @@
         "sans-serif"
       ],
       "$type": "fontFamily",
-      "$description": "Chinese headings & body (SIL OFL)"
+      "$description": "Chinese headings and body copy (SIL OFL)"
     },
     "latin": {
       "$value": [
@@ -304,13 +375,14 @@
         "sans-serif"
       ],
       "$type": "fontFamily",
-      "$description": "Latin text & tabular numerals (SIL OFL)"
+      "$description": "Latin text and tabular numerals (SIL OFL)"
     }
   },
   "fontWeight": {
     "regular": {
       "$value": 400,
-      "$type": "fontWeight"
+      "$type": "fontWeight",
+      "$description": "Body copy default weight"
     },
     "bold": {
       "$value": 700,
@@ -324,6 +396,50 @@
         "$value": "0px",
         "$type": "dimension",
         "$description": "Sharp corners by default across charts, tables, blocks, and body images"
+      }
+    },
+    "spacing": {
+      "1": {
+        "$value": "4px",
+        "$type": "dimension",
+        "$description": "Micro gap (icon-to-label, tight badge padding)"
+      },
+      "2": {
+        "$value": "12px",
+        "$type": "dimension",
+        "$description": "Image-to-caption gap (12 px)"
+      },
+      "3": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "Within-group spacing & presentation grid gutter (24 px)"
+      },
+      "4": {
+        "$value": "48px",
+        "$type": "dimension",
+        "$description": "Minimum separation between distinct groups (48 px)"
+      },
+      "5": {
+        "$value": "80px",
+        "$type": "dimension",
+        "$description": "Major section separation on slides (80 px)"
+      },
+      "6": {
+        "$value": "128px",
+        "$type": "dimension",
+        "$description": "Hero / cover breathing space (128 px)"
+      }
+    },
+    "letterSpacing": {
+      "label": {
+        "$value": "0.12em",
+        "$type": "dimension",
+        "$description": "Uppercase / section kicker tracking"
+      },
+      "cn": {
+        "$value": "0.02em",
+        "$type": "dimension",
+        "$description": "Subtle CJK body/heading tracking"
       }
     },
     "presentation": {
@@ -386,32 +502,6 @@
       "measure": {
         "$value": "680px",
         "$type": "dimension"
-      },
-      "gap": {
-        "1": {
-          "$value": "4px",
-          "$type": "dimension"
-        },
-        "2": {
-          "$value": "12px",
-          "$type": "dimension"
-        },
-        "3": {
-          "$value": "24px",
-          "$type": "dimension"
-        },
-        "4": {
-          "$value": "48px",
-          "$type": "dimension"
-        },
-        "5": {
-          "$value": "80px",
-          "$type": "dimension"
-        },
-        "6": {
-          "$value": "128px",
-          "$type": "dimension"
-        }
       }
     },
     "webReport": {

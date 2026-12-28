@@ -1,8 +1,8 @@
 # KIGLAND 设计系统
 
-[English](README.md) | **简体中文**
+[English](README.md) | **简体中文** · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> 版本 `v1.0.1` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师与 AI Agent 直接读取。
+> 版本 `v1.1.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
 > 快速下载：[`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) · [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) · [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
 
 ![banner.png](art/banner.png)
@@ -19,6 +19,18 @@
 ```text
 阅读 https://github.com/kigland/kigland-design-system 中的《KIGLAND 设计系统》，把报告改成适合阅读的设计。统一标题层级、字号和间距。参考「常用图表模板」，按读者关心的问题重绘图表。保留原有数字、单位、统计口径、来源和结论。
 ```
+
+### 设计原则
+
+遇到规范未列举的新载体或联名物料时，按以下四条原则判断：
+
+**1. 角色居中，版面退后。**真人佩戴与角色神态承载情绪；底色、字体和线条保持中性克制，不抢主体风头。
+
+**2. 一页一重点，克制用品红。**品红只作单一视觉锚点（演示稿面积 ≤ 8%）；用留白与细线分组，少堆边框与渐变。
+
+**3. 实拍优先，拒绝伪造。**产品与人物统一用实物实拍并保留现场光影；不用 AI 生成或重绘产品照片。
+
+**4. 结构精准，表达温柔。**直角几何、等宽数字与达标对比度构成骨架；文案清晰、克制、温柔、不夸大。
 
 ## 主题与配色
 
@@ -40,7 +52,9 @@
 
 **品红色块上用白字，对比度为 4.72∶1。**品牌色 #E0106A 用于小字时，在两种页面背景上的对比度都不足。强调文字在暗底上用浅粉，在亮底上用深品红。
 
-普通文字与背景的对比度至少为 4.5∶1，关键图形和线条至少为 3∶1。照片上叠字时，按文字下方的实际底色检查。
+普通文字与背景的对比度至少为 4.5∶1，关键图形和线条至少为 3∶1。照片上叠白字时，底部或左侧加暗色渐暗遮罩（rgba(8,8,10,0) 至 0.72–0.78），遮罩不盖面部。
+
+不仅靠颜色区分信息。图表和状态提示同时配合实线/虚线、实心/空心点形或文字标签，让红绿色盲读者和黑白打印件同样可读。
 
 ### 底色与状态色
 
@@ -83,7 +97,9 @@
 
 ![grid.png](art/grid.png)
 
-阅读用演示稿的正文行高为字号的 1.6 倍。图片和图注之间留 12 px，同组内容之间留 24 px，组与组之间至少留 48 px。
+阅读用演示稿的正文行高为字号的 1.6 倍。统一间距标尺为 4 / 12 / 24 / 48 / 80 / 128 px：图文留 12 px，组内留 24 px，组间至少留 48 px，大节间隔 80 px。
+
+表格与核心指标开启等宽数字（tabular-nums），便于纵向对齐。中文与英文、数字之间留一个半角空格，中文全角标点前后不加空格。标签字距用 0.12 em，中文正文微调 0.02 em；演示大字阶（display 160、statement 112、lead 40、label 24）见设计变量文件。
 
 长文网页的正文宽度建议不超过 680 px，行高为字号的 1.65 倍。
 
@@ -94,6 +110,12 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 图表底板、柱条、表格、色块和正文配图用直角，圆角半径为 0。用留白或细线分组。
 
 圆角仅用于有明确工艺或版式要求的物料，如名片裁切（R4.9 mm）和商品页的胶囊标签。标志、数据圆点和人像圆盘保留原形。
+
+### 图标与二维码
+
+功能与数据图标基于 24 px 网格，统一用 1.5–2 px 单色描边（取 text.primary、text.secondary 或 accent.text）；同组不混用描边与实心，不用多彩渐变或拟物立体图标。
+
+印刷二维码边长不小于 15 mm，四周留至少 4 个模块静区，放在浅色实底（#FFFFFF 或 #F2F2F4）上；导出 PDF 转为矢量路径后，用真机扫码验证。
 
 ## 标志
 
@@ -106,25 +128,29 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 | LOGO 版本与使用场景 | 预览 | 下载原件 |
 | --- | --- | --- |
 | **白色图形标**<br/>演示封面等深色背景 | <img src="art/preview-01.png" alt="preview-01.png" width="140"/> | [`logo-mark-white.svg`](logos/logo-mark-white.svg) |
-| **黑色图形标**<br/>演示封面、报告封面的浅色区域 | <img src="art/preview-02.png" alt="preview-02.png" width="140"/> | [`logo-mark-black.svg`](logos/logo-mark-black.svg) |
+| **黑色图形标**<br/>报告封面、浅底商品页等浅色区域 | <img src="art/preview-02.png" alt="preview-02.png" width="140"/> | [`logo-mark-black.svg`](logos/logo-mark-black.svg) |
 | **白色图形标，上下留白**<br/>深底方形头像或应用图标 | <img src="art/preview-03.png" alt="preview-03.png" width="140"/> | [`logo-mark.svg`](logos/logo-mark.svg) |
 | **白色图形标，透明底**<br/>深色背景，需要 PNG 时 | <img src="art/preview-04.png" alt="preview-04.png" width="140"/> | [`logo-icon-white.png`](logos/logo-icon-white.png) |
 | **单色黑色图形标**<br/>浅底单色工艺（烫金、丝印、印章、激光雕刻） | <img src="art/preview-05.png" alt="preview-05.png" width="140"/> | [`logo-mark-mono-black.svg`](logos/logo-mark-mono-black.svg) |
 | **单色白色图形标**<br/>深底单色工艺（丝印、刺绣、压印） | <img src="art/preview-06.png" alt="preview-06.png" width="140"/> | [`logo-mark-mono-white.svg`](logos/logo-mark-mono-white.svg) |
-| **墨色横标**<br/>白底或浅底横版署名 | <img src="art/preview-07.png" alt="preview-07.png" width="140"/> | [`KIGLAND-card-dark.svg`](logos/KIGLAND-card-dark.svg) |
-| **白色横标**<br/>深色封面或折页横版署名 | <img src="art/preview-08.png" alt="preview-08.png" width="140"/> | [`KIGLAND-fold-white.svg`](logos/KIGLAND-fold-white.svg) |
-| **深棕色图形标，透明底**<br/>浅底商品页，单独展示面具 | <img src="art/preview-09.png" alt="preview-09.png" width="140"/> | [`logo-icon-dark.png`](logos/logo-icon-dark.png) |
-| **白色组合标**<br/>深底商品页，同时展示品牌名 | <img src="art/preview-10.png" alt="preview-10.png" width="140"/> | [`logo-lockup.svg`](logos/logo-lockup.svg) |
-| **墨色组合标**<br/>浅底商品页，同时展示品牌名 | <img src="art/preview-11.png" alt="preview-11.png" width="140"/> | [`logo-lockup-dark.svg`](logos/logo-lockup-dark.svg) |
-| **白色组合标，透明底**<br/>深底商品页，需要 PNG 时 | <img src="art/preview-12.png" alt="preview-12.png" width="140"/> | [`logo-full-white.png`](logos/logo-full-white.png) |
-| **墨色公司署名，透明底**<br/>公司介绍或页脚已有浅色背景 | <img src="art/preview-13.png" alt="preview-13.png" width="140"/> | [`OPENDOLL-ink.svg`](logos/OPENDOLL-ink.svg) |
-| **墨色公司署名，自带浅底**<br/>展会背板或照片上需加浅色底板 | <img src="art/preview-14.png" alt="preview-14.png" width="140"/> | [`OPENDOLL-ink-on-paper.svg`](logos/OPENDOLL-ink-on-paper.svg) |
-| **白色公司署名，透明底**<br/>深色合作墙或已有深色背景 | <img src="art/preview-15.png" alt="preview-15.png" width="140"/> | [`OPENDOLL-white.svg`](logos/OPENDOLL-white.svg) |
-| **白色公司署名，自带近黑底**<br/>深底公司介绍或展会背板 | <img src="art/preview-16.png" alt="preview-16.png" width="140"/> | [`OPENDOLL-reverse-on-black.svg`](logos/OPENDOLL-reverse-on-black.svg) |
+| **网页图标 Favicon**<br/>浏览器标签页、书签与应用源图标（512 × 512） | <img src="art/preview-07.png" alt="preview-07.png" width="140"/> | [`favicon.svg`](logos/favicon.svg) |
+| **墨色横标**<br/>白底或浅底横版署名 | <img src="art/preview-08.png" alt="preview-08.png" width="140"/> | [`KIGLAND-card-dark.svg`](logos/KIGLAND-card-dark.svg) |
+| **白色横标**<br/>深色封面或折页横版署名 | <img src="art/preview-09.png" alt="preview-09.png" width="140"/> | [`KIGLAND-fold-white.svg`](logos/KIGLAND-fold-white.svg) |
+| **单色黑色横标**<br/>浅底单色印刷、包装盒与手提袋 | <img src="art/preview-10.png" alt="preview-10.png" width="140"/> | [`KIGLAND-card-mono-black.svg`](logos/KIGLAND-card-mono-black.svg) |
+| **单色白色横标**<br/>深底单色丝印、服饰与包装 | <img src="art/preview-11.png" alt="preview-11.png" width="140"/> | [`KIGLAND-fold-mono-white.svg`](logos/KIGLAND-fold-mono-white.svg) |
+| **白色组合标**<br/>深底商品页，同时展示 KIG.LAND | <img src="art/preview-12.png" alt="preview-12.png" width="140"/> | [`logo-lockup.svg`](logos/logo-lockup.svg) |
+| **墨色组合标**<br/>浅底商品页，同时展示 KIG.LAND | <img src="art/preview-13.png" alt="preview-13.png" width="140"/> | [`logo-lockup-dark.svg`](logos/logo-lockup-dark.svg) |
+| **白色组合标，透明底**<br/>深底商品页，需要 PNG 时 | <img src="art/preview-14.png" alt="preview-14.png" width="140"/> | [`logo-full-white.png`](logos/logo-full-white.png) |
+| **墨色公司署名，透明底**<br/>公司介绍或页脚已有浅色背景 | <img src="art/preview-15.png" alt="preview-15.png" width="140"/> | [`OPENDOLL-ink.svg`](logos/OPENDOLL-ink.svg) |
+| **墨色公司署名，自带浅底**<br/>展会背板或照片上需加浅色底板 | <img src="art/preview-16.png" alt="preview-16.png" width="140"/> | [`OPENDOLL-ink-on-paper.svg`](logos/OPENDOLL-ink-on-paper.svg) |
+| **白色公司署名，透明底**<br/>深色合作墙或已有深色背景 | <img src="art/preview-17.png" alt="preview-17.png" width="140"/> | [`OPENDOLL-white.svg`](logos/OPENDOLL-white.svg) |
+| **白色公司署名，自带近黑底**<br/>深底公司介绍或展会背板 | <img src="art/preview-18.png" alt="preview-18.png" width="140"/> | [`OPENDOLL-reverse-on-black.svg`](logos/OPENDOLL-reverse-on-black.svg) |
+| **单色黑色公司署名**<br/>浅底单色印刷、公函与印章 | <img src="art/preview-19.png" alt="preview-19.png" width="140"/> | [`OPENDOLL-mono-black.svg`](logos/OPENDOLL-mono-black.svg) |
+| **单色白色公司署名**<br/>深底单色丝印与包装署名 | <img src="art/preview-20.png" alt="preview-20.png" width="140"/> | [`OPENDOLL-mono-white.svg`](logos/OPENDOLL-mono-white.svg) |
 
-墨色和白色横标对应浅底与深底横版署名，按底色选用原件即可。商品页组合标分深底白标与浅底墨标，保留「KIG.LAND」中的点号；正文中的品牌名写作「偶域 KIGLAND」。
+墨色和白色横标对应浅底与深底横版署名，按底色选用原件。商品页组合标分深底白标与浅底墨标，浅底单独用面具时改用 logo-mark-black.svg（原深棕色位图 logo-icon-dark.png 已于 v1.1.0 停用）。
 
-标志包（13 份转曲 SVG、3 份 PNG 和印刷校样）[`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
+标志包（18 份转曲 SVG、2 份 PNG 和双页印刷校样）[`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
 ### 标志保护区与最小宽度
 
@@ -134,13 +160,30 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 ![clearance.png](art/clearance.png)
 
-标志等比缩放，标准版本保留 0.5 后层透明度。按实际尺寸检查两层面具、圆孔和星形镂空，印刷前用标志包内的校样试印。丝印、烫金、刺绣或激光雕刻等单色工艺，直接使用无透明度单色图形标；如需单色组合标，请联系 service@kig.land。
+标志等比缩放，标准版本保留 0.5 后层透明度。印刷前按 100% 打印标志包内的双页校样，检查两层面具、圆孔和星形镂空。丝印、烫金、刺绣、激光雕刻或印章等单色工艺，直接使用 6 份零透明度单色实色原件（*-mono-*.svg）。
 
 ### 标志误用
 
 ![misuse.png](art/misuse.png)
 
 不要拉伸标志、更换颜色或添加投影。照片背景杂乱时，把标志移到纯色区域。
+
+### 品牌架构与联合署名
+
+偶域 KIGLAND、KIG.LAND、开源人形 OPENDOLL 与官方角色 Remi 分工明确，按场景对应使用，不混写。
+
+| 品牌层级 | 定位 | 使用边界 |
+| --- | --- | --- |
+| **偶域 KIGLAND** | 消费主品牌（头壳与 M.A.G.I.C 产品线） | 中文首提写全称「偶域 KIGLAND」，后文写「KIGLAND」；英文一律全大写。 |
+| **KIG.LAND** | 官网域名与商品页组合标 | 仅在商品页图形组合标和网址中保留点号；正文中不把 KIG.LAND 当品牌名。 |
+| **开源人形 OPENDOLL** | 运营主体（苏州开源人形科技有限公司） | 用于公司披露、页脚、合作墙与法律声明；与主视觉品牌标分开摆放。 |
+| **Remi** | 官方代表角色 | 人物示例统一用新版造型实拍；文字、标志和装饰不压面部。 |
+| **联名与授权合作方** | IP 授权 SKU、展会与渠道联名 | 主合作方居左，视觉等高，同底色；配色冲突时双方切单色版。 |
+
+![联合署名几何规范：两侧标志视觉等高（H），1 px 细竖线居中，左右各留 0.5H，外周留白 ≥ 0.25H。](art/cobranding.png)
+*联合署名几何规范：两侧标志视觉等高（H），1 px 细竖线居中，左右各留 0.5H，外周留白 ≥ 0.25H。*
+
+联合海报或活动墙中，主合作方居左，双方标志视觉等高，中间加 1 px 细竖线并各留 0.5H。双方底色一致；若彩色标反差冲突，双方同时改用单色版。
 
 ## 影像
 
@@ -255,20 +298,50 @@ PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）
 
 折页三道折痕距左裁边 71.25、142.5、213.75 mm。商品主图可抠图，由修图软件完成。
 
+### 交付前验收自检
+
+对外提交演示稿、报告、商品页或印刷稿前，按以下十项逐条核对：
+
+| 检查项 | 验收标准 |
+| --- | --- |
+| **1. 品牌称呼** | 中文首提写「偶域 KIGLAND」，后文写「KIGLAND」；英文全大写。 |
+| **2. 主题与品红** | 演示稿默认暗色，长报告默认亮色；单页品红不超过 8%，最多突出一处。 |
+| **3. 对比度与遮罩** | 正文 ≥ 4.5∶1，关键图形 ≥ 3∶1；照片叠白字加渐暗遮罩，不压面部。 |
+| **4. 字体与数字** | 用 Noto Sans SC + Outfit；中文最粗 700；表格和指标开等宽数字。 |
+| **5. 直角几何** | 图表、表格、色块和正文配图用直角；名片 R4.9 mm 与商品胶囊除外。 |
+| **6. 标志与联名** | 原件等比缩放，留白 ≥ H/4；单色工艺用 mono 标；联名竖线各留 0.5H。 |
+| **7. 实拍影像** | 用真实佩戴实拍，不用 AI 生成或重绘；眼睛在上方 1/3，图文不遮脸。 |
+| **8. 图表与表格** | 单图 ≤ 3 色，柱条从零起画，黑白可辨；文字左对齐，数字右对齐。 |
+| **9. 印前与二维码** | 名片折页出血 3 mm，安全距 ≥ 4 mm，文字转曲；二维码 ≥ 15 mm 且扫码通过。 |
+| **10. 打样与授权** | 送印前按 100% 打印校样签样；遵守 CC BY 4.0 署名与商标范围。 |
+
 ## 设计变量与下载
 
 设计变量（Design Token）是颜色、字号等数值的名称。附件含规范参数与选图建议，供设计工具、前端与 Agent 读取。
 
 本文档与设计变量采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可，可署名引用。标志与商标保留所有权利，仅限按本规范用于报道、合作与约定场景；未经书面授权，不得用于商业售卖或暗示官方背书。
 
-v1.0.1（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 同步提供 W3C DTCG、CSS 与 Tailwind v4 格式。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
+v1.1.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 同步提供完整 CSS、Tailwind v4、英文 W3C DTCG 与 AI Agent 索引（llms.txt）。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
 
 ### 更新记录
+
+v1.1.0（2026-12-28）补全公开设计系统结构：新增设计原则、品牌架构与联合署名规范（含示意）、间距标尺与照片叠字遮罩、排版微规则、图标与二维码规范、交付前十项验收自检表；补齐单色实色横标/公司署名与 favicon.svg，停用历史深棕色位图；补全 CSS/Tailwind 排版与间距变量、英文 W3C DTCG、Quick Start、llms.txt 与中英数值自动对账 CI。
 
 v1.0.1（2026-12-28）统一黑白图形标几何与比例（512 × 466），新增单色实色图形标与浅底商品页组合标，重绘印刷校样，补充 W3C DTCG 与 Tailwind v4 变量，GitHub 默认文档切换为英文并提供中文版，修正字体链接与文档评论权限。
 
 v1.0.0（2026-12-28）首个对外公开定版。新增公开仓库、CC BY 4.0 许可与联系入口，补全品牌主体说明，清理配图证件信息，统一标志参数并新增透明底白色公司署名，净化设计变量文件。
 
-## 同步更新
+## 前端快速接入
 
-本仓库为《KIGLAND 设计系统》的对外公开副本，与[飞书主文档](https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd)保持同步。外部读者与 Agent 以本仓库为准。
+```css
+@import "./tokens/kigland.tokens.css";
+@import "./tokens/kigland.tailwind.css"; /* 如使用 Tailwind CSS v4 */
+```
+
+```html
+<html lang="zh-CN" data-theme="light"> <!-- 演示或暗底页面改为 data-theme="dark" -->
+```
+
+## 同步更新与版本政策
+
+本仓库为《KIGLAND 设计系统》的对外公开副本，与[飞书主文档](https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd)保持同步。外部读者、前端工程与 Agent 以本仓库为准。版本号遵循语义化版本（SemVer），详见 [`CHANGELOG.md`](CHANGELOG.md) 与 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
