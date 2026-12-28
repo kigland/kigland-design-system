@@ -20,7 +20,7 @@
 ### Quick Start by Role
 
 - **Designers & Media**: Browse the [**Live Storybook**](https://kigland.github.io/kigland-design-system/) (interactive Light/Dark toggle, WCAG a11y audit, and brand marks), download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip), and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit). For Figma Variables / Tokens Studio, connect [`src/tokens/`](src/tokens/$themes.json).
-- **Web / React Developers (shadcn Registry — Fastest UI Integration)**: Copy-paste KIGLAND's theme bridge and UI components (`Button`, `Badge`, `Card`, `Alert`, `Input`, `Table`, `MetricCard`, `ScrimCard`, `ReportLayout`) directly into your project with zero UI lock-in:
+- **Web / React Developers (shadcn Registry — Theme Bridge Stable / UI Components WIP)**: Use `r/theme.json` to apply KIGLAND tokens to any standard shadcn component. The starter UI components under `registry/kigland/ui/*` are currently **WIP / TODO for redesign** (tracked in [#1](https://github.com/kigland/kigland-design-system/issues/1)):
 
 ```bash
 # Install KIGLAND theme bridge + all core UI components in one command

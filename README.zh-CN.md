@@ -337,7 +337,7 @@ v1.0.0（2026-12-28）首个对外公开定版。新增公开仓库、CC BY 4.0 
 
 ## 前端快速接入（shadcn Registry & Token）
 
-**方式一：类似 shadcn 一键拷贝集成 UI 组件（推荐 React + Tailwind CSS v4）**
+**方式一：shadcn Registry（`r/theme.json` 主题桥接可用；UI 组件为 WIP / TODO，重做计划见 [#1](https://github.com/kigland/kigland-design-system/issues/1)）**
 
 ```bash
 # 一键安装主题桥接 + 全部基础组件

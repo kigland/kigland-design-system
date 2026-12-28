@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InstallBar } from "../components/InstallBar";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardEyebrow, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -27,8 +28,25 @@ export const Overview: StoryObj = {
         </p>
       </div>
 
+      <Alert variant="warning">
+        <AlertTitle>UI Components Status: WIP / TODO</AlertTitle>
+        <AlertDescription>
+          The W3C DTCG token system and <code>r/theme.json</code> bridge are stable. The initial UI components under{" "}
+          <code>registry/kigland/ui/*</code> are early scaffolding scheduled for a full redesign (see{" "}
+          <a
+            href="https://github.com/kigland/kigland-design-system/issues/1"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4"
+          >
+            GitHub Issue #1
+          </a>
+          ).
+        </AlertDescription>
+      </Alert>
+
       <section className="space-y-3">
-        <h2 className="text-xl font-bold">1. Install Everything in One Command</h2>
+        <h2 className="text-xl font-bold">1. Install Theme Bridge (Stable) or Starter Bundle (WIP)</h2>
         <InstallBar item="all" />
         <p className="text-sm text-[var(--kig-text-secondary)]">
           Or install only the KIGLAND theme bridge so every standard shadcn component inherits KIGLAND tokens:
