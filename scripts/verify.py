@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Zero-dependency verification suite for KIGLAND Design System public repository."""
+import json, re, sys
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def rgb(h: str):
+    return [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]
+
+def lum(c):
+    c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+def contrast(a: str, b: str) -> float:
+    x, y = sorted([lum(rgb(a)), lum(rgb(b))], reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+def main():
+    # 1. Validate canonical & DTCG JSON + CSS + Tailwind presets
+    T = json.loads((ROOT / 'tokens/kigland.tokens.json').read_text(encoding='utf-8'))
+    DTCG = json.loads((ROOT / 'tokens/kigland.dtcg.tokens.json').read_text(encoding='utf-8'))
+    css = (ROOT / 'tokens/kigland.tokens.css').read_text(encoding='utf-8')
+    tw = (ROOT / 'tokens/kigland.tailwind.css').read_text(encoding='utf-8')
+    assert T['version'] and T['released']
+    assert 'color' in DTCG and 'dark' in DTCG['color'] and 'light' in DTCG['color']
+    assert '[data-theme="dark"]' in css and '@theme' in tw
+
+    # 2. Verify WCAG contrast across both themes
+    for theme_name, V in T['themes'].items():
+        for bg in ('bg.canvas', 'bg.surface'):
+            for fg in ('text.primary', 'text.secondary', 'text.muted', 'accent.text'):
+                r = contrast(V[fg], V[bg])
+                assert r >= 4.5, f'{theme_name} {fg}/{bg} contrast {r:.2f} < 4.5'
+        for st in ('state.success', 'state.warning', 'state.error', 'state.info'):
+            r = contrast(V[st + '.text'], V[st + '.bg'])
+            assert r >= 4.5, f'{theme_name} {st} contrast {r:.2f} < 4.5'
+        assert round(contrast(V['accent.onFill'], V['accent.fill']), 2) == 4.72
+        assert contrast(V['chart.axis'], V['bg.canvas']) >= 3.0
+
+    # 3. Verify SVG standardization & zero-opacity monochrome marks
+    svgs = sorted((ROOT / 'logos').glob('*.svg'))
+    assert len(svgs) == 13, f'Expected 13 SVGs, found {len(svgs)}'
+    vb_black = re.search(r'viewBox="([^"]+)"', (ROOT / 'logos/logo-mark-black.svg').read_text()).group(1)
+    vb_white = re.search(r'viewBox="([^"]+)"', (ROOT / 'logos/logo-mark-white.svg').read_text()).group(1)
+    assert vb_black == vb_white == '0 0 512 466', (vb_black, vb_white)
+    for mono in ('logo-mark-mono-black.svg', 'logo-mark-mono-white.svg'):
+        txt = (ROOT / 'logos' / mono).read_text()
+        assert 'opacity' not in txt, f'{mono} must not contain opacity'
+    for lk in ('logo-lockup.svg', 'logo-lockup-dark.svg'):
+        txt = (ROOT / 'logos' / lk).read_text()
+        assert 'width="848"' in txt and 'height="214"' in txt, f'{lk} missing explicit dimensions'
+    allowed_fills = {'#0B0B0F', '#FFFFFF', '#F2F2F4', '#08080A', 'none'}
+    for sf in svgs:
+        txt = sf.read_text()
+        fills = set(re.findall(r'fill="([^"]+)"', txt))
+        assert fills <= allowed_fills, f'{sf.name} unexpected fills: {fills}'
+        if 'mono' not in sf.name:
+            ops = set(re.findall(r'(?:fill-)?opacity="([^"]+)"', txt))
+            assert ops == {'0.5'}, f'{sf.name} unexpected opacities: {ops}'
+
+    # 4. Verify dist/KIGLAND-logos.zip matches logos/ byte-for-byte
+    logo_files = sorted(f for f in (ROOT / 'logos').iterdir() if f.is_file() and not f.name.startswith('.'))
+    with ZipFile(ROOT / 'dist/KIGLAND-logos.zip') as zf:
+        znames = sorted(zf.namelist())
+        expected = sorted(f'logos/{f.name}' for f in logo_files)
+        assert znames == expected, (znames, expected)
+        for f in logo_files:
+            assert zf.read(f'logos/{f.name}') == f.read_bytes(), f'ZIP mismatch: {f.name}'
+
+    # 5. Verify README.md and README.zh-CN.md local links, zero space URLs, and privacy sanitization
+    forbidden = ['李明威', 'haiju-yingcai', 'abc74fd3879', '$muted', 'github.com/kigland/kigland-design)', 'github.com/kigland/kigland-design"', 'Gkvnd9NHcoVv96xc7SNcQ2htnye', '内部报告', 'v0.11.0', 'v0.12.0']
+    for doc_name in ('README.md', 'README.zh-CN.md', 'logos/README.md', 'LICENSE'):
+        txt = (ROOT / doc_name).read_text(encoding='utf-8')
+        for bad in forbidden:
+            assert bad not in txt, f'Forbidden string {bad!r} in {doc_name}'
+        # Check relative asset links
+        base_dir = (ROOT / doc_name).parent
+        for m in re.finditer(r'(?:\]\(|src=")((?:art|logos|tokens|dist)/[^")]+|README(?:\.zh-CN)?\.md|LICENSE)', txt):
+            rel = m.group(1)
+            assert (base_dir / rel).exists() or (ROOT / rel).exists(), f'Broken link {rel} in {doc_name}'
+        # Check no spaces in any markdown/html href
+        for m in re.finditer(r'\]\((https?://[^)]+)\)', txt):
+            assert ' ' not in m.group(1), f'Space in URL {m.group(1)!r} in {doc_name}'
+
+    for tf in (ROOT / 'tokens').iterdir():
+        txt = tf.read_text(encoding='utf-8')
+        for bad in forbidden:
+            assert bad not in txt, f'Forbidden string {bad!r} in {tf.name}'
+
+    print(f'PASS: KIGLAND Design System v{T["version"]} ({len(svgs)} SVGs, {len(logo_files)} zip entries, WCAG + links + privacy OK)')
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,35 @@
+/* KIGLAND Design System v1.0.1 (2026-12-28) — Tailwind CSS v4 @theme preset
+ * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+ * Usage: @import "./kigland.tokens.css"; @import "./kigland.tailwind.css";
+ */
+
+@theme {
+  --color-kig-canvas: var(--kig-bg-canvas);
+  --color-kig-surface: var(--kig-bg-surface);
+  --color-kig-inset: var(--kig-bg-inset);
+  --color-kig-text: var(--kig-text-primary);
+  --color-kig-text-secondary: var(--kig-text-secondary);
+  --color-kig-text-muted: var(--kig-text-muted);
+  --color-kig-accent: var(--kig-accent-fill);
+  --color-kig-accent-foreground: var(--kig-accent-onFill);
+  --color-kig-accent-text: var(--kig-accent-text);
+  --color-kig-accent-soft: var(--kig-accent-soft);
+  --color-kig-line: var(--kig-line-subtle);
+  --color-kig-chart-focus: var(--kig-chart-focus);
+  --color-kig-chart-primary: var(--kig-chart-primary);
+  --color-kig-chart-base: var(--kig-chart-base);
+  --color-kig-chart-grid: var(--kig-chart-grid);
+  --color-kig-chart-axis: var(--kig-chart-axis);
+  --color-kig-success: var(--kig-state-success-text);
+  --color-kig-success-bg: var(--kig-state-success-bg);
+  --color-kig-warning: var(--kig-state-warning-text);
+  --color-kig-warning-bg: var(--kig-state-warning-bg);
+  --color-kig-error: var(--kig-state-error-text);
+  --color-kig-error-bg: var(--kig-state-error-bg);
+  --color-kig-info: var(--kig-state-info-text);
+  --color-kig-info-bg: var(--kig-state-info-bg);
+
+  --font-kig-cn: var(--kig-font-cn);
+  --font-kig-display: var(--kig-font-latin);
+  --radius-kig: 0px;
+}

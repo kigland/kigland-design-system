@@ -1,6 +1,6 @@
 {
   "name": "KIGLAND 设计系统",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-12-28",
   "guide": "https://github.com/kigland/kigland-design-system",
   "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
@@ -288,7 +288,9 @@
       "onDark": "logo-mark-white.svg",
       "onLight": "logo-mark-black.svg",
       "squareOnDark": "logo-mark.svg",
-      "pngOnDark": "logo-icon-white.png"
+      "pngOnDark": "logo-icon-white.png",
+      "monoOnLight": "logo-mark-mono-black.svg",
+      "monoOnDark": "logo-mark-mono-white.svg"
     },
     "card": "KIGLAND-card-dark.svg",
     "leaflet": "KIGLAND-fold-white.svg",
@@ -299,7 +301,8 @@
       "onDarkPng": "logo-full-white.png",
       "onLight": "logo-icon-dark.png",
       "onLightKind": "深棕色图形标",
-      "onDarkKind": "KIG.LAND 组合标"
+      "onDarkKind": "KIG.LAND 组合标",
+      "onLightLockup": "logo-lockup-dark.svg"
     },
     "company": {
       "onLight": "OPENDOLL-ink.svg",
@@ -313,7 +316,8 @@
       "white": "#FFFFFF",
       "paperPlate": "#F2F2F4",
       "darkPlate": "#08080A",
-      "backLayerOpacity": 0.5
+      "backLayerOpacity": 0.5,
+      "monoOpacity": null
     },
     "sizing": {
       "clearSpaceHeightRatio": 0.25,
@@ -328,7 +332,7 @@
       }
     },
     "handling": "保持原有比例和透明度。照片背景杂乱时移到纯色区。品牌和公司同时出现时，品牌图形标放在主视觉区，公司署名单独放在页脚。",
-    "monoPrintNote": "丝印、烫金、刺绣、激光雕刻等不支持半透明的单色工艺，请联系 service@kig.land 确认单色线稿或打样效果。",
+    "monoPrintNote": "丝印、烫金、刺绣、激光雕刻等不支持半透明的单色工艺，请直接使用无透明度实色矢量原件 logo-mark-mono-black.svg 或 logo-mark-mono-white.svg；如需组合标单色稿请联系 service@kig.land。",
     "misuse": [
       "拉伸",
       "更换颜色",
@@ -602,5 +606,11 @@
       "印刷品按印厂要求嵌入 CMYK 色彩配置（如 Coated FOGRA39 或 Japan Color 2001 Coated）。屏幕物料用 sRGB。照片用实拍，不用 AI 生成或重绘。",
       "折页三道折痕距左裁边 71.25、142.5、213.75 mm。商品主图可抠图，由修图软件完成。"
     ]
+  },
+  "tokensFormats": {
+    "canonical": "tokens/kigland.tokens.json",
+    "dtcg": "tokens/kigland.dtcg.tokens.json",
+    "css": "tokens/kigland.tokens.css",
+    "tailwind": "tokens/kigland.tailwind.css"
   }
 }

@@ -1,4 +1,4 @@
-/* KIGLAND Design System v1.0.0 (2026-12-28)
+/* KIGLAND Design System v1.0.1 (2026-12-28)
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
  * Source: https://github.com/kigland/kigland-design-system
  */
@@ -29,8 +29,8 @@
   --kig-state-info-text: #17558F;
   --kig-state-info-bg: #E5F2FF;
   --kig-chart-primary: #0B0B0F;
-  --kig-font-cn: "Noto Sans SC", sans-serif;
-  --kig-font-latin: "Outfit", sans-serif;
+  --kig-font-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --kig-font-latin: "Outfit", Arial, sans-serif;
   --kig-radius-default: 0px;
 }
 

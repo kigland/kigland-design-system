@@ -1,0 +1,464 @@
+{
+  "$description": "KIGLAND Design System v1.0.1 (2026-12-28) — W3C DTCG Design Tokens. License: CC-BY-4.0.",
+  "color": {
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$value": "#08080A",
+          "$type": "color",
+          "$description": "页面背景"
+        },
+        "surface": {
+          "$value": "#101014",
+          "$type": "color",
+          "$description": "内容区背景"
+        },
+        "inset": {
+          "$value": "#17171C",
+          "$type": "color",
+          "$description": "表头或内嵌区域"
+        }
+      },
+      "text": {
+        "primary": {
+          "$value": "#FAFAFA",
+          "$type": "color",
+          "$description": "标题与正文"
+        },
+        "secondary": {
+          "$value": "#B6B6C1",
+          "$type": "color",
+          "$description": "辅助文字"
+        },
+        "muted": {
+          "$value": "#9494A2",
+          "$type": "color",
+          "$description": "注释与来源"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "#E0106A",
+          "$type": "color",
+          "$description": "品牌色块、强调柱和强调条段"
+        },
+        "onFill": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "品红色块上的文字"
+        },
+        "text": {
+          "$value": "#FF6FA5",
+          "$type": "color",
+          "$description": "强调文字和带下划线的行内链接"
+        },
+        "soft": {
+          "$value": "#361223",
+          "$type": "color",
+          "$description": "浅色强调底，搭配正文或强调文字"
+        }
+      },
+      "line": {
+        "subtle": {
+          "$value": "#FFFFFF14",
+          "$type": "color",
+          "$description": "装饰分隔线（末两位十六进制 14 约 8% 透明度）"
+        }
+      },
+      "chart": {
+        "grid": {
+          "$value": "#FFFFFF0F",
+          "$type": "color",
+          "$description": "图表辅助网格（末两位十六进制 0F 约 6% 透明度）"
+        },
+        "axis": {
+          "$value": "#82828E",
+          "$type": "color",
+          "$description": "坐标轴线（图形对比度 ≥ 3:1；坐标轴刻度与标签文字请改用 text.primary、text.secondary 或 text.muted）"
+        },
+        "focus": {
+          "$value": "#FF6FA5",
+          "$type": "color",
+          "$description": "强调折线、数据点等图形。小字用 accent.text。"
+        },
+        "base": {
+          "$value": "#B6B6C1",
+          "$type": "color",
+          "$description": "对照数据，配合虚线使用"
+        },
+        "primary": {
+          "$value": "#FAFAFA",
+          "$type": "color",
+          "$description": "主要数据，用于未强调的数据组"
+        }
+      },
+      "state": {
+        "success": {
+          "text": {
+            "$value": "#76E2AB",
+            "$type": "color",
+            "$description": "成功提示文字"
+          },
+          "bg": {
+            "$value": "#103127",
+            "$type": "color",
+            "$description": "成功提示背景"
+          }
+        },
+        "warning": {
+          "text": {
+            "$value": "#FFD183",
+            "$type": "color",
+            "$description": "警告文字"
+          },
+          "bg": {
+            "$value": "#3B2911",
+            "$type": "color",
+            "$description": "警告背景"
+          }
+        },
+        "error": {
+          "text": {
+            "$value": "#FF9D96",
+            "$type": "color",
+            "$description": "错误提示文字"
+          },
+          "bg": {
+            "$value": "#40191B",
+            "$type": "color",
+            "$description": "错误提示背景"
+          }
+        },
+        "info": {
+          "text": {
+            "$value": "#92C8FF",
+            "$type": "color",
+            "$description": "说明文字"
+          },
+          "bg": {
+            "$value": "#132D49",
+            "$type": "color",
+            "$description": "说明背景"
+          }
+        }
+      }
+    },
+    "light": {
+      "bg": {
+        "canvas": {
+          "$value": "#F2F2F4",
+          "$type": "color",
+          "$description": "页面背景"
+        },
+        "surface": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "内容区背景"
+        },
+        "inset": {
+          "$value": "#E4E4E9",
+          "$type": "color",
+          "$description": "表头或内嵌区域"
+        }
+      },
+      "text": {
+        "primary": {
+          "$value": "#0B0B0F",
+          "$type": "color",
+          "$description": "标题与正文"
+        },
+        "secondary": {
+          "$value": "#55555F",
+          "$type": "color",
+          "$description": "辅助文字"
+        },
+        "muted": {
+          "$value": "#62626C",
+          "$type": "color",
+          "$description": "注释与来源"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "#E0106A",
+          "$type": "color",
+          "$description": "品牌色块、强调柱和强调条段"
+        },
+        "onFill": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "品红色块上的文字"
+        },
+        "text": {
+          "$value": "#A50B4D",
+          "$type": "color",
+          "$description": "强调文字和带下划线的行内链接"
+        },
+        "soft": {
+          "$value": "#FBE4EE",
+          "$type": "color",
+          "$description": "浅色强调底，搭配正文或强调文字"
+        }
+      },
+      "line": {
+        "subtle": {
+          "$value": "#0B0B0F14",
+          "$type": "color",
+          "$description": "装饰分隔线（末两位十六进制 14 约 8% 透明度）"
+        }
+      },
+      "chart": {
+        "grid": {
+          "$value": "#0B0B0F0F",
+          "$type": "color",
+          "$description": "图表辅助网格（末两位十六进制 0F 约 6% 透明度）"
+        },
+        "axis": {
+          "$value": "#777781",
+          "$type": "color",
+          "$description": "坐标轴线（图形对比度 ≥ 3:1；坐标轴刻度与标签文字请改用 text.primary、text.secondary 或 text.muted）"
+        },
+        "focus": {
+          "$value": "#E0106A",
+          "$type": "color",
+          "$description": "强调折线、数据点等图形。小字用 accent.text。"
+        },
+        "base": {
+          "$value": "#55555F",
+          "$type": "color",
+          "$description": "对照数据，配合虚线使用"
+        },
+        "primary": {
+          "$value": "#0B0B0F",
+          "$type": "color",
+          "$description": "主要数据，用于未强调的数据组"
+        }
+      },
+      "state": {
+        "success": {
+          "text": {
+            "$value": "#12643F",
+            "$type": "color",
+            "$description": "成功提示文字"
+          },
+          "bg": {
+            "$value": "#E2F6E9",
+            "$type": "color",
+            "$description": "成功提示背景"
+          }
+        },
+        "warning": {
+          "text": {
+            "$value": "#794200",
+            "$type": "color",
+            "$description": "警告文字"
+          },
+          "bg": {
+            "$value": "#FFF0CE",
+            "$type": "color",
+            "$description": "警告背景"
+          }
+        },
+        "error": {
+          "text": {
+            "$value": "#9D202A",
+            "$type": "color",
+            "$description": "错误提示文字"
+          },
+          "bg": {
+            "$value": "#FEE7E7",
+            "$type": "color",
+            "$description": "错误提示背景"
+          }
+        },
+        "info": {
+          "text": {
+            "$value": "#17558F",
+            "$type": "color",
+            "$description": "说明文字"
+          },
+          "bg": {
+            "$value": "#E5F2FF",
+            "$type": "color",
+            "$description": "说明背景"
+          }
+        }
+      }
+    }
+  },
+  "fontFamily": {
+    "cn": {
+      "$value": [
+        "Noto Sans SC",
+        "PingFang SC",
+        "Microsoft YaHei",
+        "sans-serif"
+      ],
+      "$type": "fontFamily",
+      "$description": "Chinese headings & body (SIL OFL)"
+    },
+    "latin": {
+      "$value": [
+        "Outfit",
+        "Arial",
+        "sans-serif"
+      ],
+      "$type": "fontFamily",
+      "$description": "Latin text & tabular numerals (SIL OFL)"
+    }
+  },
+  "fontWeight": {
+    "regular": {
+      "$value": 400,
+      "$type": "fontWeight"
+    },
+    "bold": {
+      "$value": 700,
+      "$type": "fontWeight",
+      "$description": "Maximum weight for CJK headings"
+    }
+  },
+  "dimension": {
+    "radius": {
+      "default": {
+        "$value": "0px",
+        "$type": "dimension",
+        "$description": "Sharp corners by default across charts, tables, blocks, and body images"
+      }
+    },
+    "presentation": {
+      "fontSize": {
+        "display": {
+          "$value": "160px",
+          "$type": "dimension"
+        },
+        "statement": {
+          "$value": "112px",
+          "$type": "dimension"
+        },
+        "h1": {
+          "$value": "80px",
+          "$type": "dimension"
+        },
+        "h2": {
+          "$value": "56px",
+          "$type": "dimension"
+        },
+        "lead": {
+          "$value": "40px",
+          "$type": "dimension"
+        },
+        "body": {
+          "$value": "28px",
+          "$type": "dimension"
+        },
+        "label": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "small": {
+          "$value": "20px",
+          "$type": "dimension"
+        }
+      },
+      "margin": {
+        "x": {
+          "$value": "120px",
+          "$type": "dimension"
+        },
+        "top": {
+          "$value": "96px",
+          "$type": "dimension"
+        },
+        "bottom": {
+          "$value": "64px",
+          "$type": "dimension"
+        }
+      },
+      "gutter": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "contentWidth": {
+        "$value": "1680px",
+        "$type": "dimension"
+      },
+      "measure": {
+        "$value": "680px",
+        "$type": "dimension"
+      },
+      "gap": {
+        "1": {
+          "$value": "4px",
+          "$type": "dimension"
+        },
+        "2": {
+          "$value": "12px",
+          "$type": "dimension"
+        },
+        "3": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "4": {
+          "$value": "48px",
+          "$type": "dimension"
+        },
+        "5": {
+          "$value": "80px",
+          "$type": "dimension"
+        },
+        "6": {
+          "$value": "128px",
+          "$type": "dimension"
+        }
+      }
+    },
+    "webReport": {
+      "title": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "subheading": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "footnote": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "measure": {
+        "$value": "680px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "number": {
+    "lineHeight": {
+      "display": {
+        "$value": 0.94,
+        "$type": "number"
+      },
+      "tight": {
+        "$value": 1.1,
+        "$type": "number"
+      },
+      "snug": {
+        "$value": 1.25,
+        "$type": "number"
+      },
+      "body": {
+        "$value": 1.6,
+        "$type": "number"
+      },
+      "webReport": {
+        "$value": 1.65,
+        "$type": "number"
+      }
+    }
+  }
+}

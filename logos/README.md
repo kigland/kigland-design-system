@@ -1,53 +1,56 @@
-# 偶域 KIGLAND 与开源人形 OPENDOLL 标志
+# KIGLAND & OPENDOLL Brand Marks
 
-偶域 KIGLAND 创立于 2024 年，由苏州开源人形科技有限公司（OPENDOLL）运营。首图和演示封面默认用独立面具图形标。品牌和公司同时出现时，图形标放在主视觉区，公司署名放在页脚。
+**KIGLAND (偶域 KIGLAND)** was founded in 2024 and is operated by **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司 / OPENDOLL)**. Use the standalone mask mark by default on covers and hero sections. When both brand and legal entity appear together, place the KIGLAND mark in the primary visual area and the OPENDOLL signature in the footer.
 
-公开设计规范：https://github.com/kigland/kigland-design-system
+Public Design System: https://github.com/kigland/kigland-design-system
 
-## 偶域 KIGLAND 品牌标志
+## KIGLAND Brand Marks
 
-| 适用场合 | 标志 | 文件名 |
+| Use case | Variant | File |
 | --- | --- | --- |
-| 深色背景上单独放面具 | 白色图形标 | [logo-mark-white.svg](logo-mark-white.svg) |
-| 浅色背景上单独放面具 | 黑色图形标 | [logo-mark-black.svg](logo-mark-black.svg) |
-| 深色背景上的方形图标 | 白色面具，保留上下留白 | [logo-mark.svg](logo-mark.svg) |
-| 深色背景，需要 PNG 时 | 白色图形标，透明底 | [logo-icon-white.png](logo-icon-white.png) |
-| 白底或浅底横版署名 | 墨色横标 | [KIGLAND-card-dark.svg](KIGLAND-card-dark.svg) |
-| 深底横版署名 | 白色横标 | [KIGLAND-fold-white.svg](KIGLAND-fold-white.svg) |
-| 浅底商品页，单独展示面具 | 深棕色图形标，透明底 | [logo-icon-dark.png](logo-icon-dark.png) |
-| 深底商品页，同时展示品牌名 | 白色组合标 | [logo-lockup.svg](logo-lockup.svg) |
-| 深底商品页，需要 PNG 时 | 白色组合标，透明底 | [logo-full-white.png](logo-full-white.png) |
+| Standalone mark on dark background | White mark | [logo-mark-white.svg](logo-mark-white.svg) |
+| Standalone mark on light background | Black mark | [logo-mark-black.svg](logo-mark-black.svg) |
+| Square avatar / app icon on dark background | White mark with vertical padding | [logo-mark.svg](logo-mark.svg) |
+| Dark background (PNG required) | White mark, transparent PNG | [logo-icon-white.png](logo-icon-white.png) |
+| Single-color print on light (foil, silkscreen, laser, stamp) | Solid mono black (no opacity) | [logo-mark-mono-black.svg](logo-mark-mono-black.svg) |
+| Single-color print on dark (foil, silkscreen, laser) | Solid mono white (no opacity) | [logo-mark-mono-white.svg](logo-mark-mono-white.svg) |
+| Horizontal lockup on light background | Ink horizontal lockup | [KIGLAND-card-dark.svg](KIGLAND-card-dark.svg) |
+| Horizontal lockup on dark background | White horizontal lockup | [KIGLAND-fold-white.svg](KIGLAND-fold-white.svg) |
+| Product page on light background (standalone) | Dark brown mark, transparent PNG | [logo-icon-dark.png](logo-icon-dark.png) |
+| Product page lockup on dark background | White `KIG.LAND` lockup | [logo-lockup.svg](logo-lockup.svg) |
+| Product page lockup on light background | Ink `KIG.LAND` lockup | [logo-lockup-dark.svg](logo-lockup-dark.svg) |
+| Product page lockup on dark (PNG required) | White `KIG.LAND` lockup, transparent PNG | [logo-full-white.png](logo-full-white.png) |
 
-名片和折页的横标字距略有差异，对外通用横标按底色任选对应原件即可。商品页组合标中的「KIG.LAND」保留点号；正文中的品牌名统一写作「偶域 KIGLAND」（首次出现写全称，之后可写 KIGLAND）。
+The `KIG.LAND` product lockup retains the dot. In prose, write **KIGLAND** (all caps) in English, or **偶域 KIGLAND** on first mention in Chinese followed by **KIGLAND**.
 
-## 开源人形 OPENDOLL 公司署名
+## OPENDOLL Company Signatures
 
-在公司介绍、合作墙或展会背板上，按署名区域的底色选用标志。
+Use in company profiles, legal footers, partner walls, or exhibition backboards according to the underlying background color.
 
-| 适用场合 | 标志 | 文件名 |
+| Use case | Variant | File |
 | --- | --- | --- |
-| 已有浅色背景 | 墨色署名，透明底 | [OPENDOLL-ink.svg](OPENDOLL-ink.svg) |
-| 需要浅色底板 | 墨色署名，自带浅底 | [OPENDOLL-ink-on-paper.svg](OPENDOLL-ink-on-paper.svg) |
-| 已有深色背景 | 白色署名，透明底 | [OPENDOLL-white.svg](OPENDOLL-white.svg) |
-| 需要深色底板 | 白色署名，自带近黑底 | [OPENDOLL-reverse-on-black.svg](OPENDOLL-reverse-on-black.svg) |
+| Existing light background | Ink signature, transparent | [OPENDOLL-ink.svg](OPENDOLL-ink.svg) |
+| Needs a light backing plate | Ink signature on `#F2F2F4` plate | [OPENDOLL-ink-on-paper.svg](OPENDOLL-ink-on-paper.svg) |
+| Existing dark background | White signature, transparent | [OPENDOLL-white.svg](OPENDOLL-white.svg) |
+| Needs a near-black backing plate | White signature on `#08080A` plate | [OPENDOLL-reverse-on-black.svg](OPENDOLL-reverse-on-black.svg) |
 
-## 留白、显示尺寸与特殊工艺
+## Technical Specs, Clear Space & Minimum Width
 
-- 所有 SVG 原件均已转曲，墨色统一为 `#0B0B0F`，浅底为 `#F2F2F4`，近黑底为 `#08080A`，背面阴影层透明度统一为 `0.5`。
-- 等比缩放标志，不拉伸、不换色、不加投影。以标志整体高度为 H，四边各留至少 H/4。照片背景杂乱时，把标志移到纯色区。
-- 丝印、烫金、刺绣、激光雕刻等不支持半透明的单色工艺，请先联系品牌方确认单色线稿或打样效果。
+- All 13 SVGs use outlined vector paths (no live `<text>`). Standard ink is `#0B0B0F`, light plate `#F2F2F4`, dark plate `#08080A`, and two-layer back-mask opacity is uniformly `0.5` (mono variants have no transparency).
+- Scale proportionally. Do not stretch, recolor, add drop shadows, or place over busy imagery.
+- Minimum clear space on all four sides: **H / 4** (where H is the mark height).
 
-| 标志 | 屏幕建议最小宽度 |
+| Mark | Recommended minimum screen width |
 | --- | ---: |
-| 独立图形标 | 40 px |
-| 横标（名片 / 折页） | 144 px |
-| 商品页组合标 | 160 px |
-| 公司署名 | 144 px |
+| Standalone mark (layered or mono) | 40 px |
+| Horizontal lockup | 144 px |
+| Product lockup (`KIG.LAND`) | 160 px |
+| Company signature (`OPENDOLL`) | 144 px |
 
-## 印刷校样
+## Print Proof Sheet
 
-用正式纸张按 100% 打印 [标志印刷校样](KIGLAND-print-test.pdf)。用直尺核对 50 mm 刻度线。图下数字为试印宽度，不代表印刷下限。检查半透明后层、圆孔、星形镂空和文字，记录适合该纸张和工艺的尺寸。
+Print [KIGLAND-print-test.pdf](KIGLAND-print-test.pdf) at **100% scale** on A4 production stock (disable "Fit to page") and verify the 50 mm calibration ruler. Check the two-layer mask separation, circular eye, star cutout, and small text under the actual paper and press process.
 
-## 商标与授权
+## Trademark & License
 
-面具图形标、「偶域 KIGLAND」字样及开源人形 OPENDOLL 标识归苏州开源人形科技有限公司所有，保留所有权利。仅限按本规范用于新闻报道、品牌合作与约定场景；未经书面授权，不得用于商业售卖、衍生商品或暗示官方背书。授权与素材咨询请联系 service@kig.land。
+All marks, logos, and brand names (`偶域 KIGLAND`, `KIG.LAND`, `开源人形 OPENDOLL`) are owned by **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司)**. All rights reserved. Permitted solely for accurate editorial coverage, approved partnerships, and guideline-compliant scenarios. Commercial resale, alteration, or implied endorsement without written consent is prohibited. Inquiries: **service@kig.land**.
