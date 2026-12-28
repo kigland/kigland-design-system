@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "baseUrl": ".",
+    "typeRoots": ["./node_modules/@types"],
+    "paths": {
+      "@/components/ui/*": ["../registry/kigland/ui/*"],
+      "@/components/blocks/*": ["../registry/kigland/blocks/*"],
+      "@/lib/*": ["../registry/kigland/lib/*"],
+      "@kigland/design-tokens": ["../tokens/kigland.tokens.d.ts"],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"],
+      "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
+      "*": ["./node_modules/*"]
+    }
+  },
+  "include": ["src", ".storybook", "../registry/kigland"]
+}

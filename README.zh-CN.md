@@ -1,9 +1,9 @@
 # KIGLAND 设计系统
 
-[English](README.md) | **简体中文** · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
+[English](README.md) | **简体中文** · [**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn 组件库](registry.json) · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> 版本 `v1.2.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
-> 快速下载：[`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
+> 版本 `v1.3.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
+> 快速入口：[**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
 ![banner.png](art/banner.png)
 
@@ -321,9 +321,11 @@ PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）
 
 本文档与设计变量采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可，可署名引用。标志与商标保留所有权利，仅限按本规范用于报道、合作与约定场景；未经书面授权，不得用于商业售卖或暗示官方背书。
 
-v1.2.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供完整分层 W3C DTCG 源文件（`src/tokens/` + Figma Tokens Studio `$themes.json`）、零依赖编译器（`scripts/build_tokens.py`）、CSS/Tailwind v4、ESM/CJS/TypeScript（`@kigland/design-tokens`）、`.pen` 变量映射、JSON Schema 校验与 AI Agent 索引（`llms.txt`）。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
+v1.3.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供在线 [Storybook](https://kigland.github.io/kigland-design-system/) 与 shadcn Registry（`npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/all.json`）、完整分层 W3C DTCG 源文件（`src/tokens/` + `$themes.json`）、零依赖编译器、CSS/Tailwind v4/shadcn 桥接、ESM/CJS/TypeScript（`@kigland/design-tokens`）、`.pen` 变量映射与 `llms.txt`。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
 
 ### 更新记录
+
+v1.3.0（2026-12-28）新增 shadcn/ui 组件注册表与在线 Storybook（GitHub Pages）：`scripts/build_tokens.py` 自动编译 `tokens/kigland.shadcn.css` 将 KIGLAND Token 桥接到标准 shadcn 变量；新增 `registry/kigland/` 源码与 `scripts/build_registry.py`（编译 `registry.json` 与 12 份 `public/r/*.json`，含 `theme`、`button`、`badge`、`card`、`alert`、`input`、`table`、`metric-card`、`scrim-card`、`report-layout` 与一键 `all`）；新增独立 `storybook/`（Storybook 11 + React 19 + Tailwind v4 + `addon-a11y` 零违规 + Light/Dark 切换）并自动部署至 GitHub Pages。
 
 v1.2.0（2026-12-28）完整升级为工程化 Token 系统：拆分 `src/tokens/` 多层 W3C DTCG 源（`primitive`、`semantic.light`、`semantic.dark`、复合 `typography`、`layout` 与 Tokens Studio `$themes.json`），全面启用 `{primitive.*}` 真实别名引用；新增零依赖仓内编译器（`scripts/build_tokens.py`）与零漂移 CI 校验、Token Diff 变更检测（`scripts/diff_tokens.py`）与正式 `schemas/dtcg.schema.json`；新增 `@kigland/design-tokens` `package.json` 及 ESM/CJS/TypeScript `.d.ts` 与 `.pen` 导出；补齐 Web 交互态（hover/active/disabled/focus ring）、边框层级、响应式断点、`zIndex`、动效时长/缓动以及 `prefers-color-scheme` 与 `prefers-reduced-motion` 支持。
 
@@ -333,13 +335,31 @@ v1.0.1（2026-12-28）统一黑白图形标几何与比例（512 × 466），新
 
 v1.0.0（2026-12-28）首个对外公开定版。新增公开仓库、CC BY 4.0 许可与联系入口，补全品牌主体说明，清理配图证件信息，统一标志参数并新增透明底白色公司署名，净化设计变量文件。
 
-## 前端快速接入
+## 前端快速接入（shadcn Registry & Token）
 
-可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.2.0`）或直接引用编译产物：
+**方式一：类似 shadcn 一键拷贝集成 UI 组件（推荐 React + Tailwind CSS v4）**
+
+```bash
+# 一键安装主题桥接 + 全部基础组件
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/all.json
+
+# 或仅安装主题（让所有官方 shadcn 组件自动套用 KIGLAND 双主题与 0px 直角）
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/theme.json
+
+# 或按需安装单个组件
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.json https://kigland.github.io/kigland-design-system/r/table.json
+```
+
+在线浏览全部交互示例、明暗主题切换与无障碍审计：[**KIGLAND Storybook**](https://kigland.github.io/kigland-design-system/)。
+
+**方式二：框架无关 Token 包（零运行时依赖）**
+
+可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.3.0`）或直接引用编译产物：
 
 ```css
 @import "@kigland/design-tokens/css";
 @import "@kigland/design-tokens/tailwind"; /* 如使用 Tailwind CSS v4 */
+@import "@kigland/design-tokens/shadcn";   /* 如需标准 shadcn 变量映射 */
 ```
 
 ```ts

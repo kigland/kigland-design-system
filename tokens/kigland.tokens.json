@@ -1,6 +1,6 @@
 {
   "name": "KIGLAND 设计系统",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "released": "2026-12-28",
   "guide": "https://github.com/kigland/kigland-design-system",
   "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
@@ -637,6 +637,8 @@
     "dtcg": "tokens/kigland.dtcg.tokens.json",
     "css": "tokens/kigland.tokens.css",
     "tailwind": "tokens/kigland.tailwind.css",
+    "shadcn": "tokens/kigland.shadcn.css",
+    "registry": "registry.json",
     "esm": "tokens/kigland.tokens.mjs",
     "cjs": "tokens/kigland.tokens.cjs",
     "types": "tokens/kigland.tokens.d.ts",

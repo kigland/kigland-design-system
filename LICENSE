@@ -2,7 +2,7 @@
 
 ## 1. Documentation & Design Tokens — CC BY 4.0
 
-Unless otherwise noted below, the documentation text (`README.md`, `README.zh-CN.md`, `logos/README.md`, `llms.txt`, `CHANGELOG.md`, `CONTRIBUTING.md`), token sources (`src/tokens/*`), JSON schemas (`schemas/*`), compiled design tokens (`tokens/*`), build/verification scripts (`scripts/*`), and `package.json` in this repository are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+Unless otherwise noted below, the documentation text (`README.md`, `README.zh-CN.md`, `logos/README.md`, `llms.txt`, `CHANGELOG.md`, `CONTRIBUTING.md`), token sources (`src/tokens/*`), JSON schemas (`schemas/*`), compiled design tokens (`tokens/*`), shadcn UI registry sources & manifests (`registry/*`, `public/r/*`, `registry.json`), Storybook source code (`storybook/src/*`, `storybook/.storybook/*`), build/verification scripts (`scripts/*`), and `package.json` in this repository are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 - Summary: https://creativecommons.org/licenses/by/4.0/
 - Legal Code: https://creativecommons.org/licenses/by/4.0/legalcode
@@ -11,7 +11,7 @@ You are free to share and adapt the documentation and design tokens with appropr
 
 ## 2. Trademarks, Logos & Character Photography — All Rights Reserved
 
-All brand marks, logos (`logos/*`, `dist/KIGLAND-logos.zip`), product names (`偶域 KIGLAND`, `KIG.LAND`, `开源人形 OPENDOLL`), and character/brand photography (`art/*` depicting Remi or official marks) are the exclusive property of **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司)** and are **NOT** covered by CC BY 4.0.
+All brand marks, logos (`logos/*`, `dist/KIGLAND-logos.zip`), product names (`偶域 KIGLAND`, `KIG.LAND`, `开源人形 OPENDOLL`), and character/brand photography (`art/*` and `storybook/static/photos/*` depicting Remi or official marks) are the exclusive property of **Suzhou Opendoll Tech Co., Ltd. (苏州开源人形科技有限公司)** and are **NOT** covered by CC BY 4.0.
 
 - All rights reserved.
 - Permitted solely for accurate editorial reporting, approved brand partnerships, and scenarios explicitly permitted in this guideline, strictly following clear-space, color, and non-modification rules.

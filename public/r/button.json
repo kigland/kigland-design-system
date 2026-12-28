@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Sharp 0px KIGLAND button with WCAG AA magenta primary ramp (#E0106A / #C50D5D / #A50B4D), secondary/outline/ghost/destructive/link variants, and 2px focus-visible ring.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst buttonVariants = cva(\n  [\n    \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none\",\n    \"font-medium tracking-[0.02em] select-none cursor-pointer\",\n    \"transition-colors duration-[var(--kig-duration-fast,120ms)] ease-[var(--kig-easing-standard)]\",\n    \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kig-focus-ring)]\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"disabled:bg-[var(--kig-interactive-disabled-bg)] disabled:text-[var(--kig-interactive-disabled-text)] disabled:border-[var(--kig-interactive-disabled-border)]\",\n    \"[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        /** Primary brand magenta CTA — limit to at most ONE primary focal CTA per view (magenta <= 8% area). */\n        primary: [\n          \"bg-[var(--kig-interactive-primary-bg)] text-[var(--kig-interactive-primary-text)]\",\n          \"hover:bg-[var(--kig-interactive-primary-bg-hover)]\",\n          \"active:bg-[var(--kig-interactive-primary-bg-active)]\",\n        ],\n        secondary: [\n          \"border border-[var(--kig-interactive-secondary-border)]\",\n          \"bg-[var(--kig-interactive-secondary-bg)] text-[var(--kig-interactive-secondary-text)]\",\n          \"hover:bg-[var(--kig-interactive-secondary-bg-hover)] hover:border-[var(--kig-line-strong)]\",\n          \"active:bg-[var(--kig-interactive-secondary-bg-active)]\",\n        ],\n        outline: [\n          \"border border-[var(--kig-line-default)] bg-transparent text-[var(--kig-text-primary)]\",\n          \"hover:bg-[var(--kig-interactive-ghost-bg-hover)] hover:border-[var(--kig-line-strong)]\",\n          \"active:bg-[var(--kig-interactive-secondary-bg-active)]\",\n        ],\n        ghost: [\n          \"bg-transparent text-[var(--kig-text-primary)]\",\n          \"hover:bg-[var(--kig-interactive-ghost-bg-hover)]\",\n          \"active:bg-[var(--kig-interactive-secondary-bg-active)]\",\n        ],\n        destructive: [\n          \"bg-[var(--destructive,#9D202A)] text-[var(--destructive-foreground,#FFFFFF)]\",\n          \"hover:opacity-90 active:opacity-80\",\n        ],\n        link: [\n          \"bg-transparent text-[var(--kig-accent-text)] underline-offset-4 hover:underline px-0 h-auto\",\n        ],\n      },\n      size: {\n        sm: \"h-8 px-3 text-xs\",\n        md: \"h-10 px-4 text-sm\",\n        lg: \"h-12 px-6 text-base\",\n        icon: \"size-10 p-0\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n      size: \"md\",\n    },\n  }\n);\n\nexport interface ButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof buttonVariants> {}\n\nfunction Button({ className, variant, size, type = \"button\", ...props }: ButtonProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Button, buttonVariants };\n"
+    }
+  ]
+}

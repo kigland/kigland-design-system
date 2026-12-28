@@ -7,6 +7,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_tokens as BT
+import build_registry as BR
 
 def rgb(h: str):
     return [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]
@@ -20,11 +21,28 @@ def contrast(a: str, b: str) -> float:
     return (x + 0.05) / (y + 0.05)
 
 def main():
-    # 1. Verify src/tokens/ builds deterministically with zero drift vs committed tokens/
+    # 1. Verify src/tokens/ & registry/kigland/ build deterministically with zero drift
     expected = BT.compile_all()
     for path, content in expected.items():
         assert path.exists(), f'Missing compiled artifact: {path.relative_to(ROOT)}'
         assert path.read_text(encoding='utf-8') == content, f'Drift detected in {path.relative_to(ROOT)}; run python3 scripts/build_tokens.py'
+
+    expected_reg = BR.compile_registry()
+    for path, content in expected_reg.items():
+        assert path.exists(), f'Missing registry artifact: {path.relative_to(ROOT)}'
+        assert path.read_text(encoding='utf-8') == content, f'Registry drift in {path.relative_to(ROOT)}; run python3 scripts/build_registry.py'
+
+    reg_root = json.loads((ROOT / 'registry.json').read_text(encoding='utf-8'))
+    assert reg_root['name'] == 'kigland' and len(reg_root['items']) >= 10
+    for it in reg_root['items']:
+        rf = ROOT / 'public/r' / f"{it['name']}.json"
+        item_doc = json.loads(rf.read_text(encoding='utf-8'))
+        assert item_doc['$schema'] == 'https://ui.shadcn.com/schema/registry-item.json'
+        assert item_doc['name'] == it['name'] and item_doc['type'] == it['type']
+
+    # Verify Storybook uses pure graphic icon mark (not wordmark lockup)
+    sb_mgr = (ROOT / 'storybook/.storybook/manager.ts').read_text(encoding='utf-8')
+    assert 'logo-mark-white.svg' in sb_mgr and 'logo-lockup' not in sb_mgr
 
     # 2. Validate package.json, schema, Themes Studio manifests, and all compiled token files
     pkg = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
@@ -38,6 +56,7 @@ def main():
     DTCG = json.loads(dtcg_raw)
     css = (ROOT / 'tokens/kigland.tokens.css').read_text(encoding='utf-8')
     tw = (ROOT / 'tokens/kigland.tailwind.css').read_text(encoding='utf-8')
+    shadcn_css = (ROOT / 'tokens/kigland.shadcn.css').read_text(encoding='utf-8')
     mjs = (ROOT / 'tokens/kigland.tokens.mjs').read_text(encoding='utf-8')
     cjs = (ROOT / 'tokens/kigland.tokens.cjs').read_text(encoding='utf-8')
     dts = (ROOT / 'tokens/kigland.tokens.d.ts').read_text(encoding='utf-8')
@@ -51,7 +70,10 @@ def main():
     # CSS syntax & completeness checks
     assert css.count('{') == css.count('}'), 'Unbalanced braces in kigland.tokens.css'
     assert tw.count('{') == tw.count('}'), 'Unbalanced braces in kigland.tailwind.css'
-    assert '{primitive.' not in css and '{primitive.' not in tw, 'Unresolved DTCG alias leaked into CSS'
+    assert shadcn_css.count('{') == shadcn_css.count('}'), 'Unbalanced braces in kigland.shadcn.css'
+    assert '{primitive.' not in css and '{primitive.' not in tw and '{primitive.' not in shadcn_css, 'Unresolved DTCG alias leaked into CSS'
+    for req_sh in ('--background: var(--kig-bg-canvas);', '--primary: var(--kig-interactive-primary-bg);', '--radius: 0rem;', '@theme inline'):
+        assert req_sh in shadcn_css, f'Missing shadcn bridge rule: {req_sh}'
     for req_css in (
         'color-scheme: light;', 'color-scheme: dark;', '@media (prefers-color-scheme: dark)',
         '@media (prefers-reduced-motion: reduce)', '--kig-accent-on-fill:', '--kig-accent-onFill: var(--kig-accent-on-fill);',

@@ -10,19 +10,22 @@ Thank you for helping keep the **KIGLAND Design System** accurate and useful.
 
 Please open an issue on [GitHub Issues](https://github.com/kigland/kigland-design-system/issues) with a clear description and reproduction or example.
 
-## Editing Design Tokens
+## Editing Design Tokens & UI Registry
 
-Never edit compiled files in `tokens/` directly. All outputs are compiled from `src/tokens/`:
+Never edit compiled files in `tokens/` or `public/r/` directly. All outputs are compiled from `src/tokens/` and `registry/kigland/`:
 
 ```bash
-# 1. Edit layered DTCG sources in src/tokens/*.tokens.json
-# 2. Rebuild all 8 compiled artifacts in tokens/
-python3 scripts/build_tokens.py
+# 1. Edit layered DTCG sources in src/tokens/*.tokens.json or UI sources in registry/kigland/
+# 2. Rebuild all 9 token artifacts + 13 shadcn registry files
+npm run build
 
-# 3. Verify zero-drift build, WCAG AA contrast, JS/TS exports, SVGs, ZIP, and doc parity
-python3 scripts/build_tokens.py --check && python3 scripts/verify.py
+# 3. Verify zero-drift build, WCAG AA contrast, JS/TS exports, registry schema, SVGs, ZIP, and doc parity
+npm run check
 
-# 4. Inspect token additions/changes/removals against main
+# 4. Preview interactively in Storybook (runs in isolated storybook/ workspace)
+npm --prefix storybook install && npm run storybook
+
+# 5. Inspect token additions/changes/removals against main
 python3 scripts/diff_tokens.py --base origin/main --fail-on-breaking
 ```
 

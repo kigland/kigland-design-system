@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input, Textarea & Label",
+  "description": "Sharp 0px form primitives with default/strong border progression, 2px focus ring, disabled tokens, and aria-invalid error styling.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(\n        \"block text-xs font-medium uppercase tracking-[var(--kig-tracking-label,0.12em)]\",\n        \"text-[var(--kig-text-secondary)] select-none\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nconst fieldBase = [\n  \"w-full rounded-none border border-[var(--kig-line-default)]\",\n  \"bg-[var(--kig-bg-surface)] text-[var(--kig-text-primary)]\",\n  \"placeholder:text-[var(--kig-text-muted)]\",\n  \"transition-colors duration-[var(--kig-duration-fast,120ms)]\",\n  \"hover:border-[var(--kig-line-strong)]\",\n  \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kig-focus-ring)] focus-visible:border-[var(--kig-focus-ring)]\",\n  \"disabled:cursor-not-allowed disabled:bg-[var(--kig-interactive-disabled-bg)] disabled:text-[var(--kig-interactive-disabled-text)] disabled:border-[var(--kig-interactive-disabled-border)]\",\n  \"aria-[invalid=true]:border-[var(--kig-state-error-text)] aria-[invalid=true]:focus-visible:outline-[var(--kig-state-error-text)]\",\n];\n\nfunction Input({ className, type = \"text\", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(fieldBase, \"h-10 px-3 text-sm\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(fieldBase, \"min-h-24 px-3 py-2.5 text-sm leading-relaxed\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldHint({\n  className,\n  error = false,\n  ...props\n}: React.HTMLAttributes<HTMLParagraphElement> & { error?: boolean }) {\n  return (\n    <p\n      data-slot=\"field-hint\"\n      className={cn(\n        \"text-xs leading-normal\",\n        error ? \"text-[var(--kig-state-error-text)] font-medium\" : \"text-[var(--kig-text-muted)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input, Textarea, Label, FieldHint };\n"
+    }
+  ]
+}

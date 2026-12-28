@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Sharp 0px content surface with 1px subtle hairline divider and editorial eyebrow/title hierarchy.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"rounded-none bg-[var(--kig-bg-surface)] text-[var(--kig-text-primary)]\",\n        \"border border-[var(--kig-line-subtle)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\"flex flex-col gap-1.5 p-6\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardEyebrow({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {\n  return (\n    <p\n      data-slot=\"card-eyebrow\"\n      className={cn(\n        \"text-xs font-medium uppercase tracking-[var(--kig-tracking-label,0.12em)]\",\n        \"text-[var(--kig-text-muted)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardTitle({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\n        \"text-[var(--kig-text-h2,22px)] font-bold leading-[var(--kig-leading-heading,1.35)]\",\n        \"text-[var(--kig-text-primary)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {\n  return (\n    <p\n      data-slot=\"card-description\"\n      className={cn(\n        \"text-sm leading-relaxed text-[var(--kig-text-secondary)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"card-content\"\n      className={cn(\"px-6 pb-6\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\n        \"flex items-center justify-between gap-3 px-6 py-4\",\n        \"border-t border-[var(--kig-line-subtle)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Card,\n  CardHeader,\n  CardEyebrow,\n  CardTitle,\n  CardDescription,\n  CardContent,\n  CardFooter,\n};\n"
+    }
+  ]
+}

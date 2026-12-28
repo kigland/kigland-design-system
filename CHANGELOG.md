@@ -7,6 +7,13 @@ This repository follows **Semantic Versioning (SemVer)**:
 - **`MINOR`** (`x.Y.0`): Additive tokens, brand marks, diagrams, or new guideline sections that remain backwards-compatible.
 - **`MAJOR`** (`X.0.0`): Renaming or removing existing tokens or official brand mark filenames (preceded by a deprecation notice).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- **shadcn/ui Theme Bridge (`tokens/kigland.shadcn.css`)**: Automatically compiled from `src/tokens/` by `scripts/build_tokens.py`, mapping KIGLAND W3C DTCG tokens to standard shadcn CSS variables (`--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--ring`, `--radius: 0rem`, `--chart-1..5`) and Tailwind CSS v4 `@theme inline`. Also updated `tokens/kigland.tokens.css` to respond to `.dark` in addition to `[data-theme="dark"]`.
+- **Copy-Paste shadcn Component Registry (`registry/kigland/`, `registry.json`, `public/r/*.json`)**: Added zero-dependency `scripts/build_registry.py` (`--check` enforced in CI) compiling 12 static shadcn registry items (`theme`, `utils`, `button`, `badge`, `card`, `alert`, `input`, `table`, `metric-card`, `scrim-card`, `report-layout`, and one-command bundle `all`) conforming to `ui.shadcn.com/schema/registry.json` & `registry-item.json`, verified end-to-end with `npx shadcn@latest add`.
+- **Live Interactive Storybook (`storybook/`) & GitHub Pages Deployment (`.github/workflows/pages.yml`)**: Built with Storybook 11 + React 19 + Vite 8 + Tailwind CSS v4 + `@storybook/addon-docs` + `@storybook/addon-a11y` (zero axe-core violations), featuring pure graphic icon mark (`logo-mark-white.svg`), Light/Dark theme toolbar toggle, copy-to-clipboard `npx shadcn@latest add` install bars, and dual hosting of both the Storybook site and `/r/*.json` registry endpoints at `https://kigland.github.io/kigland-design-system/`.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

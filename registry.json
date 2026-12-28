@@ -1,0 +1,394 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kigland",
+  "homepage": "https://kigland.github.io/kigland-design-system",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "KIGLAND Theme (Light & Dark + WCAG AA Tokens)",
+      "description": "Bridges KIGLAND W3C DTCG tokens into standard shadcn/ui & Tailwind v4 CSS variables (0px sharp geometry, dual WCAG AA themes, Noto Sans SC + Outfit, tabular-nums).",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--kig-font-latin), var(--kig-font-cn)",
+          "font-mono": "var(--kig-font-mono)",
+          "radius-sm": "0px",
+          "radius-md": "0px",
+          "radius-lg": "0px",
+          "radius-xl": "0px"
+        },
+        "light": {
+          "background": "#F2F2F4",
+          "foreground": "#0B0B0F",
+          "card": "#FFFFFF",
+          "card-foreground": "#0B0B0F",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#0B0B0F",
+          "primary": "#E0106A",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#FFFFFF",
+          "secondary-foreground": "#0B0B0F",
+          "muted": "#E4E4E9",
+          "muted-foreground": "#62626C",
+          "accent": "#FBE4EE",
+          "accent-foreground": "#A50B4D",
+          "destructive": "#9D202A",
+          "destructive-foreground": "#FFFFFF",
+          "border": "#0B0B0F26",
+          "input": "#0B0B0F26",
+          "ring": "#A50B4D",
+          "radius": "0rem",
+          "chart-1": "#E0106A",
+          "chart-2": "#0B0B0F",
+          "chart-3": "#55555F",
+          "chart-4": "#17558F",
+          "chart-5": "#12643F",
+          "kig-bg-canvas": "#F2F2F4",
+          "kig-bg-surface": "#FFFFFF",
+          "kig-bg-inset": "#E4E4E9",
+          "kig-text-primary": "#0B0B0F",
+          "kig-text-secondary": "#55555F",
+          "kig-text-muted": "#62626C",
+          "kig-accent-fill": "#E0106A",
+          "kig-accent-on-fill": "#FFFFFF",
+          "kig-accent-text": "#A50B4D",
+          "kig-accent-soft": "#FBE4EE",
+          "kig-line-subtle": "#0B0B0F14",
+          "kig-line-default": "#0B0B0F26",
+          "kig-line-strong": "#62626C",
+          "kig-line-accent": "#A50B4D",
+          "kig-interactive-primary-bg": "#E0106A",
+          "kig-interactive-primary-bg-hover": "#C50D5D",
+          "kig-interactive-primary-bg-active": "#A50B4D",
+          "kig-interactive-primary-text": "#FFFFFF",
+          "kig-interactive-secondary-bg": "#FFFFFF",
+          "kig-interactive-secondary-bg-hover": "#E4E4E9",
+          "kig-interactive-secondary-bg-active": "#D4D4DC",
+          "kig-interactive-secondary-border": "#0B0B0F26",
+          "kig-interactive-secondary-text": "#0B0B0F",
+          "kig-interactive-ghost-bg-hover": "#0B0B0F14",
+          "kig-interactive-disabled-bg": "#E4E4E9",
+          "kig-interactive-disabled-text": "#9494A2",
+          "kig-interactive-disabled-border": "#0B0B0F14",
+          "kig-focus-ring": "#A50B4D",
+          "kig-chart-focus": "#E0106A",
+          "kig-chart-primary": "#0B0B0F",
+          "kig-chart-base": "#55555F",
+          "kig-chart-grid": "#0B0B0F0F",
+          "kig-chart-axis": "#777781",
+          "kig-state-success-text": "#12643F",
+          "kig-state-success-bg": "#E2F6E9",
+          "kig-state-warning-text": "#794200",
+          "kig-state-warning-bg": "#FFF0CE",
+          "kig-state-error-text": "#9D202A",
+          "kig-state-error-bg": "#FEE7E7",
+          "kig-state-info-text": "#17558F",
+          "kig-state-info-bg": "#E5F2FF",
+          "kig-scrim-dark-full": "#08080A8F"
+        },
+        "dark": {
+          "background": "#08080A",
+          "foreground": "#FAFAFA",
+          "card": "#101014",
+          "card-foreground": "#FAFAFA",
+          "popover": "#101014",
+          "popover-foreground": "#FAFAFA",
+          "primary": "#E0106A",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#17171C",
+          "secondary-foreground": "#FAFAFA",
+          "muted": "#17171C",
+          "muted-foreground": "#9494A2",
+          "accent": "#361223",
+          "accent-foreground": "#FF6FA5",
+          "destructive": "#B91C2B",
+          "destructive-foreground": "#FFFFFF",
+          "border": "#FFFFFF26",
+          "input": "#FFFFFF26",
+          "ring": "#FF6FA5",
+          "radius": "0rem",
+          "chart-1": "#FF6FA5",
+          "chart-2": "#FAFAFA",
+          "chart-3": "#B6B6C1",
+          "chart-4": "#92C8FF",
+          "chart-5": "#76E2AB",
+          "kig-bg-canvas": "#08080A",
+          "kig-bg-surface": "#101014",
+          "kig-bg-inset": "#17171C",
+          "kig-text-primary": "#FAFAFA",
+          "kig-text-secondary": "#B6B6C1",
+          "kig-text-muted": "#9494A2",
+          "kig-accent-fill": "#E0106A",
+          "kig-accent-on-fill": "#FFFFFF",
+          "kig-accent-text": "#FF6FA5",
+          "kig-accent-soft": "#361223",
+          "kig-line-subtle": "#FFFFFF14",
+          "kig-line-default": "#FFFFFF26",
+          "kig-line-strong": "#82828E",
+          "kig-line-accent": "#FF6FA5",
+          "kig-interactive-primary-bg": "#E0106A",
+          "kig-interactive-primary-bg-hover": "#C50D5D",
+          "kig-interactive-primary-bg-active": "#A50B4D",
+          "kig-interactive-primary-text": "#FFFFFF",
+          "kig-interactive-secondary-bg": "#17171C",
+          "kig-interactive-secondary-bg-hover": "#22222A",
+          "kig-interactive-secondary-bg-active": "#2D2D37",
+          "kig-interactive-secondary-border": "#FFFFFF26",
+          "kig-interactive-secondary-text": "#FAFAFA",
+          "kig-interactive-ghost-bg-hover": "#FFFFFF14",
+          "kig-interactive-disabled-bg": "#17171C",
+          "kig-interactive-disabled-text": "#62626C",
+          "kig-interactive-disabled-border": "#FFFFFF14",
+          "kig-focus-ring": "#FF6FA5",
+          "kig-chart-focus": "#FF6FA5",
+          "kig-chart-primary": "#FAFAFA",
+          "kig-chart-base": "#B6B6C1",
+          "kig-chart-grid": "#FFFFFF0F",
+          "kig-chart-axis": "#82828E",
+          "kig-state-success-text": "#76E2AB",
+          "kig-state-success-bg": "#103127",
+          "kig-state-warning-text": "#FFD183",
+          "kig-state-warning-bg": "#3B2911",
+          "kig-state-error-text": "#FF9D96",
+          "kig-state-error-bg": "#40191B",
+          "kig-state-info-text": "#92C8FF",
+          "kig-state-info-bg": "#132D49",
+          "kig-scrim-dark-full": "#08080A8F"
+        }
+      },
+      "css": {
+        ":root": {
+          "--kig-scrim-dark-bottom": "linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%)",
+          "--kig-scrim-dark-left": "linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%)",
+          "--kig-font-cn": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+          "--kig-font-latin": "Outfit, Arial, sans-serif",
+          "--kig-font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+          "--kig-tracking-label": "0.12em",
+          "--kig-text-h1": "32px",
+          "--kig-text-h2": "22px",
+          "--kig-text-body": "17px",
+          "--kig-text-footnote": "14px",
+          "--kig-leading-heading": "1.35",
+          "--kig-leading-body": "1.65",
+          "--kig-duration-fast": "120ms",
+          "--kig-duration-normal": "200ms",
+          "--kig-easing-standard": "cubic-bezier(0.2, 0, 0, 1)"
+        },
+        ".kig-tabular": {
+          "font-variant-numeric": "tabular-nums"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":root": {
+            "--kig-duration-fast": "0ms",
+            "--kig-duration-normal": "0ms"
+          }
+        }
+      },
+      "docs": "Toggle dark mode with class=\"dark\" or data-theme=\"dark\" on <html>. Keep brand magenta (#E0106A) <= 8% area and <= 1 focal CTA per view."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn() Class Name Utility",
+      "description": "Standard clsx + tailwind-merge helper used by KIGLAND UI components.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Sharp 0px KIGLAND button with WCAG AA magenta primary ramp (#E0106A / #C50D5D / #A50B4D), secondary/outline/ghost/destructive/link variants, and 2px focus-visible ring.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Paired semantic status & category badge with default 0px sharp corners and optional pill exception for e-commerce product tags.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Sharp 0px content surface with 1px subtle hairline divider and editorial eyebrow/title hierarchy.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "WCAG AA semantic status callout pairing tinted surface, high-contrast text, 2px accent bar, and Lucide icon for non-color redundancy.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input, Textarea & Label",
+      "description": "Sharp 0px form primitives with default/strong border progression, 2px focus ring, disabled tokens, and aria-invalid error styling.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "KIGLAND report table with bg.inset header, left-aligned text, right-aligned tabular-nums TableNumberCell, automatic \"—\" for missing values, and explicit \"0\" for zero.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "description": "Editorial KPI card with 0.12em tracked eyebrow, tabular-nums display numeral, and optional single-anchor magenta top rule.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrim-card",
+      "type": "registry:ui",
+      "title": "Scrim Card",
+      "description": "Real photography card enforcing 0px corners and dark gradient scrims (--kig-scrim-dark-bottom/left) so overlaid white text stays >= 4.5:1 without covering faces.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/ui/scrim-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "report-layout",
+      "type": "registry:block",
+      "title": "Editorial Report Block",
+      "description": "Drop-in KIGLAND light-theme analytical report starter combining KPI row, status alert, tabular breakdown table, and single magenta primary CTA.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/button.json",
+        "https://kigland.github.io/kigland-design-system/r/badge.json",
+        "https://kigland.github.io/kigland-design-system/r/alert.json",
+        "https://kigland.github.io/kigland-design-system/r/metric-card.json",
+        "https://kigland.github.io/kigland-design-system/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kigland/blocks/report-layout.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "KIGLAND Complete UI Starter",
+      "description": "Installs the KIGLAND theme plus all core UI components (Button, Badge, Card, Alert, Input, Table, MetricCard, ScrimCard) in one command.",
+      "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+      "registryDependencies": [
+        "https://kigland.github.io/kigland-design-system/r/theme.json",
+        "https://kigland.github.io/kigland-design-system/r/utils.json",
+        "https://kigland.github.io/kigland-design-system/r/button.json",
+        "https://kigland.github.io/kigland-design-system/r/badge.json",
+        "https://kigland.github.io/kigland-design-system/r/card.json",
+        "https://kigland.github.io/kigland-design-system/r/alert.json",
+        "https://kigland.github.io/kigland-design-system/r/input.json",
+        "https://kigland.github.io/kigland-design-system/r/table.json",
+        "https://kigland.github.io/kigland-design-system/r/metric-card.json",
+        "https://kigland.github.io/kigland-design-system/r/scrim-card.json"
+      ]
+    }
+  ]
+}

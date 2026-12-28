@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrim-card",
+  "type": "registry:ui",
+  "title": "Scrim Card",
+  "description": "Real photography card enforcing 0px corners and dark gradient scrims (--kig-scrim-dark-bottom/left) so overlaid white text stays >= 4.5:1 without covering faces.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/scrim-card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ScrimCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  src: string;\n  alt: string;\n  eyebrow?: string;\n  title: string;\n  caption?: string;\n  /** Choose \"bottom\" (keeps upper-third face unobstructed) or \"left\" for horizontal hero crops. */\n  scrim?: \"bottom\" | \"left\";\n  /** Object-position default keeps eyes near the upper third. */\n  imagePosition?: string;\n}\n\nfunction ScrimCard({\n  src,\n  alt,\n  eyebrow,\n  title,\n  caption,\n  scrim = \"bottom\",\n  imagePosition = \"center 20%\",\n  className,\n  children,\n  ...props\n}: ScrimCardProps) {\n  return (\n    <div\n      data-slot=\"scrim-card\"\n      className={cn(\n        \"relative overflow-hidden rounded-none bg-[#08080A] text-[#FAFAFA]\",\n        \"border border-[var(--kig-line-subtle)]\",\n        className\n      )}\n      {...props}\n    >\n      <img\n        src={src}\n        alt={alt}\n        style={{ objectPosition: imagePosition }}\n        className=\"block h-full w-full object-cover\"\n      />\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0\"\n        style={{\n          background:\n            scrim === \"left\"\n              ? \"linear-gradient(90deg, rgba(8,8,10,0.86) 0%, rgba(8,8,10,0.52) 42%, rgba(8,8,10,0) 72%)\"\n              : \"linear-gradient(180deg, rgba(8,8,10,0) 52%, rgba(8,8,10,0.68) 76%, rgba(8,8,10,0.88) 100%)\",\n        }}\n      />\n      <div\n        className={cn(\n          \"absolute inset-0 flex p-6\",\n          scrim === \"left\"\n            ? \"flex-col justify-center max-w-[60%]\"\n            : \"flex-col justify-end\"\n        )}\n      >\n        {eyebrow && (\n          <p className=\"text-xs font-medium uppercase tracking-[var(--kig-tracking-label,0.12em)] text-[#FF6FA5]\">\n            {eyebrow}\n          </p>\n        )}\n        <div className=\"mt-1.5 text-xl font-bold leading-snug text-[#FAFAFA]\">\n          {title}\n        </div>\n        {caption && (\n          <p className=\"mt-1.5 text-sm leading-relaxed text-[#E4E4E9]\">\n            {caption}\n          </p>\n        )}\n        {children && <div className=\"mt-4\">{children}</div>}\n      </div>\n    </div>\n  );\n}\n\nexport { ScrimCard };\n"
+    }
+  ]
+}

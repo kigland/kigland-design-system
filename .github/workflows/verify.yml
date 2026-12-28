@@ -18,14 +18,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Verify compiled tokens match src/tokens/
-        run: python3 scripts/build_tokens.py --check
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - name: Verify compiled tokens & shadcn registry match sources
+        run: |
+          python3 scripts/build_tokens.py --check
+          python3 scripts/build_registry.py --check
       - name: Run full design system verification
         run: python3 scripts/verify.py
       - name: Smoke-test ESM and CommonJS exports
         run: |
           node -e "import('./tokens/kigland.tokens.mjs').then(m => { if (m.tokens.themes.dark['accent.fill'] !== '#E0106A') process.exit(1); console.log('ESM OK:', m.tokens.version); })"
           node -e "const t = require('./tokens/kigland.tokens.cjs'); if (t.themes.light['bg.canvas'] !== '#F2F2F4') process.exit(1); console.log('CJS OK:', t.version);"
+      - name: Type-check & build Storybook
+        working-directory: storybook
+        run: npm ci && npx tsc --noEmit && npm run build-storybook
       - name: Check token diff vs base branch (PR)
         if: github.event_name == 'pull_request'
         run: python3 scripts/diff_tokens.py --base "origin/${{ github.base_ref }}"

@@ -1,10 +1,10 @@
 # KIGLAND Design System
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
+**English** | [简体中文](README.zh-CN.md) · [**Live Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn Registry](registry.json) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> Version `v1.2.0` · Released `2026-12-28` · Official public visual identity, design tokens, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+> Version `v1.3.0` · Released `2026-12-28` · Official public visual identity, W3C DTCG design tokens, shadcn/ui component registry, Storybook, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 >
-> Quick downloads: [`src/tokens/`](src/tokens/primitive.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
+> Quick links: [**Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/primitive.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
 ![KIGLAND Design System Cover](art/en/banner.png)
 
@@ -13,29 +13,39 @@
 | Topic | Details |
 | --- | --- |
 | **Purpose** | Official public visual and production guide for KIGLAND (`偶域 KIGLAND`), built for external partners, media, designers, frontend engineers, and prepress vendors. |
-| **Scope** | Covers **presentations, reports, charts, brand marks, photography, and print collateral**. Software UX / interactive component libraries are out of scope for `v1.x`. |
+| **Scope** | Covers **presentations, reports, charts, brand marks, photography, print collateral, W3C DTCG tokens, and a lightweight shadcn-compatible Web UI registry + Storybook**. |
 | **Brand Naming** | Write `KIGLAND` in all caps in English (never `Kigland`). In Chinese copy, write the full name `偶域 KIGLAND` on first mention, then `KIGLAND`. |
 | **Writing Standard** | Follow [KIGLAND Writing Guide (`kigland-writing`)](https://github.com/kigland/kigland-writing) for Chinese copy. External readers and agents should treat this GitHub repository as the canonical public mirror (synced with the [Feishu primary doc](https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd)). Specific partner or print-shop specifications take precedence when explicitly provided. |
 
 ### Quick Start by Role
 
-- **Designers & Media**: Download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (18 outlined SVGs + 2 PNGs + 2-page A4 print proof) and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit). For Figma Variables / Tokens Studio, connect the multi-file source directory [`src/tokens/`](src/tokens/$themes.json) (includes `$themes.json` for Light & Dark modes).
-- **Frontend Developers**: Install directly from GitHub (`npm install github:kigland/kigland-design-system#v1.2.0`) or import CSS / Tailwind v4 / typed JS modules:
+- **Designers & Media**: Browse the [**Live Storybook**](https://kigland.github.io/kigland-design-system/) (interactive Light/Dark toggle, WCAG a11y audit, and brand marks), download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip), and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit). For Figma Variables / Tokens Studio, connect [`src/tokens/`](src/tokens/$themes.json).
+- **Web / React Developers (shadcn Registry — Fastest UI Integration)**: Copy-paste KIGLAND's theme bridge and UI components (`Button`, `Badge`, `Card`, `Alert`, `Input`, `Table`, `MetricCard`, `ScrimCard`, `ReportLayout`) directly into your project with zero UI lock-in:
+
+```bash
+# Install KIGLAND theme bridge + all core UI components in one command
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/all.json
+
+# Or install only the theme bridge (so ANY standard shadcn component inherits KIGLAND tokens)
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/theme.json
+
+# Or install individual components
+npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.json https://kigland.github.io/kigland-design-system/r/table.json
+```
+
+- **Framework-Agnostic Frontend Developers**: Install zero-dependency tokens directly (`npm install github:kigland/kigland-design-system#v1.3.0`) and import CSS / Tailwind v4 / shadcn bridge / typed ESM:
 
 ```css
 @import "@kigland/design-tokens/css";
 @import "@kigland/design-tokens/tailwind"; /* optional: Tailwind CSS v4 */
+@import "@kigland/design-tokens/shadcn";   /* optional: shadcn variable bridge */
 ```
 
 ```ts
 import { tokens, lightTheme, darkTheme } from "@kigland/design-tokens";
 ```
 
-```html
-<html lang="en" data-theme="light"> <!-- or data-theme="dark"; auto-follows OS prefers-color-scheme when unset -->
-```
-
-- **Token Pipeline & Maintainers**: Edit layered W3C DTCG sources under `src/tokens/` (`primitive`, `semantic.light`, `semantic.dark`, `typography`, `layout`) and compile all 8 outputs with zero external dependencies: `npm run build && npm run check`.
+- **Token Pipeline & Maintainers**: Edit layered W3C DTCG sources in `src/tokens/` or component sources in `registry/kigland/`, then compile & verify: `npm run build && npm run check` (preview locally via `npm run storybook`).
 - **AI / Design Agents**: Point your agent to [`llms.txt`](llms.txt) or paste the prompt below alongside your source draft:
 
 ```text
@@ -342,6 +352,8 @@ All compiled outputs in `tokens/` are generated deterministically from layered W
 | [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) | Bundled [W3C DTCG](https://tr.designtokens.org/format/) (aliases preserved) | Style Dictionary, Terrazzo, multi-platform token compilers |
 | [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) | Complete CSS Custom Properties (`light`/`dark` + `prefers-color-scheme` + `prefers-reduced-motion`) | Web apps, reports, interactive states, `.kig-tabular`, `.kig-focus-ring` |
 | [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) | Tailwind CSS v4 `@theme` preset | Colors, interactive states, borders, focus, fonts, spacing, breakpoints, `0px` radius |
+| [`tokens/kigland.shadcn.css`](tokens/kigland.shadcn.css) | shadcn/ui CSS Variables Bridge | Maps KIGLAND tokens to standard `--background`, `--primary`, `--ring`, `--radius: 0rem` |
+| [`registry.json`](registry.json) & `public/r/*.json` | [shadcn Registry](https://kigland.github.io/kigland-design-system/) (`npx shadcn add`) | Copy-paste `theme`, `button`, `badge`, `card`, `alert`, `input`, `table`, `metric-card`, `scrim-card`, `report-layout`, `all` |
 | [`tokens/kigland.tokens.mjs`](tokens/kigland.tokens.mjs) / [`.cjs`](tokens/kigland.tokens.cjs) / [`.d.ts`](tokens/kigland.tokens.d.ts) | ESM, CommonJS & strict TypeScript declarations (`@kigland/design-tokens`) | React, ECharts, Canvas, Node/TS tooling |
 | [`tokens/kigland.pen.tokens.json`](tokens/kigland.pen.tokens.json) | Pen.dev variable map (WCAG AA) | `.pen` presentation and retail canvas templates |
 | [`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) | Canonical KIGLAND Spec JSON | AI agents, scripts, full spec + brand architecture + checklist |

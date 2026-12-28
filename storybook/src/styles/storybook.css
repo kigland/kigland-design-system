@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@source "../../../registry/kigland";
+@source "../stories";
+@source "../components";
+@import "../../../tokens/kigland.tokens.css";
+@import "../../../tokens/kigland.shadcn.css";
+
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+html,
+body {
+  margin: 0;
+  background-color: var(--kig-bg-canvas);
+  color: var(--kig-text-primary);
+  font-family: var(--kig-font-latin), var(--kig-font-cn);
+  -webkit-font-smoothing: antialiased;
+}

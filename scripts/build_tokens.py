@@ -303,7 +303,8 @@ def compile_all() -> dict:
   --kig-easing-exit: {fmt_bezier(shared_res['motion.easing.exit'])};
 }}
 
-[data-theme="dark"] {{
+[data-theme="dark"],
+.dark {{
   color-scheme: dark;
 
   /* Semantic Colors (Dark Theme) */
@@ -312,7 +313,7 @@ def compile_all() -> dict:
 
 /* Automatic OS dark-mode fallback when data-theme is not explicitly pinned to light */
 @media (prefers-color-scheme: dark) {{
-  :root:not([data-theme="light"]) {{
+  :root:not([data-theme="light"]):not(.light) {{
     color-scheme: dark;
 {color_css_lines(dark_colors)}
   }}
@@ -427,6 +428,111 @@ def compile_all() -> dict:
   --radius-kig-pill: 9999px;
   --ease-kig-standard: {fmt_bezier(shared_res['motion.easing.standard'])};
   --ease-kig-exit: {fmt_bezier(shared_res['motion.easing.exit'])};
+}}
+"""
+
+    # 2b. shadcn/ui CSS Variables Bridge (tokens/kigland.shadcn.css)
+    shadcn_css = f"""/* KIGLAND Design System v{version} ({released}) — shadcn/ui + Tailwind CSS v4 Theme Bridge
+ * License: CC-BY-4.0 ({license_url})
+ * Compiled from src/tokens/; do not edit manually.
+ * Maps KIGLAND W3C DTCG semantic tokens to standard shadcn/ui variables so ANY
+ * shadcn component inherits KIGLAND WCAG AA themes, 0px sharp geometry, and fonts.
+ *
+ * Usage:
+ *   @import "@kigland/design-tokens/css";
+ *   @import "@kigland/design-tokens/shadcn";
+ */
+
+:root,
+[data-theme="light"] {{
+  --background: var(--kig-bg-canvas);
+  --foreground: var(--kig-text-primary);
+  --card: var(--kig-bg-surface);
+  --card-foreground: var(--kig-text-primary);
+  --popover: var(--kig-bg-surface);
+  --popover-foreground: var(--kig-text-primary);
+  --primary: var(--kig-interactive-primary-bg);
+  --primary-foreground: var(--kig-interactive-primary-text);
+  --secondary: var(--kig-interactive-secondary-bg);
+  --secondary-foreground: var(--kig-interactive-secondary-text);
+  --muted: var(--kig-bg-inset);
+  --muted-foreground: var(--kig-text-muted);
+  --accent: var(--kig-accent-soft);
+  --accent-foreground: var(--kig-accent-text);
+  --destructive: #9D202A;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--kig-line-default);
+  --input: var(--kig-line-default);
+  --ring: var(--kig-focus-ring);
+  --radius: 0rem;
+  --chart-1: var(--kig-chart-focus);
+  --chart-2: var(--kig-chart-primary);
+  --chart-3: var(--kig-chart-base);
+  --chart-4: var(--kig-state-info-text);
+  --chart-5: var(--kig-state-success-text);
+}}
+
+.dark,
+[data-theme="dark"] {{
+  color-scheme: dark;
+  --background: var(--kig-bg-canvas);
+  --foreground: var(--kig-text-primary);
+  --card: var(--kig-bg-surface);
+  --card-foreground: var(--kig-text-primary);
+  --popover: var(--kig-bg-surface);
+  --popover-foreground: var(--kig-text-primary);
+  --primary: var(--kig-interactive-primary-bg);
+  --primary-foreground: var(--kig-interactive-primary-text);
+  --secondary: var(--kig-interactive-secondary-bg);
+  --secondary-foreground: var(--kig-interactive-secondary-text);
+  --muted: var(--kig-bg-inset);
+  --muted-foreground: var(--kig-text-muted);
+  --accent: var(--kig-accent-soft);
+  --accent-foreground: var(--kig-accent-text);
+  --destructive: #B91C2B;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--kig-line-default);
+  --input: var(--kig-line-default);
+  --ring: var(--kig-focus-ring);
+  --radius: 0rem;
+  --chart-1: var(--kig-chart-focus);
+  --chart-2: var(--kig-chart-primary);
+  --chart-3: var(--kig-chart-base);
+  --chart-4: var(--kig-state-info-text);
+  --chart-5: var(--kig-state-success-text);
+}}
+
+@theme inline {{
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: var(--kig-font-latin), var(--kig-font-cn);
+  --font-mono: var(--kig-font-mono);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
 }}
 """
 
@@ -604,6 +710,8 @@ export default tokens;
         'dtcg': 'tokens/kigland.dtcg.tokens.json',
         'css': 'tokens/kigland.tokens.css',
         'tailwind': 'tokens/kigland.tailwind.css',
+        'shadcn': 'tokens/kigland.shadcn.css',
+        'registry': 'registry.json',
         'esm': 'tokens/kigland.tokens.mjs',
         'cjs': 'tokens/kigland.tokens.cjs',
         'types': 'tokens/kigland.tokens.d.ts',
@@ -614,6 +722,7 @@ export default tokens;
         OUT / 'kigland.dtcg.tokens.json': json.dumps(dtcg_bundle, ensure_ascii=False, indent=2) + '\n',
         OUT / 'kigland.tokens.css': css,
         OUT / 'kigland.tailwind.css': tw,
+        OUT / 'kigland.shadcn.css': shadcn_css,
         OUT / 'kigland.tokens.mjs': mjs,
         OUT / 'kigland.tokens.cjs': cjs,
         OUT / 'kigland.tokens.d.ts': dts,

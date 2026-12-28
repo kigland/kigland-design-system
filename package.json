@@ -1,13 +1,13 @@
 {
   "name": "@kigland/design-tokens",
-  "version": "1.2.0",
-  "description": "KIGLAND Design System — W3C DTCG design tokens, CSS custom properties, Tailwind CSS v4 preset, and TypeScript/ESM exports.",
+  "version": "1.3.0",
+  "description": "KIGLAND Design System — W3C DTCG design tokens, CSS custom properties, Tailwind CSS v4 preset, shadcn theme/component registry, and TypeScript/ESM exports.",
   "license": "CC-BY-4.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/kigland/kigland-design-system.git"
   },
-  "homepage": "https://github.com/kigland/kigland-design-system#readme",
+  "homepage": "https://kigland.github.io/kigland-design-system/",
   "bugs": {
     "url": "https://github.com/kigland/kigland-design-system/issues"
   },
@@ -17,7 +17,9 @@
     "design-tokens",
     "dtcg",
     "css-variables",
-    "tailwind"
+    "tailwind",
+    "shadcn",
+    "storybook"
   ],
   "type": "module",
   "main": "./tokens/kigland.tokens.cjs",
@@ -31,22 +33,29 @@
     },
     "./css": "./tokens/kigland.tokens.css",
     "./tailwind": "./tokens/kigland.tailwind.css",
+    "./shadcn": "./tokens/kigland.shadcn.css",
     "./dtcg": "./tokens/kigland.dtcg.tokens.json",
     "./json": "./tokens/kigland.tokens.json",
     "./pen": "./tokens/kigland.pen.tokens.json",
+    "./registry": "./registry.json",
     "./src/*": "./src/tokens/*"
   },
   "files": [
     "tokens/",
     "src/tokens/",
     "schemas/",
+    "registry/",
+    "public/r/",
+    "registry.json",
     "LICENSE",
     "README.md",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "python3 scripts/build_tokens.py",
-    "check": "python3 scripts/build_tokens.py --check && python3 scripts/verify.py",
-    "diff": "python3 scripts/diff_tokens.py"
+    "build": "python3 scripts/build_tokens.py && python3 scripts/build_registry.py",
+    "check": "python3 scripts/build_tokens.py --check && python3 scripts/build_registry.py --check && python3 scripts/verify.py",
+    "diff": "python3 scripts/diff_tokens.py",
+    "storybook": "npm --prefix storybook run storybook",
+    "build-storybook": "npm --prefix storybook run build-storybook"
   }
 }

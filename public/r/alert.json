@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "WCAG AA semantic status callout pairing tinted surface, high-contrast text, 2px accent bar, and Lucide icon for non-color redundancy.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { AlertTriangle, CheckCircle2, Info, XCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst alertVariants = cva(\n  [\n    \"relative flex gap-3 rounded-none px-4 py-3.5 text-sm leading-relaxed\",\n    \"border-l-2\",\n  ],\n  {\n    variants: {\n      variant: {\n        info: \"bg-[var(--kig-state-info-bg)] text-[var(--kig-state-info-text)] border-l-[var(--kig-state-info-text)]\",\n        success: \"bg-[var(--kig-state-success-bg)] text-[var(--kig-state-success-text)] border-l-[var(--kig-state-success-text)]\",\n        warning: \"bg-[var(--kig-state-warning-bg)] text-[var(--kig-state-warning-text)] border-l-[var(--kig-state-warning-text)]\",\n        error: \"bg-[var(--kig-state-error-bg)] text-[var(--kig-state-error-text)] border-l-[var(--kig-state-error-text)]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"info\",\n    },\n  }\n);\n\nconst ICONS = {\n  info: Info,\n  success: CheckCircle2,\n  warning: AlertTriangle,\n  error: XCircle,\n} as const;\n\nexport interface AlertProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof alertVariants> {\n  /** Non-color icon redundancy is enabled by default for colorblind & grayscale legibility. */\n  hideIcon?: boolean;\n}\n\nfunction Alert({ className, variant = \"info\", hideIcon = false, children, ...props }: AlertProps) {\n  const Icon = ICONS[variant ?? \"info\"];\n  return (\n    <div\n      role={variant === \"error\" || variant === \"warning\" ? \"alert\" : \"status\"}\n      data-slot=\"alert\"\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    >\n      {!hideIcon && (\n        <Icon className=\"mt-0.5 size-4 shrink-0\" strokeWidth={1.75} aria-hidden=\"true\" />\n      )}\n      <div className=\"min-w-0 flex-1 space-y-1\">{children}</div>\n    </div>\n  );\n}\n\nfunction AlertTitle({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cn(\"font-bold leading-snug tracking-[0.01em]\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction AlertDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {\n  return (\n    <p\n      data-slot=\"alert-description\"\n      className={cn(\"text-sm opacity-95\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Alert, AlertTitle, AlertDescription, alertVariants };\n"
+    }
+  ]
+}

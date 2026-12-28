@@ -1,4 +1,4 @@
-/* KIGLAND Design System v1.2.0 (2026-12-28) — Compiled from src/tokens/
+/* KIGLAND Design System v1.3.0 (2026-12-28) — Compiled from src/tokens/
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
  * Source: https://github.com/kigland/kigland-design-system
  * Do not edit manually; run `python3 scripts/build_tokens.py`.
@@ -128,7 +128,8 @@
   --kig-easing-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+.dark {
   color-scheme: dark;
 
   /* Semantic Colors (Dark Theme) */
@@ -179,7 +180,7 @@
 
 /* Automatic OS dark-mode fallback when data-theme is not explicitly pinned to light */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not(.light) {
     color-scheme: dark;
   --kig-bg-canvas: #08080A;
   --kig-bg-surface: #101014;

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Paired semantic status & category badge with default 0px sharp corners and optional pill exception for e-commerce product tags.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst badgeVariants = cva(\n  [\n    \"inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium leading-5\",\n    \"tracking-[0.06em] whitespace-nowrap select-none\",\n    \"[&_svg]:size-3.5 [&_svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        default:\n          \"bg-[var(--kig-bg-inset)] text-[var(--kig-text-secondary)] border border-[var(--kig-line-subtle)]\",\n        accent:\n          \"bg-[var(--kig-accent-soft)] text-[var(--kig-accent-text)] border border-[var(--kig-line-accent)]\",\n        solid:\n          \"bg-[var(--kig-accent-fill)] text-[var(--kig-accent-on-fill)]\",\n        success:\n          \"bg-[var(--kig-state-success-bg)] text-[var(--kig-state-success-text)]\",\n        warning:\n          \"bg-[var(--kig-state-warning-bg)] text-[var(--kig-state-warning-text)]\",\n        error:\n          \"bg-[var(--kig-state-error-bg)] text-[var(--kig-state-error-text)]\",\n        info:\n          \"bg-[var(--kig-state-info-bg)] text-[var(--kig-state-info-text)]\",\n      },\n      shape: {\n        /** Canonical KIGLAND 0px sharp geometry (default for reports, decks, tables). */\n        sharp: \"rounded-none\",\n        /** Permitted exception for e-commerce product-page capsule tags only. */\n        pill: \"rounded-full px-3\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      shape: \"sharp\",\n    },\n  }\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {}\n\nfunction Badge({ className, variant, shape, ...props }: BadgeProps) {\n  return (\n    <span\n      data-slot=\"badge\"\n      className={cn(badgeVariants({ variant, shape }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Badge, badgeVariants };\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-card",
+  "type": "registry:ui",
+  "title": "Metric Card",
+  "description": "Editorial KPI card with 0.12em tracked eyebrow, tabular-nums display numeral, and optional single-anchor magenta top rule.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/kigland/ui/metric-card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MetricCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string;\n  value: string | number;\n  unit?: string;\n  note?: string;\n  /** Highlight at most ONE focal metric card per view with the brand magenta top rule. */\n  focal?: boolean;\n}\n\nfunction MetricCard({\n  label,\n  value,\n  unit,\n  note,\n  focal = false,\n  className,\n  ...props\n}: MetricCardProps) {\n  return (\n    <div\n      data-slot=\"metric-card\"\n      className={cn(\n        \"rounded-none bg-[var(--kig-bg-surface)] p-6\",\n        \"border border-[var(--kig-line-subtle)]\",\n        focal && \"border-t-2 border-t-[var(--kig-accent-fill)]\",\n        className\n      )}\n      {...props}\n    >\n      <p className=\"text-xs font-medium uppercase tracking-[var(--kig-tracking-label,0.12em)] text-[var(--kig-text-muted)]\">\n        {label}\n      </p>\n      <div className=\"mt-3 flex items-baseline gap-1.5 tabular-nums\">\n        <span\n          className={cn(\n            \"text-4xl font-bold leading-none tracking-[-0.02em]\",\n            focal ? \"text-[var(--kig-accent-text)]\" : \"text-[var(--kig-text-primary)]\"\n          )}\n        >\n          {value}\n        </span>\n        {unit && (\n          <span className=\"text-base font-medium text-[var(--kig-text-secondary)]\">\n            {unit}\n          </span>\n        )}\n      </div>\n      {note && (\n        <p className=\"mt-3 text-xs leading-relaxed text-[var(--kig-text-secondary)]\">\n          {note}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport { MetricCard };\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all",
+  "type": "registry:item",
+  "title": "KIGLAND Complete UI Starter",
+  "description": "Installs the KIGLAND theme plus all core UI components (Button, Badge, Card, Alert, Input, Table, MetricCard, ScrimCard) in one command.",
+  "author": "KIGLAND Design System <https://github.com/kigland/kigland-design-system>",
+  "registryDependencies": [
+    "https://kigland.github.io/kigland-design-system/r/theme.json",
+    "https://kigland.github.io/kigland-design-system/r/utils.json",
+    "https://kigland.github.io/kigland-design-system/r/button.json",
+    "https://kigland.github.io/kigland-design-system/r/badge.json",
+    "https://kigland.github.io/kigland-design-system/r/card.json",
+    "https://kigland.github.io/kigland-design-system/r/alert.json",
+    "https://kigland.github.io/kigland-design-system/r/input.json",
+    "https://kigland.github.io/kigland-design-system/r/table.json",
+    "https://kigland.github.io/kigland-design-system/r/metric-card.json",
+    "https://kigland.github.io/kigland-design-system/r/scrim-card.json"
+  ]
+}
