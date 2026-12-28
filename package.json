@@ -1,0 +1,52 @@
+{
+  "name": "@kigland/design-tokens",
+  "version": "1.2.0",
+  "description": "KIGLAND Design System — W3C DTCG design tokens, CSS custom properties, Tailwind CSS v4 preset, and TypeScript/ESM exports.",
+  "license": "CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kigland/kigland-design-system.git"
+  },
+  "homepage": "https://github.com/kigland/kigland-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/kigland/kigland-design-system/issues"
+  },
+  "keywords": [
+    "kigland",
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "css-variables",
+    "tailwind"
+  ],
+  "type": "module",
+  "main": "./tokens/kigland.tokens.cjs",
+  "module": "./tokens/kigland.tokens.mjs",
+  "types": "./tokens/kigland.tokens.d.ts",
+  "exports": {
+    ".": {
+      "types": "./tokens/kigland.tokens.d.ts",
+      "import": "./tokens/kigland.tokens.mjs",
+      "require": "./tokens/kigland.tokens.cjs"
+    },
+    "./css": "./tokens/kigland.tokens.css",
+    "./tailwind": "./tokens/kigland.tailwind.css",
+    "./dtcg": "./tokens/kigland.dtcg.tokens.json",
+    "./json": "./tokens/kigland.tokens.json",
+    "./pen": "./tokens/kigland.pen.tokens.json",
+    "./src/*": "./src/tokens/*"
+  },
+  "files": [
+    "tokens/",
+    "src/tokens/",
+    "schemas/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "python3 scripts/build_tokens.py",
+    "check": "python3 scripts/build_tokens.py --check && python3 scripts/verify.py",
+    "diff": "python3 scripts/diff_tokens.py"
+  }
+}

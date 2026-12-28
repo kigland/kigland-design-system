@@ -1,6 +1,6 @@
 {
   "name": "KIGLAND 设计系统",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "released": "2026-12-28",
   "guide": "https://github.com/kigland/kigland-design-system",
   "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
@@ -44,10 +44,15 @@
       "accent.text": "#FF6FA5",
       "accent.soft": "#361223",
       "line.subtle": "#FFFFFF14",
+      "line.default": "#FFFFFF26",
+      "line.strong": "#82828E",
+      "line.accent": "#FF6FA5",
+      "focus.ring": "#FF6FA5",
       "chart.grid": "#FFFFFF0F",
       "chart.axis": "#82828E",
       "chart.focus": "#FF6FA5",
       "chart.base": "#B6B6C1",
+      "chart.primary": "#FAFAFA",
       "state.success.text": "#76E2AB",
       "state.success.bg": "#103127",
       "state.warning.text": "#FFD183",
@@ -55,8 +60,7 @@
       "state.error.text": "#FF9D96",
       "state.error.bg": "#40191B",
       "state.info.text": "#92C8FF",
-      "state.info.bg": "#132D49",
-      "chart.primary": "#FAFAFA"
+      "state.info.bg": "#132D49"
     },
     "light": {
       "bg.canvas": "#F2F2F4",
@@ -70,10 +74,15 @@
       "accent.text": "#A50B4D",
       "accent.soft": "#FBE4EE",
       "line.subtle": "#0B0B0F14",
+      "line.default": "#0B0B0F26",
+      "line.strong": "#62626C",
+      "line.accent": "#A50B4D",
+      "focus.ring": "#A50B4D",
       "chart.grid": "#0B0B0F0F",
       "chart.axis": "#777781",
       "chart.focus": "#E0106A",
       "chart.base": "#55555F",
+      "chart.primary": "#0B0B0F",
       "state.success.text": "#12643F",
       "state.success.bg": "#E2F6E9",
       "state.warning.text": "#794200",
@@ -81,8 +90,7 @@
       "state.error.text": "#9D202A",
       "state.error.bg": "#FEE7E7",
       "state.info.text": "#17558F",
-      "state.info.bg": "#E5F2FF",
-      "chart.primary": "#0B0B0F"
+      "state.info.bg": "#E5F2FF"
     }
   },
   "roles": {
@@ -623,10 +631,16 @@
     ]
   },
   "tokensFormats": {
+    "sourceDir": "src/tokens/",
+    "schema": "schemas/dtcg.schema.json",
     "canonical": "tokens/kigland.tokens.json",
     "dtcg": "tokens/kigland.dtcg.tokens.json",
     "css": "tokens/kigland.tokens.css",
-    "tailwind": "tokens/kigland.tailwind.css"
+    "tailwind": "tokens/kigland.tailwind.css",
+    "esm": "tokens/kigland.tokens.mjs",
+    "cjs": "tokens/kigland.tokens.cjs",
+    "types": "tokens/kigland.tokens.d.ts",
+    "pen": "tokens/kigland.pen.tokens.json"
   },
   "principles": [
     {
@@ -781,5 +795,70 @@
     "Charts & tables: <= 3 data series per chart; bars start at 0; distinguishable in grayscale; left-aligned text, right-aligned numbers, — for missing values.",
     "Print prepress: Bleed 3 mm on cards/brochures, safe margin >= 4 mm, outlined vectors, QR >= 15 mm on light plate and scan-tested.",
     "Proofing & licensing: 100% physical proof printed from KIGLAND-print-test.pdf on final stock; CC BY 4.0 attribution and trademark limits respected."
-  ]
+  ],
+  "interactive": {
+    "light": {
+      "primary.bg": "#E0106A",
+      "primary.bg-hover": "#C50D5D",
+      "primary.bg-active": "#A50B4D",
+      "primary.text": "#FFFFFF",
+      "secondary.bg": "#FFFFFF",
+      "secondary.bg-hover": "#E4E4E9",
+      "secondary.bg-active": "#D4D4DC",
+      "secondary.border": "#0B0B0F26",
+      "secondary.text": "#0B0B0F",
+      "ghost.bg-hover": "#0B0B0F14",
+      "disabled.bg": "#E4E4E9",
+      "disabled.text": "#9494A2",
+      "disabled.border": "#0B0B0F14"
+    },
+    "dark": {
+      "primary.bg": "#E0106A",
+      "primary.bg-hover": "#C50D5D",
+      "primary.bg-active": "#A50B4D",
+      "primary.text": "#FFFFFF",
+      "secondary.bg": "#17171C",
+      "secondary.bg-hover": "#22222A",
+      "secondary.bg-active": "#2D2D37",
+      "secondary.border": "#FFFFFF26",
+      "secondary.text": "#FAFAFA",
+      "ghost.bg-hover": "#FFFFFF14",
+      "disabled.bg": "#17171C",
+      "disabled.text": "#62626C",
+      "disabled.border": "#FFFFFF14"
+    }
+  },
+  "layout": {
+    "breakpoints": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1536px"
+    },
+    "zIndex": {
+      "base": 0,
+      "sticky": 10,
+      "dropdown": 20,
+      "overlay": 30,
+      "modal": 40,
+      "toast": 50
+    },
+    "focusOutlinePx": {
+      "width": 2,
+      "offset": 2
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": "0ms",
+      "fast": "120ms",
+      "normal": "200ms",
+      "slow": "320ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)"
+    }
+  }
 }

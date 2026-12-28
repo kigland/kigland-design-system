@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kigland-light",
+    "name": "Light",
+    "group": "Theme",
+    "selectedTokenSets": {
+      "primitive.tokens": "source",
+      "layout.tokens": "enabled",
+      "typography.tokens": "enabled",
+      "semantic.light.tokens": "enabled",
+      "semantic.dark.tokens": "disabled"
+    }
+  },
+  {
+    "id": "kigland-dark",
+    "name": "Dark",
+    "group": "Theme",
+    "selectedTokenSets": {
+      "primitive.tokens": "source",
+      "layout.tokens": "enabled",
+      "typography.tokens": "enabled",
+      "semantic.light.tokens": "disabled",
+      "semantic.dark.tokens": "enabled"
+    }
+  }
+]

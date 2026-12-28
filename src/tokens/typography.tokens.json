@@ -1,0 +1,141 @@
+{
+  "$description": "KIGLAND Design System — Composite W3C DTCG typography role tokens referencing primitive families, sizes, weights, line heights, and tracking.",
+  "typography": {
+    "web": {
+      "h1": {
+        "$type": "typography",
+        "$description": "Long-form web article primary heading",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-h1}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.heading}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$description": "Long-form web section subheading",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-h2}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.heading}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "body": {
+        "$type": "typography",
+        "$description": "Long-form web body copy (cap measure at 680px)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-body}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.web-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
+      },
+      "footnote": {
+        "$type": "typography",
+        "$description": "Captions, footnotes, and chart citations",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-footnote}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
+      }
+    },
+    "deck": {
+      "display": {
+        "$type": "typography",
+        "$description": "Hero KPI numerals and monumental slide statements (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.latin}",
+          "fontSize": "{primitive.dimension.fontSize.deck-display}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.display}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.tight}"
+        }
+      },
+      "statement": {
+        "$type": "typography",
+        "$description": "Section transition and cover statements (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-statement}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.tight}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h1": {
+        "$type": "typography",
+        "$description": "Slide primary title (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-h1}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.tight}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$description": "Slide secondary title (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-h2}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "lead": {
+        "$type": "typography",
+        "$description": "Slide lead summary paragraph (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-lead}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "body": {
+        "$type": "typography",
+        "$description": "Reading deck body copy (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-body}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "label": {
+        "$type": "typography",
+        "$description": "Uppercase slide kickers and metadata labels",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.latin}",
+          "fontSize": "{primitive.dimension.fontSize.deck-label}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.label}"
+        }
+      },
+      "small": {
+        "$type": "typography",
+        "$description": "Slide footnotes and figure captions (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-small}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
+      }
+    }
+  }
+}

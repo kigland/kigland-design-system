@@ -2,8 +2,8 @@
 
 [English](README.md) | **简体中文** · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> 版本 `v1.1.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
-> 快速下载：[`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) · [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) · [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
+> 版本 `v1.2.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
+> 快速下载：[`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
 
 ![banner.png](art/banner.png)
 
@@ -321,9 +321,11 @@ PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）
 
 本文档与设计变量采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可，可署名引用。标志与商标保留所有权利，仅限按本规范用于报道、合作与约定场景；未经书面授权，不得用于商业售卖或暗示官方背书。
 
-v1.1.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 同步提供完整 CSS、Tailwind v4、英文 W3C DTCG 与 AI Agent 索引（llms.txt）。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
+v1.2.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供完整分层 W3C DTCG 源文件（`src/tokens/` + Figma Tokens Studio `$themes.json`）、零依赖编译器（`scripts/build_tokens.py`）、CSS/Tailwind v4、ESM/CJS/TypeScript（`@kigland/design-tokens`）、`.pen` 变量映射、JSON Schema 校验与 AI Agent 索引（`llms.txt`）。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
 
 ### 更新记录
+
+v1.2.0（2026-12-28）完整升级为工程化 Token 系统：拆分 `src/tokens/` 多层 W3C DTCG 源（`primitive`、`semantic.light`、`semantic.dark`、复合 `typography`、`layout` 与 Tokens Studio `$themes.json`），全面启用 `{primitive.*}` 真实别名引用；新增零依赖仓内编译器（`scripts/build_tokens.py`）与零漂移 CI 校验、Token Diff 变更检测（`scripts/diff_tokens.py`）与正式 `schemas/dtcg.schema.json`；新增 `@kigland/design-tokens` `package.json` 及 ESM/CJS/TypeScript `.d.ts` 与 `.pen` 导出；补齐 Web 交互态（hover/active/disabled/focus ring）、边框层级、响应式断点、`zIndex`、动效时长/缓动以及 `prefers-color-scheme` 与 `prefers-reduced-motion` 支持。
 
 v1.1.0（2026-12-28）补全公开设计系统结构：新增设计原则、品牌架构与联合署名规范（含示意）、间距标尺与照片叠字遮罩、排版微规则、图标与二维码规范、交付前十项验收自检表；补齐单色实色横标/公司署名与 favicon.svg，停用历史深棕色位图；补全 CSS/Tailwind 排版与间距变量、英文 W3C DTCG、Quick Start、llms.txt 与中英数值自动对账 CI。
 
@@ -333,13 +335,19 @@ v1.0.0（2026-12-28）首个对外公开定版。新增公开仓库、CC BY 4.0 
 
 ## 前端快速接入
 
+可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.2.0`）或直接引用编译产物：
+
 ```css
-@import "./tokens/kigland.tokens.css";
-@import "./tokens/kigland.tailwind.css"; /* 如使用 Tailwind CSS v4 */
+@import "@kigland/design-tokens/css";
+@import "@kigland/design-tokens/tailwind"; /* 如使用 Tailwind CSS v4 */
+```
+
+```ts
+import { tokens, lightTheme, darkTheme } from "@kigland/design-tokens";
 ```
 
 ```html
-<html lang="zh-CN" data-theme="light"> <!-- 演示或暗底页面改为 data-theme="dark" -->
+<html lang="zh-CN" data-theme="light"> <!-- 演示或暗底页面改为 data-theme="dark"；不设时自动跟随 prefers-color-scheme -->
 ```
 
 ## 同步更新与版本政策

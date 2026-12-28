@@ -4,11 +4,27 @@ Thank you for helping keep the **KIGLAND Design System** accurate and useful.
 
 ## What You Can Report or Propose
 
-- **Specification discrepancies**: Typos, broken links, contrast bugs, or token mismatches between `README.md`, `README.zh-CN.md`, and `tokens/*`.
-- **Tooling integrations**: Improvements to W3C DTCG, CSS, Tailwind CSS v4, or validation checks in `scripts/verify.py`.
+- **Specification discrepancies**: Typos, broken links, contrast bugs, or token mismatches between `src/tokens/`, `tokens/*`, `README.md`, and `README.zh-CN.md`.
+- **Token & tooling integrations**: Improvements to W3C DTCG schemas, `scripts/build_tokens.py`, CSS, Tailwind CSS v4, TypeScript exports, or `scripts/verify.py`.
 - **New scenario requests**: Additional print die-lines, co-branding edge cases, or media templates.
 
 Please open an issue on [GitHub Issues](https://github.com/kigland/kigland-design-system/issues) with a clear description and reproduction or example.
+
+## Editing Design Tokens
+
+Never edit compiled files in `tokens/` directly. All outputs are compiled from `src/tokens/`:
+
+```bash
+# 1. Edit layered DTCG sources in src/tokens/*.tokens.json
+# 2. Rebuild all 8 compiled artifacts in tokens/
+python3 scripts/build_tokens.py
+
+# 3. Verify zero-drift build, WCAG AA contrast, JS/TS exports, SVGs, ZIP, and doc parity
+python3 scripts/build_tokens.py --check && python3 scripts/verify.py
+
+# 4. Inspect token additions/changes/removals against main
+python3 scripts/diff_tokens.py --base origin/main --fail-on-breaking
+```
 
 ## Trademark, Official Press Kit & Commercial Licensing
 
@@ -16,15 +32,10 @@ GitHub issues and pull requests do **not** grant trademark permissions. For bran
 
 ## Local Verification Before Opening a Pull Request
 
-Every pull request must pass the zero-dependency verification suite:
-
-```bash
-python3 scripts/verify.py
-```
-
-The script validates:
-1. WCAG AA contrast ratios across both dark and light themes (`>= 4.5:1` text, `4.72:1` magenta fill, `>= 3:1` chart axes).
-2. SVG geometry, brand color palette, `0.5` back-mask opacity on layered marks, and zero opacity on all `*-mono-*.svg` marks.
-3. Byte-for-byte parity between `logos/` and `dist/KIGLAND-logos.zip`.
-4. Cross-document numerical parity across `tokens/kigland.tokens.json`, `README.md`, and `README.zh-CN.md`.
-5. Local asset link integrity, zero spaces in URLs, and privacy sanitization.
+Every pull request must pass the zero-dependency verification suite (`npm run check` or `python3 scripts/verify.py`), which validates:
+1. Deterministic zero-drift compilation from `src/tokens/` into all 8 `tokens/` artifacts, schema validity, and full `{alias}` resolution.
+2. WCAG AA contrast ratios across both dark and light themes (`>= 4.5:1` text, `4.72:1`+ magenta interactive ramp, `>= 3:1` focus rings, strong borders, and chart axes).
+3. CSS syntax, ESM/CommonJS runtime import smoke tests, and TypeScript declaration presence.
+4. SVG geometry, brand color palette, `0.5` back-mask opacity on layered marks, and zero opacity on all `*-mono-*.svg` marks.
+5. Byte-for-byte parity between `logos/` and `dist/KIGLAND-logos.zip`.
+6. Cross-document numerical parity across `tokens/kigland.tokens.json`, `README.md`, and `README.zh-CN.md`, plus 21 EN/ZH figures, link integrity, and privacy sanitization.

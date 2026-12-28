@@ -1,23 +1,49 @@
-/* KIGLAND Design System v1.1.0 (2026-12-28) — Tailwind CSS v4 @theme preset
+/* KIGLAND Design System v1.2.0 (2026-12-28) — Tailwind CSS v4 @theme preset
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+ * Compiled from src/tokens/; do not edit manually.
  * Usage:
- *   @import "./kigland.tokens.css";
- *   @import "./kigland.tailwind.css";
+ *   @import "@kigland/design-tokens/css";
+ *   @import "@kigland/design-tokens/tailwind";
  */
 
 @theme {
-  /* Colors */
+  /* Surfaces & Text */
   --color-kig-canvas: var(--kig-bg-canvas);
   --color-kig-surface: var(--kig-bg-surface);
   --color-kig-inset: var(--kig-bg-inset);
   --color-kig-text: var(--kig-text-primary);
   --color-kig-text-secondary: var(--kig-text-secondary);
   --color-kig-text-muted: var(--kig-text-muted);
+
+  /* Brand Accent */
   --color-kig-accent: var(--kig-accent-fill);
-  --color-kig-accent-foreground: var(--kig-accent-onFill);
+  --color-kig-accent-foreground: var(--kig-accent-on-fill);
   --color-kig-accent-text: var(--kig-accent-text);
   --color-kig-accent-soft: var(--kig-accent-soft);
+
+  /* Borders & Focus */
   --color-kig-line: var(--kig-line-subtle);
+  --color-kig-line-default: var(--kig-line-default);
+  --color-kig-line-strong: var(--kig-line-strong);
+  --color-kig-line-accent: var(--kig-line-accent);
+  --color-kig-focus-ring: var(--kig-focus-ring);
+
+  /* Interactive States */
+  --color-kig-primary-bg: var(--kig-interactive-primary-bg);
+  --color-kig-primary-hover: var(--kig-interactive-primary-bg-hover);
+  --color-kig-primary-active: var(--kig-interactive-primary-bg-active);
+  --color-kig-primary-text: var(--kig-interactive-primary-text);
+  --color-kig-secondary-bg: var(--kig-interactive-secondary-bg);
+  --color-kig-secondary-hover: var(--kig-interactive-secondary-bg-hover);
+  --color-kig-secondary-active: var(--kig-interactive-secondary-bg-active);
+  --color-kig-secondary-border: var(--kig-interactive-secondary-border);
+  --color-kig-secondary-text: var(--kig-interactive-secondary-text);
+  --color-kig-ghost-hover: var(--kig-interactive-ghost-bg-hover);
+  --color-kig-disabled-bg: var(--kig-interactive-disabled-bg);
+  --color-kig-disabled-text: var(--kig-interactive-disabled-text);
+  --color-kig-disabled-border: var(--kig-interactive-disabled-border);
+
+  /* Charts & Semantic Status */
   --color-kig-chart-focus: var(--kig-chart-focus);
   --color-kig-chart-primary: var(--kig-chart-primary);
   --color-kig-chart-base: var(--kig-chart-base);
@@ -35,6 +61,7 @@
   /* Typography */
   --font-kig-cn: var(--kig-font-cn);
   --font-kig-display: var(--kig-font-latin);
+  --font-kig-mono: var(--kig-font-mono);
   --text-kig-h1: var(--kig-text-h1);
   --text-kig-h2: var(--kig-text-h2);
   --text-kig-body: var(--kig-text-body);
@@ -42,7 +69,7 @@
   --tracking-kig-label: var(--kig-tracking-label);
   --tracking-kig-cn: var(--kig-tracking-cn);
 
-  /* Spacing & Measure */
+  /* Spacing, Measure & Breakpoints */
   --spacing-kig-1: var(--kig-space-1);
   --spacing-kig-2: var(--kig-space-2);
   --spacing-kig-3: var(--kig-space-3);
@@ -50,7 +77,15 @@
   --spacing-kig-5: var(--kig-space-5);
   --spacing-kig-6: var(--kig-space-6);
   --container-kig-measure: var(--kig-measure-body);
+  --breakpoint-kig-sm: 640px;
+  --breakpoint-kig-md: 768px;
+  --breakpoint-kig-lg: 1024px;
+  --breakpoint-kig-xl: 1280px;
+  --breakpoint-kig-2xl: 1536px;
 
-  /* Geometry */
+  /* Geometry & Motion */
   --radius-kig: 0px;
+  --radius-kig-pill: 9999px;
+  --ease-kig-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-kig-exit: cubic-bezier(0.4, 0, 1, 1);
 }

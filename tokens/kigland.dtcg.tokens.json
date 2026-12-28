@@ -1,553 +1,1405 @@
 {
-  "$description": "KIGLAND Design System v1.1.0 (2026-12-28) — W3C DTCG Design Tokens. License: CC-BY-4.0.",
+  "$schema": "../schemas/dtcg.schema.json",
+  "$description": "KIGLAND Design System v1.2.0 (2026-12-28) — Bundled W3C DTCG Design Tokens with primitive-to-semantic aliases. License: CC-BY-4.0.",
   "primitive": {
     "color": {
       "magenta": {
-        "500": {
-          "$value": "#E0106A",
+        "50": {
+          "$value": "#FBE4EE",
           "$type": "color",
-          "$description": "Signature KIGLAND brand magenta"
+          "$description": "Light-theme soft magenta tint"
         },
         "300": {
           "$value": "#FF6FA5",
           "$type": "color",
-          "$description": "Dark-theme accessible accent pink"
+          "$description": "Dark-theme accessible accent pink and focus ring"
+        },
+        "500": {
+          "$value": "#E0106A",
+          "$type": "color",
+          "$description": "Signature KIGLAND brand magenta (4.72:1 with white)"
+        },
+        "600": {
+          "$value": "#C50D5D",
+          "$type": "color",
+          "$description": "Primary interactive hover magenta (5.85:1 with white)"
         },
         "700": {
           "$value": "#A50B4D",
           "$type": "color",
-          "$description": "Light-theme accessible deep magenta"
+          "$description": "Light-theme accessible deep magenta, active fill (7.62:1 with white), and light focus ring"
+        },
+        "950": {
+          "$value": "#361223",
+          "$type": "color",
+          "$description": "Dark-theme soft magenta tint"
         }
       },
       "neutral": {
         "0": {
           "$value": "#FFFFFF",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Pure white"
         },
         "50": {
           "$value": "#FAFAFA",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Dark-theme primary ink"
         },
         "100": {
           "$value": "#F2F2F4",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Light-theme canvas / paper plate"
         },
         "200": {
           "$value": "#E4E4E9",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Light-theme inset / secondary hover surface"
+        },
+        "300": {
+          "$value": "#D4D4DC",
+          "$type": "color",
+          "$description": "Light-theme secondary active surface"
         },
         "400": {
           "$value": "#B6B6C1",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Dark-theme secondary ink / baseline chart series"
         },
         "500": {
           "$value": "#9494A2",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Dark-theme muted ink / light disabled text"
+        },
+        "550": {
+          "$value": "#82828E",
+          "$type": "color",
+          "$description": "Dark-theme chart axis and strong border"
         },
         "600": {
+          "$value": "#777781",
+          "$type": "color",
+          "$description": "Light-theme chart axis"
+        },
+        "650": {
           "$value": "#62626C",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Light-theme muted ink and strong border / dark disabled text"
         },
         "700": {
           "$value": "#55555F",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Light-theme secondary ink / baseline chart series"
+        },
+        "800": {
+          "$value": "#2D2D37",
+          "$type": "color",
+          "$description": "Dark-theme secondary active surface"
+        },
+        "850": {
+          "$value": "#22222A",
+          "$type": "color",
+          "$description": "Dark-theme secondary hover surface"
         },
         "900": {
           "$value": "#17171C",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Dark-theme inset / secondary default surface"
         },
         "950": {
           "$value": "#101014",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Dark-theme elevated content surface"
         },
         "980": {
           "$value": "#0B0B0F",
-          "$type": "color"
+          "$type": "color",
+          "$description": "Light-theme primary ink / brand vector ink"
         },
         "1000": {
           "$value": "#08080A",
+          "$type": "color",
+          "$description": "Dark-theme page canvas / dark plate"
+        }
+      },
+      "alpha": {
+        "white-06": {
+          "$value": "#FFFFFF0F",
+          "$type": "color",
+          "$description": "White at ~6% opacity (dark chart grid)"
+        },
+        "white-08": {
+          "$value": "#FFFFFF14",
+          "$type": "color",
+          "$description": "White at ~8% opacity (dark subtle divider / ghost hover)"
+        },
+        "white-15": {
+          "$value": "#FFFFFF26",
+          "$type": "color",
+          "$description": "White at ~15% opacity (dark default border)"
+        },
+        "ink-06": {
+          "$value": "#0B0B0F0F",
+          "$type": "color",
+          "$description": "Ink at ~6% opacity (light chart grid)"
+        },
+        "ink-08": {
+          "$value": "#0B0B0F14",
+          "$type": "color",
+          "$description": "Ink at ~8% opacity (light subtle divider / ghost hover)"
+        },
+        "ink-15": {
+          "$value": "#0B0B0F26",
+          "$type": "color",
+          "$description": "Ink at ~15% opacity (light default border)"
+        },
+        "canvas-dark-56": {
+          "$value": "#08080A8F",
+          "$type": "color",
+          "$description": "Dark canvas at ~56% opacity (full photo scrim)"
+        }
+      },
+      "green": {
+        "100": {
+          "$value": "#E2F6E9",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#76E2AB",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#12643F",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#103127",
           "$type": "color"
         }
+      },
+      "amber": {
+        "100": {
+          "$value": "#FFF0CE",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#FFD183",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#794200",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#3B2911",
+          "$type": "color"
+        }
+      },
+      "red": {
+        "100": {
+          "$value": "#FEE7E7",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#FF9D96",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#9D202A",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#40191B",
+          "$type": "color"
+        }
+      },
+      "blue": {
+        "100": {
+          "$value": "#E5F2FF",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#92C8FF",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#17558F",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#132D49",
+          "$type": "color"
+        }
+      }
+    },
+    "fontFamily": {
+      "cn": {
+        "$value": [
+          "Noto Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Chinese headings and body copy (SIL OFL)"
+      },
+      "latin": {
+        "$value": [
+          "Outfit",
+          "Arial",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Latin display, body, and tabular numerals (SIL OFL)"
+      },
+      "mono": {
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace"
+        ],
+        "$type": "fontFamily",
+        "$description": "Code snippets, hex tokens, and technical identifiers"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight",
+        "$description": "Default body weight"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "Interactive labels and table row headers"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "Maximum weight for CJK headings"
+      }
+    },
+    "dimension": {
+      "radius": {
+        "none": {
+          "$value": "0px",
+          "$type": "dimension",
+          "$description": "Default sharp geometry across charts, tables, blocks, and body images"
+        },
+        "pill": {
+          "$value": "9999px",
+          "$type": "dimension",
+          "$description": "Full pill radius (product-page capsule tags only)"
+        }
+      },
+      "space": {
+        "1": {
+          "$value": "4px",
+          "$type": "dimension",
+          "$description": "Micro gap (icon-to-label, tight badge padding)"
+        },
+        "2": {
+          "$value": "12px",
+          "$type": "dimension",
+          "$description": "Image-to-caption gap"
+        },
+        "3": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$description": "Within-group spacing and presentation grid gutter"
+        },
+        "4": {
+          "$value": "48px",
+          "$type": "dimension",
+          "$description": "Minimum separation between distinct groups"
+        },
+        "5": {
+          "$value": "80px",
+          "$type": "dimension",
+          "$description": "Major section separation on slides"
+        },
+        "6": {
+          "$value": "128px",
+          "$type": "dimension",
+          "$description": "Hero and cover breathing space"
+        }
+      },
+      "fontSize": {
+        "web-footnote": {
+          "$value": "14px",
+          "$type": "dimension"
+        },
+        "web-body": {
+          "$value": "17px",
+          "$type": "dimension"
+        },
+        "web-h2": {
+          "$value": "22px",
+          "$type": "dimension"
+        },
+        "web-h1": {
+          "$value": "32px",
+          "$type": "dimension"
+        },
+        "deck-small": {
+          "$value": "20px",
+          "$type": "dimension"
+        },
+        "deck-label": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "deck-body": {
+          "$value": "28px",
+          "$type": "dimension"
+        },
+        "deck-lead": {
+          "$value": "40px",
+          "$type": "dimension"
+        },
+        "deck-h2": {
+          "$value": "56px",
+          "$type": "dimension"
+        },
+        "deck-h1": {
+          "$value": "80px",
+          "$type": "dimension"
+        },
+        "deck-statement": {
+          "$value": "112px",
+          "$type": "dimension"
+        },
+        "deck-display": {
+          "$value": "160px",
+          "$type": "dimension"
+        }
+      },
+      "letterSpacing": {
+        "tight": {
+          "$value": "-0.02em",
+          "$type": "dimension",
+          "$description": "Large Latin display headlines"
+        },
+        "normal": {
+          "$value": "0em",
+          "$type": "dimension"
+        },
+        "cn": {
+          "$value": "0.02em",
+          "$type": "dimension",
+          "$description": "Subtle CJK body and heading tracking"
+        },
+        "label": {
+          "$value": "0.12em",
+          "$type": "dimension",
+          "$description": "Uppercase section kickers and micro labels"
+        }
+      },
+      "measure": {
+        "body": {
+          "$value": "680px",
+          "$type": "dimension",
+          "$description": "Maximum readable line measure for long-form copy"
+        },
+        "deck-content": {
+          "$value": "1680px",
+          "$type": "dimension",
+          "$description": "1920x1080 deck inner content width (120px margins)"
+        },
+        "deck-margin-x": {
+          "$value": "120px",
+          "$type": "dimension"
+        },
+        "deck-margin-top": {
+          "$value": "96px",
+          "$type": "dimension"
+        },
+        "deck-margin-bottom": {
+          "$value": "64px",
+          "$type": "dimension"
+        },
+        "deck-gutter": {
+          "$value": "24px",
+          "$type": "dimension"
+        }
+      },
+      "border": {
+        "hairline": {
+          "$value": "1px",
+          "$type": "dimension"
+        },
+        "focus": {
+          "$value": "2px",
+          "$type": "dimension"
+        }
+      },
+      "breakpoint": {
+        "sm": {
+          "$value": "640px",
+          "$type": "dimension"
+        },
+        "md": {
+          "$value": "768px",
+          "$type": "dimension"
+        },
+        "lg": {
+          "$value": "1024px",
+          "$type": "dimension"
+        },
+        "xl": {
+          "$value": "1280px",
+          "$type": "dimension"
+        },
+        "2xl": {
+          "$value": "1536px",
+          "$type": "dimension"
+        }
+      }
+    },
+    "number": {
+      "lineHeight": {
+        "display": {
+          "$value": 0.94,
+          "$type": "number"
+        },
+        "tight": {
+          "$value": 1.1,
+          "$type": "number"
+        },
+        "snug": {
+          "$value": 1.25,
+          "$type": "number"
+        },
+        "heading": {
+          "$value": 1.35,
+          "$type": "number"
+        },
+        "deck-body": {
+          "$value": 1.6,
+          "$type": "number"
+        },
+        "web-body": {
+          "$value": 1.65,
+          "$type": "number"
+        }
+      },
+      "zIndex": {
+        "base": {
+          "$value": 0,
+          "$type": "number"
+        },
+        "sticky": {
+          "$value": 10,
+          "$type": "number"
+        },
+        "dropdown": {
+          "$value": 20,
+          "$type": "number"
+        },
+        "overlay": {
+          "$value": 30,
+          "$type": "number"
+        },
+        "modal": {
+          "$value": 40,
+          "$type": "number"
+        },
+        "toast": {
+          "$value": 50,
+          "$type": "number"
+        }
+      }
+    },
+    "duration": {
+      "instant": {
+        "$value": "0ms",
+        "$type": "duration",
+        "$description": "Reduced-motion fallback"
+      },
+      "fast": {
+        "$value": "120ms",
+        "$type": "duration",
+        "$description": "Hover, focus ring, and micro color transitions"
+      },
+      "normal": {
+        "$value": "200ms",
+        "$type": "duration",
+        "$description": "Panels, theme switches, and standard UI state changes"
+      },
+      "slow": {
+        "$value": "320ms",
+        "$type": "duration",
+        "$description": "Dialogs and larger layout reveals"
+      }
+    },
+    "cubicBezier": {
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "Default crisp deceleration curve"
+      },
+      "exit": {
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "Fast exit curve"
       }
     }
   },
   "color": {
-    "dark": {
-      "bg": {
-        "canvas": {
-          "$value": "#08080A",
-          "$type": "color",
-          "$description": "Primary page canvas background"
-        },
-        "surface": {
-          "$value": "#101014",
-          "$type": "color",
-          "$description": "Elevated content card or container background"
-        },
-        "inset": {
-          "$value": "#17171C",
-          "$type": "color",
-          "$description": "Table header or recessed inset surface"
-        }
-      },
-      "text": {
-        "primary": {
-          "$value": "#FAFAFA",
-          "$type": "color",
-          "$description": "Primary headings and body copy"
-        },
-        "secondary": {
-          "$value": "#B6B6C1",
-          "$type": "color",
-          "$description": "Secondary supporting copy"
-        },
-        "muted": {
-          "$value": "#9494A2",
-          "$type": "color",
-          "$description": "Captions, footnotes, and data sources"
-        }
-      },
-      "accent": {
-        "fill": {
-          "$value": "#E0106A",
-          "$type": "color",
-          "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface"
-        },
-        "onFill": {
-          "$value": "#FFFFFF",
-          "$type": "color",
-          "$description": "Text on brand magenta fill (4.72:1 contrast)"
-        },
-        "text": {
-          "$value": "#FF6FA5",
-          "$type": "color",
-          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on canvas/surface)"
-        },
-        "soft": {
-          "$value": "#361223",
-          "$type": "color",
-          "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text"
-        }
-      },
-      "line": {
-        "subtle": {
-          "$value": "#FFFFFF14",
-          "$type": "color",
-          "$description": "Decorative hairline divider (last two hex digits 14 ~= 8% alpha)"
-        }
-      },
-      "chart": {
-        "grid": {
-          "$value": "#FFFFFF0F",
-          "$type": "color",
-          "$description": "Subtle chart gridline (last two hex digits 0F ~= 6% alpha)"
-        },
-        "axis": {
-          "$value": "#82828E",
-          "$type": "color",
-          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
-        },
-        "focus": {
-          "$value": "#FF6FA5",
-          "$type": "color",
-          "$description": "Emphasized chart line or point series"
-        },
-        "base": {
-          "$value": "#B6B6C1",
-          "$type": "color",
-          "$description": "Comparison / baseline data series (pair with dashed lines)"
-        },
-        "primary": {
-          "$value": "#FAFAFA",
-          "$type": "color",
-          "$description": "Primary unemphasized data series"
-        }
-      },
-      "state": {
-        "success": {
-          "text": {
-            "$value": "#76E2AB",
-            "$type": "color",
-            "$description": "Success semantic foreground text"
-          },
-          "bg": {
-            "$value": "#103127",
-            "$type": "color",
-            "$description": "Success semantic background tint"
-          }
-        },
-        "warning": {
-          "text": {
-            "$value": "#FFD183",
-            "$type": "color",
-            "$description": "Warning semantic foreground text"
-          },
-          "bg": {
-            "$value": "#3B2911",
-            "$type": "color",
-            "$description": "Warning semantic background tint"
-          }
-        },
-        "error": {
-          "text": {
-            "$value": "#FF9D96",
-            "$type": "color",
-            "$description": "Error semantic foreground text"
-          },
-          "bg": {
-            "$value": "#40191B",
-            "$type": "color",
-            "$description": "Error semantic background tint"
-          }
-        },
-        "info": {
-          "text": {
-            "$value": "#92C8FF",
-            "$type": "color",
-            "$description": "Informational semantic foreground text"
-          },
-          "bg": {
-            "$value": "#132D49",
-            "$type": "color",
-            "$description": "Informational semantic background tint"
-          }
-        }
-      }
-    },
     "light": {
       "bg": {
         "canvas": {
-          "$value": "#F2F2F4",
+          "$value": "{primitive.color.neutral.100}",
           "$type": "color",
           "$description": "Primary page canvas background"
         },
         "surface": {
-          "$value": "#FFFFFF",
+          "$value": "{primitive.color.neutral.0}",
           "$type": "color",
           "$description": "Elevated content card or container background"
         },
         "inset": {
-          "$value": "#E4E4E9",
+          "$value": "{primitive.color.neutral.200}",
           "$type": "color",
           "$description": "Table header or recessed inset surface"
         }
       },
       "text": {
         "primary": {
-          "$value": "#0B0B0F",
+          "$value": "{primitive.color.neutral.980}",
           "$type": "color",
           "$description": "Primary headings and body copy"
         },
         "secondary": {
-          "$value": "#55555F",
+          "$value": "{primitive.color.neutral.700}",
           "$type": "color",
           "$description": "Secondary supporting copy"
         },
         "muted": {
-          "$value": "#62626C",
+          "$value": "{primitive.color.neutral.650}",
           "$type": "color",
           "$description": "Captions, footnotes, and data sources"
         }
       },
       "accent": {
         "fill": {
-          "$value": "#E0106A",
+          "$value": "{primitive.color.magenta.500}",
           "$type": "color",
           "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface"
         },
-        "onFill": {
-          "$value": "#FFFFFF",
+        "on-fill": {
+          "$value": "{primitive.color.neutral.0}",
           "$type": "color",
           "$description": "Text on brand magenta fill (4.72:1 contrast)"
         },
         "text": {
-          "$value": "#A50B4D",
+          "$value": "{primitive.color.magenta.700}",
           "$type": "color",
-          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on canvas/surface)"
+          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on light canvas/surface)"
         },
         "soft": {
-          "$value": "#FBE4EE",
+          "$value": "{primitive.color.magenta.50}",
           "$type": "color",
           "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text"
         }
       },
       "line": {
         "subtle": {
-          "$value": "#0B0B0F14",
+          "$value": "{primitive.color.alpha.ink-08}",
           "$type": "color",
-          "$description": "Decorative hairline divider (last two hex digits 14 ~= 8% alpha)"
+          "$description": "Decorative hairline divider (~8% alpha)"
+        },
+        "default": {
+          "$value": "{primitive.color.alpha.ink-15}",
+          "$type": "color",
+          "$description": "Default control, card, and input border (~15% alpha)"
+        },
+        "strong": {
+          "$value": "{primitive.color.neutral.650}",
+          "$type": "color",
+          "$description": "High-contrast active border (>= 4.5:1 on white surface)"
+        },
+        "accent": {
+          "$value": "{primitive.color.magenta.700}",
+          "$type": "color",
+          "$description": "Emphasized callout rule or active indicator border"
+        }
+      },
+      "interactive": {
+        "primary": {
+          "bg": {
+            "$value": "{primitive.color.magenta.500}",
+            "$type": "color",
+            "$description": "Primary button default background"
+          },
+          "bg-hover": {
+            "$value": "{primitive.color.magenta.600}",
+            "$type": "color",
+            "$description": "Primary button hover background (5.85:1 with white)"
+          },
+          "bg-active": {
+            "$value": "{primitive.color.magenta.700}",
+            "$type": "color",
+            "$description": "Primary button pressed background (7.62:1 with white)"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.0}",
+            "$type": "color",
+            "$description": "Primary button label color"
+          }
+        },
+        "secondary": {
+          "bg": {
+            "$value": "{primitive.color.neutral.0}",
+            "$type": "color",
+            "$description": "Secondary button default background"
+          },
+          "bg-hover": {
+            "$value": "{primitive.color.neutral.200}",
+            "$type": "color",
+            "$description": "Secondary button hover background"
+          },
+          "bg-active": {
+            "$value": "{primitive.color.neutral.300}",
+            "$type": "color",
+            "$description": "Secondary button pressed background"
+          },
+          "border": {
+            "$value": "{primitive.color.alpha.ink-15}",
+            "$type": "color",
+            "$description": "Secondary button border"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.980}",
+            "$type": "color",
+            "$description": "Secondary button label color"
+          }
+        },
+        "ghost": {
+          "bg-hover": {
+            "$value": "{primitive.color.alpha.ink-08}",
+            "$type": "color",
+            "$description": "Ghost button or table row hover wash"
+          }
+        },
+        "disabled": {
+          "bg": {
+            "$value": "{primitive.color.neutral.200}",
+            "$type": "color",
+            "$description": "Disabled control surface"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.500}",
+            "$type": "color",
+            "$description": "Disabled control text"
+          },
+          "border": {
+            "$value": "{primitive.color.alpha.ink-08}",
+            "$type": "color",
+            "$description": "Disabled control border"
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.magenta.700}",
+          "$type": "color",
+          "$description": "Keyboard focus-visible outline color (6.82:1 on light canvas)"
         }
       },
       "chart": {
-        "grid": {
-          "$value": "#0B0B0F0F",
-          "$type": "color",
-          "$description": "Subtle chart gridline (last two hex digits 0F ~= 6% alpha)"
-        },
-        "axis": {
-          "$value": "#777781",
-          "$type": "color",
-          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
-        },
         "focus": {
-          "$value": "#E0106A",
+          "$value": "{primitive.color.magenta.500}",
           "$type": "color",
           "$description": "Emphasized chart line or point series"
         },
+        "primary": {
+          "$value": "{primitive.color.neutral.980}",
+          "$type": "color",
+          "$description": "Primary unemphasized data series"
+        },
         "base": {
-          "$value": "#55555F",
+          "$value": "{primitive.color.neutral.700}",
           "$type": "color",
           "$description": "Comparison / baseline data series (pair with dashed lines)"
         },
-        "primary": {
-          "$value": "#0B0B0F",
+        "grid": {
+          "$value": "{primitive.color.alpha.ink-06}",
           "$type": "color",
-          "$description": "Primary unemphasized data series"
+          "$description": "Subtle chart gridline (~6% alpha)"
+        },
+        "axis": {
+          "$value": "{primitive.color.neutral.600}",
+          "$type": "color",
+          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
         }
       },
       "state": {
         "success": {
           "text": {
-            "$value": "#12643F",
+            "$value": "{primitive.color.green.700}",
             "$type": "color",
             "$description": "Success semantic foreground text"
           },
           "bg": {
-            "$value": "#E2F6E9",
+            "$value": "{primitive.color.green.100}",
             "$type": "color",
             "$description": "Success semantic background tint"
           }
         },
         "warning": {
           "text": {
-            "$value": "#794200",
+            "$value": "{primitive.color.amber.700}",
             "$type": "color",
             "$description": "Warning semantic foreground text"
           },
           "bg": {
-            "$value": "#FFF0CE",
+            "$value": "{primitive.color.amber.100}",
             "$type": "color",
             "$description": "Warning semantic background tint"
           }
         },
         "error": {
           "text": {
-            "$value": "#9D202A",
+            "$value": "{primitive.color.red.700}",
             "$type": "color",
             "$description": "Error semantic foreground text"
           },
           "bg": {
-            "$value": "#FEE7E7",
+            "$value": "{primitive.color.red.100}",
             "$type": "color",
             "$description": "Error semantic background tint"
           }
         },
         "info": {
           "text": {
-            "$value": "#17558F",
+            "$value": "{primitive.color.blue.700}",
             "$type": "color",
             "$description": "Informational semantic foreground text"
           },
           "bg": {
-            "$value": "#E5F2FF",
+            "$value": "{primitive.color.blue.100}",
             "$type": "color",
             "$description": "Informational semantic background tint"
           }
         }
-      }
-    }
-  },
-  "fontFamily": {
-    "cn": {
-      "$value": [
-        "Noto Sans SC",
-        "PingFang SC",
-        "Microsoft YaHei",
-        "sans-serif"
-      ],
-      "$type": "fontFamily",
-      "$description": "Chinese headings and body copy (SIL OFL)"
-    },
-    "latin": {
-      "$value": [
-        "Outfit",
-        "Arial",
-        "sans-serif"
-      ],
-      "$type": "fontFamily",
-      "$description": "Latin text and tabular numerals (SIL OFL)"
-    }
-  },
-  "fontWeight": {
-    "regular": {
-      "$value": 400,
-      "$type": "fontWeight",
-      "$description": "Body copy default weight"
-    },
-    "bold": {
-      "$value": 700,
-      "$type": "fontWeight",
-      "$description": "Maximum weight for CJK headings"
-    }
-  },
-  "dimension": {
-    "radius": {
-      "default": {
-        "$value": "0px",
-        "$type": "dimension",
-        "$description": "Sharp corners by default across charts, tables, blocks, and body images"
+      },
+      "scrim": {
+        "dark-full": {
+          "$value": "{primitive.color.alpha.canvas-dark-56}",
+          "$type": "color",
+          "$description": "Full-frame dark scrim over photography (never cover faces)"
+        }
       }
     },
-    "spacing": {
-      "1": {
-        "$value": "4px",
-        "$type": "dimension",
-        "$description": "Micro gap (icon-to-label, tight badge padding)"
-      },
-      "2": {
-        "$value": "12px",
-        "$type": "dimension",
-        "$description": "Image-to-caption gap (12 px)"
-      },
-      "3": {
-        "$value": "24px",
-        "$type": "dimension",
-        "$description": "Within-group spacing & presentation grid gutter (24 px)"
-      },
-      "4": {
-        "$value": "48px",
-        "$type": "dimension",
-        "$description": "Minimum separation between distinct groups (48 px)"
-      },
-      "5": {
-        "$value": "80px",
-        "$type": "dimension",
-        "$description": "Major section separation on slides (80 px)"
-      },
-      "6": {
-        "$value": "128px",
-        "$type": "dimension",
-        "$description": "Hero / cover breathing space (128 px)"
-      }
-    },
-    "letterSpacing": {
-      "label": {
-        "$value": "0.12em",
-        "$type": "dimension",
-        "$description": "Uppercase / section kicker tracking"
-      },
-      "cn": {
-        "$value": "0.02em",
-        "$type": "dimension",
-        "$description": "Subtle CJK body/heading tracking"
-      }
-    },
-    "presentation": {
-      "fontSize": {
-        "display": {
-          "$value": "160px",
-          "$type": "dimension"
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$value": "{primitive.color.neutral.1000}",
+          "$type": "color",
+          "$description": "Primary page canvas background"
         },
-        "statement": {
-          "$value": "112px",
-          "$type": "dimension"
+        "surface": {
+          "$value": "{primitive.color.neutral.950}",
+          "$type": "color",
+          "$description": "Elevated content card or container background"
         },
-        "h1": {
-          "$value": "80px",
-          "$type": "dimension"
-        },
-        "h2": {
-          "$value": "56px",
-          "$type": "dimension"
-        },
-        "lead": {
-          "$value": "40px",
-          "$type": "dimension"
-        },
-        "body": {
-          "$value": "28px",
-          "$type": "dimension"
-        },
-        "label": {
-          "$value": "24px",
-          "$type": "dimension"
-        },
-        "small": {
-          "$value": "20px",
-          "$type": "dimension"
+        "inset": {
+          "$value": "{primitive.color.neutral.900}",
+          "$type": "color",
+          "$description": "Table header or recessed inset surface"
         }
       },
-      "margin": {
-        "x": {
-          "$value": "120px",
-          "$type": "dimension"
+      "text": {
+        "primary": {
+          "$value": "{primitive.color.neutral.50}",
+          "$type": "color",
+          "$description": "Primary headings and body copy"
         },
-        "top": {
-          "$value": "96px",
-          "$type": "dimension"
+        "secondary": {
+          "$value": "{primitive.color.neutral.400}",
+          "$type": "color",
+          "$description": "Secondary supporting copy"
         },
-        "bottom": {
-          "$value": "64px",
-          "$type": "dimension"
+        "muted": {
+          "$value": "{primitive.color.neutral.500}",
+          "$type": "color",
+          "$description": "Captions, footnotes, and data sources"
         }
       },
-      "gutter": {
-        "$value": "24px",
-        "$type": "dimension"
+      "accent": {
+        "fill": {
+          "$value": "{primitive.color.magenta.500}",
+          "$type": "color",
+          "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface"
+        },
+        "on-fill": {
+          "$value": "{primitive.color.neutral.0}",
+          "$type": "color",
+          "$description": "Text on brand magenta fill (4.72:1 contrast)"
+        },
+        "text": {
+          "$value": "{primitive.color.magenta.300}",
+          "$type": "color",
+          "$description": "Emphasized inline text and underlined links (>= 4.5:1 on dark canvas/surface)"
+        },
+        "soft": {
+          "$value": "{primitive.color.magenta.950}",
+          "$type": "color",
+          "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text"
+        }
       },
-      "contentWidth": {
-        "$value": "1680px",
-        "$type": "dimension"
+      "line": {
+        "subtle": {
+          "$value": "{primitive.color.alpha.white-08}",
+          "$type": "color",
+          "$description": "Decorative hairline divider (~8% alpha)"
+        },
+        "default": {
+          "$value": "{primitive.color.alpha.white-15}",
+          "$type": "color",
+          "$description": "Default control, card, and input border (~15% alpha)"
+        },
+        "strong": {
+          "$value": "{primitive.color.neutral.550}",
+          "$type": "color",
+          "$description": "High-contrast active border (5.0:1 on dark surface)"
+        },
+        "accent": {
+          "$value": "{primitive.color.magenta.300}",
+          "$type": "color",
+          "$description": "Emphasized callout rule or active indicator border"
+        }
       },
-      "measure": {
-        "$value": "680px",
-        "$type": "dimension"
+      "interactive": {
+        "primary": {
+          "bg": {
+            "$value": "{primitive.color.magenta.500}",
+            "$type": "color",
+            "$description": "Primary button default background"
+          },
+          "bg-hover": {
+            "$value": "{primitive.color.magenta.600}",
+            "$type": "color",
+            "$description": "Primary button hover background (5.85:1 with white)"
+          },
+          "bg-active": {
+            "$value": "{primitive.color.magenta.700}",
+            "$type": "color",
+            "$description": "Primary button pressed background (7.62:1 with white)"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.0}",
+            "$type": "color",
+            "$description": "Primary button label color"
+          }
+        },
+        "secondary": {
+          "bg": {
+            "$value": "{primitive.color.neutral.900}",
+            "$type": "color",
+            "$description": "Secondary button default background"
+          },
+          "bg-hover": {
+            "$value": "{primitive.color.neutral.850}",
+            "$type": "color",
+            "$description": "Secondary button hover background"
+          },
+          "bg-active": {
+            "$value": "{primitive.color.neutral.800}",
+            "$type": "color",
+            "$description": "Secondary button pressed background"
+          },
+          "border": {
+            "$value": "{primitive.color.alpha.white-15}",
+            "$type": "color",
+            "$description": "Secondary button border"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.50}",
+            "$type": "color",
+            "$description": "Secondary button label color"
+          }
+        },
+        "ghost": {
+          "bg-hover": {
+            "$value": "{primitive.color.alpha.white-08}",
+            "$type": "color",
+            "$description": "Ghost button or table row hover wash"
+          }
+        },
+        "disabled": {
+          "bg": {
+            "$value": "{primitive.color.neutral.900}",
+            "$type": "color",
+            "$description": "Disabled control surface"
+          },
+          "text": {
+            "$value": "{primitive.color.neutral.650}",
+            "$type": "color",
+            "$description": "Disabled control text"
+          },
+          "border": {
+            "$value": "{primitive.color.alpha.white-08}",
+            "$type": "color",
+            "$description": "Disabled control border"
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.magenta.300}",
+          "$type": "color",
+          "$description": "Keyboard focus-visible outline color (7.69:1 on dark canvas)"
+        }
+      },
+      "chart": {
+        "focus": {
+          "$value": "{primitive.color.magenta.300}",
+          "$type": "color",
+          "$description": "Emphasized chart line or point series"
+        },
+        "primary": {
+          "$value": "{primitive.color.neutral.50}",
+          "$type": "color",
+          "$description": "Primary unemphasized data series"
+        },
+        "base": {
+          "$value": "{primitive.color.neutral.400}",
+          "$type": "color",
+          "$description": "Comparison / baseline data series (pair with dashed lines)"
+        },
+        "grid": {
+          "$value": "{primitive.color.alpha.white-06}",
+          "$type": "color",
+          "$description": "Subtle chart gridline (~6% alpha)"
+        },
+        "axis": {
+          "$value": "{primitive.color.neutral.550}",
+          "$type": "color",
+          "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)"
+        }
+      },
+      "state": {
+        "success": {
+          "text": {
+            "$value": "{primitive.color.green.300}",
+            "$type": "color",
+            "$description": "Success semantic foreground text"
+          },
+          "bg": {
+            "$value": "{primitive.color.green.950}",
+            "$type": "color",
+            "$description": "Success semantic background tint"
+          }
+        },
+        "warning": {
+          "text": {
+            "$value": "{primitive.color.amber.300}",
+            "$type": "color",
+            "$description": "Warning semantic foreground text"
+          },
+          "bg": {
+            "$value": "{primitive.color.amber.950}",
+            "$type": "color",
+            "$description": "Warning semantic background tint"
+          }
+        },
+        "error": {
+          "text": {
+            "$value": "{primitive.color.red.300}",
+            "$type": "color",
+            "$description": "Error semantic foreground text"
+          },
+          "bg": {
+            "$value": "{primitive.color.red.950}",
+            "$type": "color",
+            "$description": "Error semantic background tint"
+          }
+        },
+        "info": {
+          "text": {
+            "$value": "{primitive.color.blue.300}",
+            "$type": "color",
+            "$description": "Informational semantic foreground text"
+          },
+          "bg": {
+            "$value": "{primitive.color.blue.950}",
+            "$type": "color",
+            "$description": "Informational semantic background tint"
+          }
+        }
+      },
+      "scrim": {
+        "dark-full": {
+          "$value": "{primitive.color.alpha.canvas-dark-56}",
+          "$type": "color",
+          "$description": "Full-frame dark scrim over photography (never cover faces)"
+        }
       }
-    },
-    "webReport": {
-      "title": {
-        "$value": "32px",
-        "$type": "dimension"
+    }
+  },
+  "gradient": {
+    "scrim": {
+      "dark-bottom": {
+        "$type": "gradient",
+        "$description": "Bottom dark photo scrim for white text overlays (180deg)",
+        "$value": [
+          {
+            "color": "#08080A00",
+            "position": 0
+          },
+          {
+            "color": "#08080AB8",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "kigland.css": "linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%)"
+        }
       },
-      "subheading": {
-        "$value": "22px",
-        "$type": "dimension"
+      "dark-left": {
+        "$type": "gradient",
+        "$description": "Left dark photo scrim for white text overlays (90deg)",
+        "$value": [
+          {
+            "color": "#08080AC7",
+            "position": 0
+          },
+          {
+            "color": "#08080A00",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "kigland.css": "linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%)"
+        }
+      }
+    }
+  },
+  "typography": {
+    "web": {
+      "h1": {
+        "$type": "typography",
+        "$description": "Long-form web article primary heading",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-h1}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.heading}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$description": "Long-form web section subheading",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-h2}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.heading}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
       },
       "body": {
-        "$value": "17px",
-        "$type": "dimension"
+        "$type": "typography",
+        "$description": "Long-form web body copy (cap measure at 680px)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-body}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.web-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
       },
       "footnote": {
-        "$value": "14px",
-        "$type": "dimension"
+        "$type": "typography",
+        "$description": "Captions, footnotes, and chart citations",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.web-footnote}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
+      }
+    },
+    "deck": {
+      "display": {
+        "$type": "typography",
+        "$description": "Hero KPI numerals and monumental slide statements (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.latin}",
+          "fontSize": "{primitive.dimension.fontSize.deck-display}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.display}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.tight}"
+        }
       },
-      "measure": {
-        "$value": "680px",
-        "$type": "dimension"
+      "statement": {
+        "$type": "typography",
+        "$description": "Section transition and cover statements (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-statement}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.tight}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h1": {
+        "$type": "typography",
+        "$description": "Slide primary title (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-h1}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.tight}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$description": "Slide secondary title (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-h2}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "lead": {
+        "$type": "typography",
+        "$description": "Slide lead summary paragraph (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-lead}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "body": {
+        "$type": "typography",
+        "$description": "Reading deck body copy (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-body}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.cn}"
+        }
+      },
+      "label": {
+        "$type": "typography",
+        "$description": "Uppercase slide kickers and metadata labels",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.latin}",
+          "fontSize": "{primitive.dimension.fontSize.deck-label}",
+          "fontWeight": "{primitive.fontWeight.bold}",
+          "lineHeight": "{primitive.number.lineHeight.snug}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.label}"
+        }
+      },
+      "small": {
+        "$type": "typography",
+        "$description": "Slide footnotes and figure captions (1920x1080)",
+        "$value": {
+          "fontFamily": "{primitive.fontFamily.cn}",
+          "fontSize": "{primitive.dimension.fontSize.deck-small}",
+          "fontWeight": "{primitive.fontWeight.regular}",
+          "lineHeight": "{primitive.number.lineHeight.deck-body}",
+          "letterSpacing": "{primitive.dimension.letterSpacing.normal}"
+        }
       }
     }
   },
-  "number": {
-    "lineHeight": {
-      "display": {
-        "$value": 0.94,
+  "space": {
+    "1": {
+      "$value": "{primitive.dimension.space.1}",
+      "$type": "dimension",
+      "$description": "Micro gap (4px)"
+    },
+    "2": {
+      "$value": "{primitive.dimension.space.2}",
+      "$type": "dimension",
+      "$description": "Image-to-caption gap (12px)"
+    },
+    "3": {
+      "$value": "{primitive.dimension.space.3}",
+      "$type": "dimension",
+      "$description": "Within-group spacing & presentation grid gutter (24px)"
+    },
+    "4": {
+      "$value": "{primitive.dimension.space.4}",
+      "$type": "dimension",
+      "$description": "Minimum separation between distinct groups (48px)"
+    },
+    "5": {
+      "$value": "{primitive.dimension.space.5}",
+      "$type": "dimension",
+      "$description": "Major slide section gap (80px)"
+    },
+    "6": {
+      "$value": "{primitive.dimension.space.6}",
+      "$type": "dimension",
+      "$description": "Hero and cover breathing space (128px)"
+    }
+  },
+  "radius": {
+    "default": {
+      "$value": "{primitive.dimension.radius.none}",
+      "$type": "dimension",
+      "$description": "Default sharp 0px corner radius"
+    },
+    "pill": {
+      "$value": "{primitive.dimension.radius.pill}",
+      "$type": "dimension",
+      "$description": "Product-page capsule tags only"
+    }
+  },
+  "borderWidth": {
+    "hairline": {
+      "$value": "{primitive.dimension.border.hairline}",
+      "$type": "dimension",
+      "$description": "Standard 1px hairline rule"
+    },
+    "focus": {
+      "$value": "{primitive.dimension.border.focus}",
+      "$type": "dimension",
+      "$description": "Keyboard focus-visible outline thickness"
+    }
+  },
+  "focus": {
+    "outline-width": {
+      "$value": "{primitive.dimension.border.focus}",
+      "$type": "dimension",
+      "$description": "Focus ring outline width (2px)"
+    },
+    "outline-offset": {
+      "$value": "{primitive.dimension.border.focus}",
+      "$type": "dimension",
+      "$description": "Focus ring outline offset (2px)"
+    }
+  },
+  "layout": {
+    "measure": {
+      "$value": "{primitive.dimension.measure.body}",
+      "$type": "dimension",
+      "$description": "Max line width for long-form reading (680px)"
+    },
+    "deck": {
+      "content-width": {
+        "$value": "{primitive.dimension.measure.deck-content}",
+        "$type": "dimension"
+      },
+      "margin-x": {
+        "$value": "{primitive.dimension.measure.deck-margin-x}",
+        "$type": "dimension"
+      },
+      "margin-top": {
+        "$value": "{primitive.dimension.measure.deck-margin-top}",
+        "$type": "dimension"
+      },
+      "margin-bottom": {
+        "$value": "{primitive.dimension.measure.deck-margin-bottom}",
+        "$type": "dimension"
+      },
+      "gutter": {
+        "$value": "{primitive.dimension.measure.deck-gutter}",
+        "$type": "dimension"
+      }
+    },
+    "breakpoint": {
+      "sm": {
+        "$value": "{primitive.dimension.breakpoint.sm}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{primitive.dimension.breakpoint.md}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.breakpoint.lg}",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "{primitive.dimension.breakpoint.xl}",
+        "$type": "dimension"
+      },
+      "2xl": {
+        "$value": "{primitive.dimension.breakpoint.2xl}",
+        "$type": "dimension"
+      }
+    },
+    "zIndex": {
+      "base": {
+        "$value": "{primitive.number.zIndex.base}",
         "$type": "number"
       },
-      "tight": {
-        "$value": 1.1,
+      "sticky": {
+        "$value": "{primitive.number.zIndex.sticky}",
         "$type": "number"
       },
-      "snug": {
-        "$value": 1.25,
+      "dropdown": {
+        "$value": "{primitive.number.zIndex.dropdown}",
         "$type": "number"
       },
-      "body": {
-        "$value": 1.6,
+      "overlay": {
+        "$value": "{primitive.number.zIndex.overlay}",
         "$type": "number"
       },
-      "webReport": {
-        "$value": 1.65,
+      "modal": {
+        "$value": "{primitive.number.zIndex.modal}",
         "$type": "number"
+      },
+      "toast": {
+        "$value": "{primitive.number.zIndex.toast}",
+        "$type": "number"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": {
+        "$value": "{primitive.duration.instant}",
+        "$type": "duration"
+      },
+      "fast": {
+        "$value": "{primitive.duration.fast}",
+        "$type": "duration"
+      },
+      "normal": {
+        "$value": "{primitive.duration.normal}",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "{primitive.duration.slow}",
+        "$type": "duration"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "{primitive.cubicBezier.standard}",
+        "$type": "cubicBezier"
+      },
+      "exit": {
+        "$value": "{primitive.cubicBezier.exit}",
+        "$type": "cubicBezier"
       }
     }
   }

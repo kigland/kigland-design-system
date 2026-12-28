@@ -1,10 +1,14 @@
-/* KIGLAND Design System v1.1.0 (2026-12-28)
+/* KIGLAND Design System v1.2.0 (2026-12-28) — Compiled from src/tokens/
  * License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
  * Source: https://github.com/kigland/kigland-design-system
+ * Do not edit manually; run `python3 scripts/build_tokens.py`.
  */
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
+
+  /* Semantic Colors (Light Theme) */
   --kig-bg-canvas: #F2F2F4;
   --kig-bg-surface: #FFFFFF;
   --kig-bg-inset: #E4E4E9;
@@ -12,14 +16,33 @@
   --kig-text-secondary: #55555F;
   --kig-text-muted: #62626C;
   --kig-accent-fill: #E0106A;
-  --kig-accent-onFill: #FFFFFF;
+  --kig-accent-on-fill: #FFFFFF;
+  --kig-accent-onFill: var(--kig-accent-on-fill);
   --kig-accent-text: #A50B4D;
   --kig-accent-soft: #FBE4EE;
   --kig-line-subtle: #0B0B0F14;
+  --kig-line-default: #0B0B0F26;
+  --kig-line-strong: #62626C;
+  --kig-line-accent: #A50B4D;
+  --kig-interactive-primary-bg: #E0106A;
+  --kig-interactive-primary-bg-hover: #C50D5D;
+  --kig-interactive-primary-bg-active: #A50B4D;
+  --kig-interactive-primary-text: #FFFFFF;
+  --kig-interactive-secondary-bg: #FFFFFF;
+  --kig-interactive-secondary-bg-hover: #E4E4E9;
+  --kig-interactive-secondary-bg-active: #D4D4DC;
+  --kig-interactive-secondary-border: #0B0B0F26;
+  --kig-interactive-secondary-text: #0B0B0F;
+  --kig-interactive-ghost-bg-hover: #0B0B0F14;
+  --kig-interactive-disabled-bg: #E4E4E9;
+  --kig-interactive-disabled-text: #9494A2;
+  --kig-interactive-disabled-border: #0B0B0F14;
+  --kig-focus-ring: #A50B4D;
+  --kig-chart-focus: #E0106A;
+  --kig-chart-primary: #0B0B0F;
+  --kig-chart-base: #55555F;
   --kig-chart-grid: #0B0B0F0F;
   --kig-chart-axis: #777781;
-  --kig-chart-focus: #E0106A;
-  --kig-chart-base: #55555F;
   --kig-state-success-text: #12643F;
   --kig-state-success-bg: #E2F6E9;
   --kig-state-warning-text: #794200;
@@ -28,26 +51,29 @@
   --kig-state-error-bg: #FEE7E7;
   --kig-state-info-text: #17558F;
   --kig-state-info-bg: #E5F2FF;
-  --kig-chart-primary: #0B0B0F;
+  --kig-scrim-dark-full: #08080A8F;
 
-  /* Photo overlay scrims (keep text >= 4.5:1; never cover faces) */
+  /* Photo Overlay Scrims (keep text >= 4.5:1; never cover faces) */
   --kig-scrim-dark-bottom: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%);
   --kig-scrim-dark-left: linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%);
-  --kig-scrim-dark-full: rgba(8, 8, 10, 0.56);
 
-  /* Typography */
+  /* Font Families & Weights */
   --kig-font-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --kig-font-latin: "Outfit", Arial, sans-serif;
+  --kig-font-latin: Outfit, Arial, sans-serif;
+  --kig-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --kig-font-weight-regular: 400;
+  --kig-font-weight-medium: 500;
   --kig-font-weight-bold: 700;
-  --kig-tracking-label: 0.12em;
+  --kig-tracking-tight: -0.02em;
   --kig-tracking-cn: 0.02em;
+  --kig-tracking-label: 0.12em;
 
   /* Web / Report Type Scale */
   --kig-text-h1: 32px;
   --kig-text-h2: 22px;
   --kig-text-body: 17px;
   --kig-text-footnote: 14px;
+  --kig-leading-heading: 1.35;
   --kig-leading-body: 1.65;
   --kig-measure-body: 680px;
 
@@ -73,11 +99,39 @@
   --kig-space-5: 80px;
   --kig-space-6: 128px;
 
-  /* Geometry */
+  /* Geometry, Borders & Focus */
   --kig-radius-default: 0px;
+  --kig-radius-pill: 9999px;
+  --kig-border-hairline: 1px;
+  --kig-focus-width: 2px;
+  --kig-focus-offset: 2px;
+
+  /* Breakpoints & Z-Index */
+  --kig-bp-sm: 640px;
+  --kig-bp-md: 768px;
+  --kig-bp-lg: 1024px;
+  --kig-bp-xl: 1280px;
+  --kig-bp-2xl: 1536px;
+  --kig-z-base: 0;
+  --kig-z-sticky: 10;
+  --kig-z-dropdown: 20;
+  --kig-z-overlay: 30;
+  --kig-z-modal: 40;
+  --kig-z-toast: 50;
+
+  /* Motion */
+  --kig-duration-instant: 0ms;
+  --kig-duration-fast: 120ms;
+  --kig-duration-normal: 200ms;
+  --kig-duration-slow: 320ms;
+  --kig-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --kig-easing-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Semantic Colors (Dark Theme) */
   --kig-bg-canvas: #08080A;
   --kig-bg-surface: #101014;
   --kig-bg-inset: #17171C;
@@ -85,14 +139,33 @@
   --kig-text-secondary: #B6B6C1;
   --kig-text-muted: #9494A2;
   --kig-accent-fill: #E0106A;
-  --kig-accent-onFill: #FFFFFF;
+  --kig-accent-on-fill: #FFFFFF;
+  --kig-accent-onFill: var(--kig-accent-on-fill);
   --kig-accent-text: #FF6FA5;
   --kig-accent-soft: #361223;
   --kig-line-subtle: #FFFFFF14;
+  --kig-line-default: #FFFFFF26;
+  --kig-line-strong: #82828E;
+  --kig-line-accent: #FF6FA5;
+  --kig-interactive-primary-bg: #E0106A;
+  --kig-interactive-primary-bg-hover: #C50D5D;
+  --kig-interactive-primary-bg-active: #A50B4D;
+  --kig-interactive-primary-text: #FFFFFF;
+  --kig-interactive-secondary-bg: #17171C;
+  --kig-interactive-secondary-bg-hover: #22222A;
+  --kig-interactive-secondary-bg-active: #2D2D37;
+  --kig-interactive-secondary-border: #FFFFFF26;
+  --kig-interactive-secondary-text: #FAFAFA;
+  --kig-interactive-ghost-bg-hover: #FFFFFF14;
+  --kig-interactive-disabled-bg: #17171C;
+  --kig-interactive-disabled-text: #62626C;
+  --kig-interactive-disabled-border: #FFFFFF14;
+  --kig-focus-ring: #FF6FA5;
+  --kig-chart-focus: #FF6FA5;
+  --kig-chart-primary: #FAFAFA;
+  --kig-chart-base: #B6B6C1;
   --kig-chart-grid: #FFFFFF0F;
   --kig-chart-axis: #82828E;
-  --kig-chart-focus: #FF6FA5;
-  --kig-chart-base: #B6B6C1;
   --kig-state-success-text: #76E2AB;
   --kig-state-success-bg: #103127;
   --kig-state-warning-text: #FFD183;
@@ -101,9 +174,72 @@
   --kig-state-error-bg: #40191B;
   --kig-state-info-text: #92C8FF;
   --kig-state-info-bg: #132D49;
+  --kig-scrim-dark-full: #08080A8F;
+}
+
+/* Automatic OS dark-mode fallback when data-theme is not explicitly pinned to light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --kig-bg-canvas: #08080A;
+  --kig-bg-surface: #101014;
+  --kig-bg-inset: #17171C;
+  --kig-text-primary: #FAFAFA;
+  --kig-text-secondary: #B6B6C1;
+  --kig-text-muted: #9494A2;
+  --kig-accent-fill: #E0106A;
+  --kig-accent-on-fill: #FFFFFF;
+  --kig-accent-onFill: var(--kig-accent-on-fill);
+  --kig-accent-text: #FF6FA5;
+  --kig-accent-soft: #361223;
+  --kig-line-subtle: #FFFFFF14;
+  --kig-line-default: #FFFFFF26;
+  --kig-line-strong: #82828E;
+  --kig-line-accent: #FF6FA5;
+  --kig-interactive-primary-bg: #E0106A;
+  --kig-interactive-primary-bg-hover: #C50D5D;
+  --kig-interactive-primary-bg-active: #A50B4D;
+  --kig-interactive-primary-text: #FFFFFF;
+  --kig-interactive-secondary-bg: #17171C;
+  --kig-interactive-secondary-bg-hover: #22222A;
+  --kig-interactive-secondary-bg-active: #2D2D37;
+  --kig-interactive-secondary-border: #FFFFFF26;
+  --kig-interactive-secondary-text: #FAFAFA;
+  --kig-interactive-ghost-bg-hover: #FFFFFF14;
+  --kig-interactive-disabled-bg: #17171C;
+  --kig-interactive-disabled-text: #62626C;
+  --kig-interactive-disabled-border: #FFFFFF14;
+  --kig-focus-ring: #FF6FA5;
+  --kig-chart-focus: #FF6FA5;
   --kig-chart-primary: #FAFAFA;
+  --kig-chart-base: #B6B6C1;
+  --kig-chart-grid: #FFFFFF0F;
+  --kig-chart-axis: #82828E;
+  --kig-state-success-text: #76E2AB;
+  --kig-state-success-bg: #103127;
+  --kig-state-warning-text: #FFD183;
+  --kig-state-warning-bg: #3B2911;
+  --kig-state-error-text: #FF9D96;
+  --kig-state-error-bg: #40191B;
+  --kig-state-info-text: #92C8FF;
+  --kig-state-info-bg: #132D49;
+  --kig-scrim-dark-full: #08080A8F;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kig-duration-fast: 0ms;
+    --kig-duration-normal: 0ms;
+    --kig-duration-slow: 0ms;
+  }
 }
 
 .kig-tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.kig-focus-ring:focus-visible {
+  outline: var(--kig-focus-width) solid var(--kig-focus-ring);
+  outline-offset: var(--kig-focus-offset);
 }

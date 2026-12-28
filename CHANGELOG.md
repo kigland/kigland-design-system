@@ -7,6 +7,19 @@ This repository follows **Semantic Versioning (SemVer)**:
 - **`MINOR`** (`x.Y.0`): Additive tokens, brand marks, diagrams, or new guideline sections that remain backwards-compatible.
 - **`MAJOR`** (`X.0.0`): Renaming or removing existing tokens or official brand mark filenames (preceded by a deprecation notice).
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- **Layered W3C DTCG Source Architecture (`src/tokens/`)**: Split design tokens into 5 canonical source sets (`primitive.tokens.json`, `semantic.light.tokens.json`, `semantic.dark.tokens.json`, `typography.tokens.json`, `layout.tokens.json`) plus Figma Tokens Studio manifests (`$themes.json`, `$metadata.json`). Every semantic, typography, and layout token now resolves through real W3C DTCG `{primitive.*}` alias references.
+- **Zero-Dependency In-Repo Compiler (`scripts/build_tokens.py`)**: Deterministically compiles `src/tokens/` into 8 artifacts (`kigland.dtcg.tokens.json`, `kigland.tokens.css`, `kigland.tailwind.css`, `kigland.tokens.mjs`, `kigland.tokens.cjs`, `kigland.tokens.d.ts`, `kigland.pen.tokens.json`, and synced `kigland.tokens.json`), with `--check` mode enforced in CI to prevent source-to-output drift.
+- **Package & Runtime Exports (`package.json`)**: Added `@kigland/design-tokens` with zero runtime dependencies, subpath exports (`./css`, `./tailwind`, `./dtcg`, `./json`, `./pen`, `./src/*`), ESM/CommonJS runtime bundles, and strict TypeScript declarations (`SemanticColorToken`, `KiglandTokens`).
+- **Web Interactive, Border, Layout & Motion Tokens**: Added WCAG AA verified interactive ramps (`interactive.primary/secondary/ghost/disabled` incl. magenta hover `#C50D5D` `5.85:1` and active `#A50B4D` `7.62:1`), border hierarchy (`line.subtle/default/strong/accent`), keyboard focus tokens (`focus.ring`, `focus.outline-width/offset`, `.kig-focus-ring`), composite W3C `$type: "typography"` role tokens, `mono` font family, responsive breakpoints (`sm`–`2xl`), `zIndex` scale, motion durations & `cubicBezier` easings, plus `color-scheme`, `@media (prefers-color-scheme: dark)`, and `@media (prefers-reduced-motion: reduce)` in CSS.
+- **Formal Validation & Token Diff Governance**: Added Draft 2020-12 JSON Schema (`schemas/dtcg.schema.json`), automated token diff tool (`scripts/diff_tokens.py` with `--fail-on-breaking`), and Node ESM/CJS runtime smoke tests in `scripts/verify.py` and GitHub Actions.
+
+### Changed / Migration Notes
+- **Backwards Compatibility**: `tokens/kigland.tokens.css` (retains `--kig-accent-onFill: var(--kig-accent-on-fill);`), `tokens/kigland.tailwind.css`, and `tokens/kigland.tokens.json` are 100% backwards-compatible with `v1.1.0`.
+- **DTCG Bundle Restructuring**: `tokens/kigland.dtcg.tokens.json` migrated from the `v1.1.0` flat type-grouped layout (`dimension.*`, `fontFamily.*`, `fontWeight.*`, `number.*`, `accent.onFill`) to the layered W3C DTCG schema (`primitive.*`, semantic `space.*`, `radius.*`, `borderWidth.*`, `focus.*`, `layout.*`, `motion.*`, composite `typography.*`, and kebab-case `accent.on-fill`).
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

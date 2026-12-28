@@ -2,9 +2,9 @@
 
 **English** | [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> Version `v1.1.0` · Released `2026-12-28` · Official public visual identity, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+> Version `v1.2.0` · Released `2026-12-28` · Official public visual identity, design tokens, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 >
-> Quick downloads: [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
+> Quick downloads: [`src/tokens/`](src/tokens/primitive.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`kigland.tokens.json`](tokens/kigland.tokens.json) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) · [`logos/`](logos/README.md)
 
 ![KIGLAND Design System Cover](art/en/banner.png)
 
@@ -19,19 +19,23 @@
 
 ### Quick Start by Role
 
-- **Designers & Media**: Download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (18 outlined SVGs + 2 PNGs + 2-page A4 print proof) and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit).
-- **Frontend Developers**: Import the complete CSS variables (colors, scrims, type scale, spacing, measure) and optional Tailwind CSS v4 `@theme` preset:
+- **Designers & Media**: Download [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) (18 outlined SVGs + 2 PNGs + 2-page A4 print proof) and install [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/main/Sans) + [Outfit](https://fonts.google.com/specimen/Outfit). For Figma Variables / Tokens Studio, connect the multi-file source directory [`src/tokens/`](src/tokens/$themes.json) (includes `$themes.json` for Light & Dark modes).
+- **Frontend Developers**: Install directly from GitHub (`npm install github:kigland/kigland-design-system#v1.2.0`) or import CSS / Tailwind v4 / typed JS modules:
 
 ```css
-@import "./tokens/kigland.tokens.css";
-@import "./tokens/kigland.tailwind.css"; /* optional: Tailwind CSS v4 */
+@import "@kigland/design-tokens/css";
+@import "@kigland/design-tokens/tailwind"; /* optional: Tailwind CSS v4 */
+```
+
+```ts
+import { tokens, lightTheme, darkTheme } from "@kigland/design-tokens";
 ```
 
 ```html
-<html lang="en" data-theme="light"> <!-- or data-theme="dark" for decks/hero surfaces -->
+<html lang="en" data-theme="light"> <!-- or data-theme="dark"; auto-follows OS prefers-color-scheme when unset -->
 ```
 
-- **Style Dictionary / Figma Tokens Studio**: Import [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) (W3C DTCG format with primitive & semantic tokens and English descriptions).
+- **Token Pipeline & Maintainers**: Edit layered W3C DTCG sources under `src/tokens/` (`primitive`, `semantic.light`, `semantic.dark`, `typography`, `layout`) and compile all 8 outputs with zero external dependencies: `npm run build && npm run check`.
 - **AI / Design Agents**: Point your agent to [`llms.txt`](llms.txt) or paste the prompt below alongside your source draft:
 
 ```text
@@ -329,12 +333,18 @@ Run through these 10 checks before shipping any external presentation, report, p
 
 ## Design Tokens, License & Governance
 
+All compiled outputs in `tokens/` are generated deterministically from layered W3C DTCG source sets in `src/tokens/` via `scripts/build_tokens.py` (enforced by `--check` in CI). In addition to core surfaces, text, charts, and semantic states, `v1.2.0` provides WCAG-verified interactive states (`interactive.primary/secondary/ghost/disabled`), border hierarchy (`line.subtle/default/strong/accent`), keyboard focus rings (`focus.ring` + `.kig-focus-ring`), responsive breakpoints (`sm`–`2xl`), `zIndex`, and reduced-motion-safe timing tokens.
+
 | File | Format | Intended Consumer |
 | --- | --- | --- |
-| [`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) | Canonical KIGLAND JSON | AI agents, scripts, full spec + brand architecture + checklist |
-| [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) | [W3C DTCG](https://tr.designtokens.org/format/) (`$value` / `$type`, English) | Style Dictionary, Figma Tokens Studio, multi-platform pipelines |
-| [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) | Complete CSS Custom Properties (`[data-theme="light"\|"dark"]`) | Colors, scrims, type scale, spacing, `.kig-tabular` |
-| [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) | Tailwind CSS v4 `@theme` preset | Colors, fonts, type scale, tracking, spacing, `0px` radius |
+| [`src/tokens/`](src/tokens/$themes.json) | Layered W3C DTCG source sets + `$themes.json` | Single source of truth, Figma Tokens Studio / Variables sync |
+| [`schemas/dtcg.schema.json`](schemas/dtcg.schema.json) | JSON Schema (Draft 2020-12) | Formal validation of `$type`, `$value`, `{alias}` references, and composite roles |
+| [`tokens/kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) | Bundled [W3C DTCG](https://tr.designtokens.org/format/) (aliases preserved) | Style Dictionary, Terrazzo, multi-platform token compilers |
+| [`tokens/kigland.tokens.css`](tokens/kigland.tokens.css) | Complete CSS Custom Properties (`light`/`dark` + `prefers-color-scheme` + `prefers-reduced-motion`) | Web apps, reports, interactive states, `.kig-tabular`, `.kig-focus-ring` |
+| [`tokens/kigland.tailwind.css`](tokens/kigland.tailwind.css) | Tailwind CSS v4 `@theme` preset | Colors, interactive states, borders, focus, fonts, spacing, breakpoints, `0px` radius |
+| [`tokens/kigland.tokens.mjs`](tokens/kigland.tokens.mjs) / [`.cjs`](tokens/kigland.tokens.cjs) / [`.d.ts`](tokens/kigland.tokens.d.ts) | ESM, CommonJS & strict TypeScript declarations (`@kigland/design-tokens`) | React, ECharts, Canvas, Node/TS tooling |
+| [`tokens/kigland.pen.tokens.json`](tokens/kigland.pen.tokens.json) | Pen.dev variable map (WCAG AA) | `.pen` presentation and retail canvas templates |
+| [`tokens/kigland.tokens.json`](tokens/kigland.tokens.json) | Canonical KIGLAND Spec JSON | AI agents, scripts, full spec + brand architecture + checklist |
 | [`dist/KIGLAND-logos.zip`](dist/KIGLAND-logos.zip) | ZIP archive (22 files) | 18 outlined SVGs (incl. 6 mono & `favicon.svg`), 2 PNGs, 2-page A4 proof |
 | [`llms.txt`](llms.txt) | Agent-readable manifest | Coding & design agents fetching raw tokens and rules |
 

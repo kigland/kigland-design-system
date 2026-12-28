@@ -2,7 +2,7 @@
 
 ## 1. Documentation & Design Tokens — CC BY 4.0
 
-Unless otherwise noted below, the documentation text (`README.md`, `README.zh-CN.md`, `logos/README.md`, `llms.txt`, `CHANGELOG.md`, `CONTRIBUTING.md`) and design token files (`tokens/kigland.tokens.json`, `tokens/kigland.dtcg.tokens.json`, `tokens/kigland.tokens.css`, `tokens/kigland.tailwind.css`) in this repository are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+Unless otherwise noted below, the documentation text (`README.md`, `README.zh-CN.md`, `logos/README.md`, `llms.txt`, `CHANGELOG.md`, `CONTRIBUTING.md`), token sources (`src/tokens/*`), JSON schemas (`schemas/*`), compiled design tokens (`tokens/*`), build/verification scripts (`scripts/*`), and `package.json` in this repository are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 - Summary: https://creativecommons.org/licenses/by/4.0/
 - Legal Code: https://creativecommons.org/licenses/by/4.0/legalcode

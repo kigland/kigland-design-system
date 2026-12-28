@@ -1,0 +1,9 @@
+{
+  "tokenSetOrder": [
+    "primitive.tokens",
+    "layout.tokens",
+    "typography.tokens",
+    "semantic.light.tokens",
+    "semantic.dark.tokens"
+  ]
+}

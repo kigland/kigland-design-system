@@ -1,0 +1,103 @@
+{
+  "$description": "KIGLAND Design System — Dark theme semantic tokens (default for presentations and stage visuals). All values reference primitive tokens via W3C DTCG aliases.",
+  "color": {
+    "bg": {
+      "canvas": { "$value": "{primitive.color.neutral.1000}", "$type": "color", "$description": "Primary page canvas background" },
+      "surface": { "$value": "{primitive.color.neutral.950}", "$type": "color", "$description": "Elevated content card or container background" },
+      "inset": { "$value": "{primitive.color.neutral.900}", "$type": "color", "$description": "Table header or recessed inset surface" }
+    },
+    "text": {
+      "primary": { "$value": "{primitive.color.neutral.50}", "$type": "color", "$description": "Primary headings and body copy" },
+      "secondary": { "$value": "{primitive.color.neutral.400}", "$type": "color", "$description": "Secondary supporting copy" },
+      "muted": { "$value": "{primitive.color.neutral.500}", "$type": "color", "$description": "Captions, footnotes, and data sources" }
+    },
+    "accent": {
+      "fill": { "$value": "{primitive.color.magenta.500}", "$type": "color", "$description": "Brand magenta solid fill, emphasized bars, and primary CTA surface" },
+      "on-fill": { "$value": "{primitive.color.neutral.0}", "$type": "color", "$description": "Text on brand magenta fill (4.72:1 contrast)" },
+      "text": { "$value": "{primitive.color.magenta.300}", "$type": "color", "$description": "Emphasized inline text and underlined links (>= 4.5:1 on dark canvas/surface)" },
+      "soft": { "$value": "{primitive.color.magenta.950}", "$type": "color", "$description": "Low-emphasis tinted accent surface paired with text.primary or accent.text" }
+    },
+    "line": {
+      "subtle": { "$value": "{primitive.color.alpha.white-08}", "$type": "color", "$description": "Decorative hairline divider (~8% alpha)" },
+      "default": { "$value": "{primitive.color.alpha.white-15}", "$type": "color", "$description": "Default control, card, and input border (~15% alpha)" },
+      "strong": { "$value": "{primitive.color.neutral.550}", "$type": "color", "$description": "High-contrast active border (5.0:1 on dark surface)" },
+      "accent": { "$value": "{primitive.color.magenta.300}", "$type": "color", "$description": "Emphasized callout rule or active indicator border" }
+    },
+    "interactive": {
+      "primary": {
+        "bg": { "$value": "{primitive.color.magenta.500}", "$type": "color", "$description": "Primary button default background" },
+        "bg-hover": { "$value": "{primitive.color.magenta.600}", "$type": "color", "$description": "Primary button hover background (5.85:1 with white)" },
+        "bg-active": { "$value": "{primitive.color.magenta.700}", "$type": "color", "$description": "Primary button pressed background (7.62:1 with white)" },
+        "text": { "$value": "{primitive.color.neutral.0}", "$type": "color", "$description": "Primary button label color" }
+      },
+      "secondary": {
+        "bg": { "$value": "{primitive.color.neutral.900}", "$type": "color", "$description": "Secondary button default background" },
+        "bg-hover": { "$value": "{primitive.color.neutral.850}", "$type": "color", "$description": "Secondary button hover background" },
+        "bg-active": { "$value": "{primitive.color.neutral.800}", "$type": "color", "$description": "Secondary button pressed background" },
+        "border": { "$value": "{primitive.color.alpha.white-15}", "$type": "color", "$description": "Secondary button border" },
+        "text": { "$value": "{primitive.color.neutral.50}", "$type": "color", "$description": "Secondary button label color" }
+      },
+      "ghost": {
+        "bg-hover": { "$value": "{primitive.color.alpha.white-08}", "$type": "color", "$description": "Ghost button or table row hover wash" }
+      },
+      "disabled": {
+        "bg": { "$value": "{primitive.color.neutral.900}", "$type": "color", "$description": "Disabled control surface" },
+        "text": { "$value": "{primitive.color.neutral.650}", "$type": "color", "$description": "Disabled control text" },
+        "border": { "$value": "{primitive.color.alpha.white-08}", "$type": "color", "$description": "Disabled control border" }
+      }
+    },
+    "focus": {
+      "ring": { "$value": "{primitive.color.magenta.300}", "$type": "color", "$description": "Keyboard focus-visible outline color (7.69:1 on dark canvas)" }
+    },
+    "chart": {
+      "focus": { "$value": "{primitive.color.magenta.300}", "$type": "color", "$description": "Emphasized chart line or point series" },
+      "primary": { "$value": "{primitive.color.neutral.50}", "$type": "color", "$description": "Primary unemphasized data series" },
+      "base": { "$value": "{primitive.color.neutral.400}", "$type": "color", "$description": "Comparison / baseline data series (pair with dashed lines)" },
+      "grid": { "$value": "{primitive.color.alpha.white-06}", "$type": "color", "$description": "Subtle chart gridline (~6% alpha)" },
+      "axis": { "$value": "{primitive.color.neutral.550}", "$type": "color", "$description": "Chart axis rule (>= 3:1 contrast; use text.primary or text.muted for tick labels)" }
+    },
+    "state": {
+      "success": {
+        "text": { "$value": "{primitive.color.green.300}", "$type": "color", "$description": "Success semantic foreground text" },
+        "bg": { "$value": "{primitive.color.green.950}", "$type": "color", "$description": "Success semantic background tint" }
+      },
+      "warning": {
+        "text": { "$value": "{primitive.color.amber.300}", "$type": "color", "$description": "Warning semantic foreground text" },
+        "bg": { "$value": "{primitive.color.amber.950}", "$type": "color", "$description": "Warning semantic background tint" }
+      },
+      "error": {
+        "text": { "$value": "{primitive.color.red.300}", "$type": "color", "$description": "Error semantic foreground text" },
+        "bg": { "$value": "{primitive.color.red.950}", "$type": "color", "$description": "Error semantic background tint" }
+      },
+      "info": {
+        "text": { "$value": "{primitive.color.blue.300}", "$type": "color", "$description": "Informational semantic foreground text" },
+        "bg": { "$value": "{primitive.color.blue.950}", "$type": "color", "$description": "Informational semantic background tint" }
+      }
+    },
+    "scrim": {
+      "dark-full": { "$value": "{primitive.color.alpha.canvas-dark-56}", "$type": "color", "$description": "Full-frame dark scrim over photography (never cover faces)" }
+    }
+  },
+  "gradient": {
+    "scrim": {
+      "dark-bottom": {
+        "$type": "gradient",
+        "$description": "Bottom dark photo scrim for white text overlays (180deg)",
+        "$value": [
+          { "color": "#08080A00", "position": 0 },
+          { "color": "#08080AB8", "position": 1 }
+        ],
+        "$extensions": { "kigland.css": "linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%)" }
+      },
+      "dark-left": {
+        "$type": "gradient",
+        "$description": "Left dark photo scrim for white text overlays (90deg)",
+        "$value": [
+          { "color": "#08080AC7", "position": 0 },
+          { "color": "#08080A00", "position": 1 }
+        ],
+        "$extensions": { "kigland.css": "linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%)" }
+      }
+    }
+  }
+}
