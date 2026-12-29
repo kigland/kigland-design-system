@@ -7,6 +7,11 @@ This repository follows **Semantic Versioning (SemVer)**:
 - **`MINOR`** (`x.Y.0`): Additive tokens, brand marks, diagrams, or new guideline sections that remain backwards-compatible.
 - **`MAJOR`** (`X.0.0`): Renaming or removing existing tokens or official brand mark filenames (preceded by a deprecation notice).
 
+## [1.3.2] - 2026-12-29
+
+### Changed
+- Redrew the Chinese and English covers. The English cover keeps the original split layout, drops the slogan, and uses “Brand visual guidelines” as the title. Both covers add a small magenta kicker and keep a large title. Token values are unchanged.
+
 ## [1.3.1] - 2026-12-29
 
 ### Changed

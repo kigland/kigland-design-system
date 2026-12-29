@@ -2,10 +2,10 @@
 
 [English](README.md) | **简体中文** · [**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn 组件库](registry.json) · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> 版本 `v1.3.1` · 更新于 `2026-12-29` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
+> 版本 `v1.3.2` · 更新于 `2026-12-29` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
 > 常用文件和链接　[**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
-![封面左侧是白色标题「品牌视觉规范」和灰色副标题「标志、配色、字体与影像」，右侧是 Remi 的现场照片。](art/banner.png)
+![封面左侧是品红色小字「KIGLAND / DESIGN SYSTEM」、白色标题「品牌视觉规范」和灰色副标题「标志、配色、字体与影像」，右侧是 Remi 的现场照片。](art/banner.png)
 
 ## 使用说明
 
@@ -332,7 +332,7 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 本文档与设计变量采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可，可署名引用。标志与商标保留所有权利，仅限按本规范用于报道、合作与约定场景；未经书面授权，不得用于商业售卖或暗示官方背书。
 
-v1.3.1（2026-12-29）　[下载设计变量文件 `kigland.tokens.json`](tokens/kigland.tokens.json)
+v1.3.2（2026-12-29）　[下载设计变量文件 `kigland.tokens.json`](tokens/kigland.tokens.json)
 
 公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供分层的 W3C DTCG 源文件（`src/tokens/` 与 `$themes.json`），以及 CSS、Tailwind v4 和 shadcn 的样式文件。`@kigland/design-tokens` 支持 ESM、CJS 和 TypeScript。仓库还提供 `.pen` 变量映射和 `llms.txt`。
 
@@ -341,6 +341,8 @@ v1.3.1（2026-12-29）　[下载设计变量文件 `kigland.tokens.json`](tokens
 如需品牌授权、官方图库或洽谈合作，请联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
 
 ### 更新记录
+
+v1.3.2（2026-12-29）重做中英文封面。英文沿用原版左右结构，去掉 slogan，标题改为「Brand visual guidelines」。中英文都加上小号品红字，标题保持大字号。设计变量数值不变。
 
 v1.3.1（2026-12-29）改写八种图表的选用说明，简化点阵图标题。对齐封面和现场演示的图文位置，补充标题强调、渐变、数字卡片和人像裁切的正误对照。将二维码单列一节，明确要求深色码点配浅色实底。
 
@@ -373,7 +375,7 @@ npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.j
 
 **方式二：框架无关 Token 包（零运行时依赖）**
 
-可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.3.1`）或直接引用编译产物：
+可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.3.2`）或直接引用编译产物：
 
 ```css
 @import "@kigland/design-tokens/css";

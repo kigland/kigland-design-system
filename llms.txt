@@ -1,4 +1,4 @@
-# KIGLAND Design System (v1.3.1)
+# KIGLAND Design System (v1.3.2)
 
 > Official public visual identity, W3C DTCG design token system (`@kigland/design-tokens`), shadcn/ui component registry, live Storybook, brand marks, typography, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 

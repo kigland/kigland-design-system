@@ -2,11 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md) · [**Live Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn Registry](registry.json) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> Version `v1.3.1` · Updated `2026-12-29` · Official public visual identity, W3C DTCG design tokens, shadcn/ui component registry, Storybook, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+> Version `v1.3.2` · Updated `2026-12-29` · Official public visual identity, W3C DTCG design tokens, shadcn/ui component registry, Storybook, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 >
 > Quick links: [**Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/primitive.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
-![KIGLAND Design System Cover](art/en/banner.png)
+![Cover with the magenta kicker “KIGLAND / DESIGN SYSTEM”, the white title “Brand visual guidelines”, and Remi’s live portrait on the right.](art/en/banner.png)
 
 ## Overview & Quick Start
 
@@ -33,7 +33,7 @@ npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/theme.js
 npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.json https://kigland.github.io/kigland-design-system/r/table.json
 ```
 
-- **Framework-Agnostic Frontend Developers**: Install zero-dependency tokens directly (`npm install github:kigland/kigland-design-system#v1.3.1`) and import CSS / Tailwind v4 / shadcn bridge / typed ESM:
+- **Framework-Agnostic Frontend Developers**: Install zero-dependency tokens directly (`npm install github:kigland/kigland-design-system#v1.3.2`) and import CSS / Tailwind v4 / shadcn bridge / typed ESM:
 
 ```css
 @import "@kigland/design-tokens/css";

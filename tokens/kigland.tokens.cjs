@@ -1,9 +1,9 @@
-// KIGLAND Design System v1.3.1 (2026-12-29) — Compiled CommonJS tokens
+// KIGLAND Design System v1.3.2 (2026-12-29) — Compiled CommonJS tokens
 // License: CC-BY-4.0 | Do not edit manually; run `python3 scripts/build_tokens.py`.
 'use strict';
 
 const tokens = Object.freeze({
-  "version": "1.3.1",
+  "version": "1.3.2",
   "released": "2026-12-29",
   "themes": {
     "light": {

@@ -1,6 +1,6 @@
 {
-  "$description": "KIGLAND Design System v1.3.1 — WCAG AA compliant variable map for Pen.dev (.pen) canvases.",
-  "version": "1.3.1",
+  "$description": "KIGLAND Design System v1.3.2 — WCAG AA compliant variable map for Pen.dev (.pen) canvases.",
+  "version": "1.3.2",
   "variables": {
     "dark": {
       "bg-canvas": "#08080A",
