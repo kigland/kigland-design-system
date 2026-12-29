@@ -1,6 +1,6 @@
 {
   "name": "@kigland/design-tokens",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "KIGLAND Design System — W3C DTCG design tokens, CSS custom properties, Tailwind CSS v4 preset, shadcn theme/component registry, and TypeScript/ESM exports.",
   "license": "CC-BY-4.0",
   "repository": {

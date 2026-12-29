@@ -1,7 +1,7 @@
 {
   "name": "KIGLAND 设计系统",
-  "version": "1.3.0",
-  "released": "2026-12-28",
+  "version": "1.3.1",
+  "released": "2026-12-29",
   "guide": "https://github.com/kigland/kigland-design-system",
   "feishuGuide": "https://jafq11jkbyg.feishu.cn/docx/ChUCdjSXaoNCGuxmDaFcVbaDnFd",
   "repository": "https://github.com/kigland/kigland-design-system",
@@ -25,7 +25,7 @@
     "marksAndTrademarks": "All rights reserved",
     "trademarkNote": "面具图形标、「偶域 KIGLAND」字样及开源人形 OPENDOLL 标识归苏州开源人形科技有限公司所有，仅限按本规范在授权场景内使用。"
   },
-  "usage": "本指南面向 KIGLAND 团队及外部合作方、媒体、设计与印前伙伴，用于统一品牌视觉、演示稿、报告、图表与印刷品。当前范围不含软件 UI 交互组件。先按阅读、投影或印刷场景选版式，再选配色、字号和间距。用 Agent 重排报告时，提供公开仓库链接、原稿和阅读场景，保留原有数据、单位、统计口径、来源和结论。演示封面默认用独立图形标。重绘图表可参考 charts.patterns，按读者的问题选图。",
+  "usage": "本指南面向 KIGLAND 团队及外部合作方、媒体、设计与印前伙伴，用于统一品牌视觉、演示稿、报告、图表与印刷品。当前范围不含软件 UI 交互组件。先按阅读、投影或印刷场景选版式，再选配色、字号和间距。用 Agent 重排报告时，提供公开仓库链接、原稿和阅读场景，保留原有数据、单位、统计口径、来源和结论。演示封面默认用独立图形标。重绘图表时，可根据要比较的内容，从 charts.patterns 中选用合适的图表。",
   "colorSpace": "sRGB",
   "encoding": [
     "#RRGGBB",
@@ -245,7 +245,7 @@
       "scaleNote": "1920 × 1080 px 设计稿等比铺满 960 × 540 pt 幻灯片时，2 px 对应 1 pt。",
       "example": {
         "required": false,
-        "layout": "左侧一个问题、一句回答，右侧用实拍照片说明。可把细节留给讲者。"
+        "layout": "示例与封面共用图文分界，左侧纯色区占 55%，右侧放实拍照片。标题 40 pt，重点词用白字配品红底。正文 24 pt，左下角灰色页脚 14 pt。多张头壳照片并排时，逐张取景，保留完整的脸。"
       }
     },
     "report": {
@@ -419,7 +419,7 @@
       {
         "id": "kpi-card",
         "label": "并列指标",
-        "useWhen": "比较同一指标在不同组的数值",
+        "useWhen": "比较同一项数据在各组中的数值。",
         "focusRule": "可用等宽分栏突出一个数值。",
         "annotations": "可补充比较基准或所占比例。",
         "required": false,
@@ -428,7 +428,7 @@
       {
         "id": "pictogram-array",
         "label": "图标阵列",
-        "useWhen": "对象不多，想数清各类有几件，或区分可用、借出等状态。",
+        "useWhen": "物品较少时，按类别或状态展示各组的数量。",
         "focusRule": "可用一个图标代表一个对象，按类别排列，用颜色和图标细节区分类别。",
         "annotations": "可在旁边列出各类名称和件数，注明一个图标代表的数量。",
         "required": false,
@@ -437,7 +437,7 @@
       {
         "id": "unit-grid",
         "label": "点阵图",
-        "useWhen": "想看不同方案、假设或情景下的数量差距。",
+        "useWhen": "比较不同方案、假设或情景下的数量差异。",
         "focusRule": "可让各组共用相同的行列数和每点代表的数量，用实心点表示数值。",
         "annotations": "可在上方标总量，下方列各方案条件。不能整点表示时可改用条形图。",
         "required": false,
@@ -446,7 +446,7 @@
       {
         "id": "stacked-bar",
         "label": "堆叠条形图",
-        "useWhen": "比较各组的总量和构成",
+        "useWhen": "同时比较各组的总量和构成。",
         "focusRule": "可用品红标出关注的部分。",
         "annotations": "总量可在右侧对齐，窄段数值可移到图外。",
         "required": false,
@@ -455,7 +455,7 @@
       {
         "id": "small-multiple-donuts",
         "label": "并列环形图",
-        "useWhen": "多组数据既要看总量，又要比较某一类的占比。",
+        "useWhen": "比较同一类别在各组中的占比，同时显示各组总量。",
         "focusRule": "可并排放置等大的圆环，弧长表示占比，环心写各组总量。",
         "annotations": "组名和占比可放在下方。需要精确比较接近的比例时，也可用对齐的条形图。",
         "required": false,
@@ -464,7 +464,7 @@
       {
         "id": "donut-breakdown",
         "label": "环形图配条形图或明细表",
-        "useWhen": "先看一个重点占比，再查同一总体下各项的人数、份额或计算明细。",
+        "useWhen": "突出一个占比，同时列出各项的人数、占比或计算明细。",
         "focusRule": "可在环心突出占比，旁边用条形对比各项。若要解释总量来源，环心可写合计，旁边列出分项与小计。",
         "annotations": "可以在明细表内嵌条形图。只需要结论时可省略明细。",
         "required": false,
@@ -473,7 +473,7 @@
       {
         "id": "trend-line",
         "label": "折线图",
-        "useWhen": "观察随时间的变化",
+        "useWhen": "观察数据随时间的变化。",
         "focusRule": "可用实线和虚线区分两组数据。",
         "annotations": "可在折线末端直接标组名。",
         "required": false,
@@ -482,7 +482,7 @@
       {
         "id": "range-compare",
         "label": "区间对比图",
-        "useWhen": "比较多组数据的上下限",
+        "useWhen": "比较各组的上下限。",
         "focusRule": "可突出需要关注的一组。",
         "annotations": "可用空心点和实心点表示下限和上限，右侧列出范围。",
         "required": false,
@@ -493,7 +493,7 @@
       "required": false,
       "allowOtherFormats": true,
       "exampleData": "示意数据均为虚构，使用时替换为自己的数据。",
-      "selection": "先想读者要比较什么，再按 useWhen 选图。可使用其他形式，示例版式和估算方法说明均可选。"
+      "selection": "根据需要比较的内容，参考 useWhen 选图。也可自行设计图表。使用估算值时，可在图下注明估算方法。"
     }
   },
   "composition": {
@@ -585,7 +585,7 @@
         3
       ],
       "safeDistanceMm": 4,
-      "qrCode": "导出后扫码验证。",
+      "qrCode": "二维码用深色码点配浅色实底，导出后用手机试扫。",
       "precedence": "印厂另有要求时，以印厂要求为准。",
       "cardAndLeafletBleedMmPerSide": 3
     }
@@ -625,7 +625,7 @@
       }
     ],
     "notes": [
-      "名片和折页每边出血 3 mm。送印 PDF 中的文字、标志和二维码转为矢量路径。二维码用浅底，导出后扫码验证。",
+      "名片和折页每边出血 3 mm。送印 PDF 中的文字、标志和二维码转为矢量路径。二维码用深色码点配浅色实底，导出后用手机试扫。",
       "印刷品按印厂要求嵌入 CMYK 色彩配置（如 Coated FOGRA39 或 Japan Color 2001 Coated）。屏幕物料用 sRGB。照片用实拍，不用 AI 生成或重绘。",
       "折页三道折痕距左裁边 71.25、142.5、213.75 mm。商品主图可抠图，由修图软件完成。"
     ]
@@ -647,31 +647,31 @@
   "principles": [
     {
       "id": "character-first",
-      "nameCn": "角色居中，版面退后",
-      "nameEn": "Character First, Chrome Steps Back",
-      "ruleCn": "真人佩戴头壳与角色神态承载情绪；页面底色、字体和线条保持中性克制，不抢主体风头。",
-      "ruleEn": "Real wearers and character expression carry the emotion; neutral canvases, crisp type, and quiet rules step back."
+      "nameCn": "突出角色",
+      "nameEn": "Keep the character in focus",
+      "ruleCn": "用真人佩戴头壳的照片表现角色的神态。底色、字体和线条尽量简洁，让读者先看到角色。",
+      "ruleEn": "Use photographs of people wearing masks to show the character’s expression. Keep the background, type and lines simple."
     },
     {
       "id": "single-focus",
-      "nameCn": "一页一重点，克制用品红",
-      "nameEn": "One Focal Point, Magenta Restraint",
-      "ruleCn": "品牌品红仅作单一视觉锚点（演示稿面积不超过 8%）；用留白、对齐和细线分组，避免多层卡片与装饰渐变。",
-      "ruleEn": "Use brand magenta as a single anchor (<= 8% of slide area); group with whitespace and subtle rules rather than stacked boxes or gradients."
+      "nameCn": "每页只突出一个重点",
+      "nameEn": "Emphasize one point per page",
+      "ruleCn": "用留白、对齐和细线分组，避免堆叠卡片或添加装饰性渐变。用一处品红强调重点，面积不超过演示稿单页的 8%。",
+      "ruleEn": "Group related content with alignment, spacing and fine lines. Use magenta for a single point of emphasis and keep it within 8% of each slide. Avoid stacked frames and decorative gradients."
     },
     {
       "id": "real-over-synthetic",
-      "nameCn": "实拍优先，拒绝伪造",
-      "nameEn": "Real Photography Over Synthetic",
-      "ruleCn": "产品和人物统一使用实物实拍并保留现场光影；不用 AI 生成或重绘产品与角色照片。",
-      "ruleEn": "Use authentic photographs of physical masks with natural ambient light; never AI-generate or repaint product imagery."
+      "nameCn": "使用实拍照片",
+      "nameEn": "Use real photographs",
+      "ruleCn": "拍摄人物和产品时，保留现场的光影。不用 AI 生成或重绘产品与角色照片。",
+      "ruleEn": "Preserve the light and surroundings when photographing people and products. Never use AI to generate or redraw product or character photos."
     },
     {
       "id": "precision-and-warmth",
-      "nameCn": "结构精准，表达温柔",
-      "nameEn": "Precise Structure, Gentle Voice",
-      "ruleCn": "直角几何、等宽数字、WCAG 达标对比度与可追溯数据构成专业骨架；文案保持清晰、克制、温柔、不夸大。",
-      "ruleEn": "Sharp 0 px geometry, tabular numerals, WCAG AA contrast, and verifiable data paired with clear, warm, non-exaggerated copy."
+      "nameCn": "让图文易读",
+      "nameEn": "Make text and graphics easy to read",
+      "ruleCn": "图表和色块用直角，表格和指标用等宽数字。对比度要符合 WCAG 要求，数据来源要可查。文案要清楚，语气温和，不夸大。",
+      "ruleEn": "Use square corners, tabular figures and sufficient contrast. Check that the data can be verified. Write clearly and warmly without exaggerating."
     }
   ],
   "brandArchitecture": {
@@ -720,7 +720,7 @@
     "darkBottom": "linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.72) 100%)",
     "darkLeft": "linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0) 100%)",
     "darkFull": "rgba(8, 8, 10, 0.56)",
-    "rule": "照片上叠放白字时，用暗色渐暗遮罩保证文字与下方实际背景对比度 ≥ 4.5:1；遮罩严禁覆盖人物面部。"
+    "rule": "照片上叠字时，按文字下方的实际背景检查对比度，普通文字至少为 4.5∶1。遮罩不能盖住人脸。现场演示优先把文字和照片分开排，不推荐用暗色渐变衔接。"
   },
   "spacing": {
     "scalePx": {
@@ -773,7 +773,9 @@
       "minPrintSizeMm": 15,
       "quietZoneModules": 4,
       "surface": "Light solid plate (#FFFFFF or #F2F2F4)",
-      "export": "Vector paths; mandatory scan test after PDF export"
+      "export": "Vector paths; mandatory scan test after PDF export",
+      "foreground": "Dark modules and finder patterns. Prefer black (#000000) or use ink (#0B0B0F).",
+      "allowInversion": false
     }
   },
   "accessibility": {
@@ -789,13 +791,13 @@
   "acceptanceChecklist": [
     "Brand naming: 偶域 KIGLAND on first CN mention (then KIGLAND); always all-caps KIGLAND in EN.",
     "Theme & magenta: Dark default for decks, light default for long reports; magenta <= 8% area and <= 1 focal point per slide.",
-    "Contrast: Text >= 4.5:1 (white on #E0106A is 4.72:1); graphics/axes >= 3:1; photo overlays use scrim and never cover faces.",
+    "Text contrast ≥ 4.5:1 (white on #E0106A is 4.72:1). Key graphics and axes ≥ 3:1. Keep text and overlays off faces.",
     "Typography: Noto Sans SC + Outfit; CJK max weight 700; tabular-nums on tables/metrics; projection auto-shrink disabled.",
     "Geometry: Sharp 0 px corners on charts, tables, blocks, and body images (exceptions only for die-cut cards R4.9 mm and product pills).",
     "Brand marks: Original SVG used proportionally; clear space >= H/4; single-color crafts use *-mono-*.svg; co-branding uses 1 px divider with 0.5H gap.",
     "Photography: Real-world mask photos only (no AI generation/repainting); eyes near upper third; no text/marks over face.",
     "Charts & tables: <= 3 data series per chart; bars start at 0; distinguishable in grayscale; left-aligned text, right-aligned numbers, — for missing values.",
-    "Print prepress: Bleed 3 mm on cards/brochures, safe margin >= 4 mm, outlined vectors, QR >= 15 mm on light plate and scan-tested.",
+    "Cards and brochures have 3 mm bleed and a safe margin of at least 4 mm. Text is outlined. QR codes use dark modules on a solid light background, measure at least 15 mm per side, have a quiet zone of at least 4 modules on all sides and pass a phone scan test.",
     "Proofing & licensing: 100% physical proof printed from KIGLAND-print-test.pdf on final stock; CC BY 4.0 attribution and trademark limits respected."
   ],
   "interactive": {

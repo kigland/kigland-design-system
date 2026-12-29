@@ -1,4 +1,4 @@
-# KIGLAND Design System (v1.3.0)
+# KIGLAND Design System (v1.3.1)
 
 > Official public visual identity, W3C DTCG design token system (`@kigland/design-tokens`), shadcn/ui component registry, live Storybook, brand marks, typography, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 
@@ -32,7 +32,7 @@
 2. Theme & Accent: Dark default (`#08080A`) for decks, light default (`#F2F2F4`) for long reading reports. Brand magenta `#E0106A` <= 8% area and <= 1 focal point per view/slide. Never use `#E0106A` for small text on canvas (use `#FF6FA5` on dark, `#A50B4D` on light, `#FFFFFF` on `#E0106A` fill; hover `#C50D5D`, active `#A50B4D`).
 3. Typography: `Noto Sans SC` (CN, max weight 700) + `Outfit` (Latin/numerals, `tabular-nums` in tables/KPIs) + `JetBrains Mono` (code/SKUs).
 4. Geometry & Motion: Sharp `0px` corners on UI components, charts, tables, cards, and body images (pill exception only for product tags). Respect `prefers-reduced-motion` and `2px` focus rings.
-5. Photography: Real physical kigurumi mask photography only; never AI-generate or repaint product photos; never place text, marks, or scrims over faces.
+5. Photography: Use real mask photography. Never AI-generate or repaint product photos. Keep faces free of text, marks and scrims. On live slides, align the photo with the cover and place text on a separate solid background. For title emphasis, use white type on a magenta fill. Frame each mask individually to show the whole face.
 6. Brand Marks: Clear space >= H/4; use `*-mono-*.svg` for single-color crafts without transparency; use pure graphic mark (`logo-mark-white.svg` / `logo-mark-black.svg`) when a standalone icon is needed.
 7. Editing Sources: Edit `src/tokens/*.tokens.json` and `registry/kigland/**/*` only, then run `npm run build && npm run check`. Never hand-edit `tokens/*` or `public/r/*`.
 8. Licensing: Docs, schemas, tokens, registry code & Storybook code are CC BY 4.0; all marks, trademarks, and Remi photography are All Rights Reserved (`service@kig.land`).

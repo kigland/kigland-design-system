@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md) · [**Live Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn Registry](registry.json) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> Version `v1.3.0` · Released `2026-12-28` · Official public visual identity, W3C DTCG design tokens, shadcn/ui component registry, Storybook, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
+> Version `v1.3.1` · Updated `2026-12-29` · Official public visual identity, W3C DTCG design tokens, shadcn/ui component registry, Storybook, data visualization, and print delivery specification for KIGLAND (`偶域 KIGLAND`), operated by Suzhou Opendoll Tech Co., Ltd. (`OPENDOLL`, founded 2024).
 >
 > Quick links: [**Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/primitive.tokens.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
@@ -33,7 +33,7 @@ npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/theme.js
 npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.json https://kigland.github.io/kigland-design-system/r/table.json
 ```
 
-- **Framework-Agnostic Frontend Developers**: Install zero-dependency tokens directly (`npm install github:kigland/kigland-design-system#v1.3.0`) and import CSS / Tailwind v4 / shadcn bridge / typed ESM:
+- **Framework-Agnostic Frontend Developers**: Install zero-dependency tokens directly (`npm install github:kigland/kigland-design-system#v1.3.1`) and import CSS / Tailwind v4 / shadcn bridge / typed ESM:
 
 ```css
 @import "@kigland/design-tokens/css";
@@ -56,10 +56,10 @@ Read the KIGLAND Design System at https://github.com/kigland/kigland-design-syst
 
 When designing for a new medium or co-branded format not explicitly listed below, decide using these four principles:
 
-1. **Character First, Chrome Steps Back** — Real wearers and character expression carry the emotion; neutral canvases, crisp type, and quiet rules step back.
-2. **One Focal Point, Magenta Restraint** — Use brand magenta as a single anchor (<= 8% of slide area); group with whitespace and subtle rules rather than stacked boxes or gradients.
-3. **Real Photography Over Synthetic** — Use authentic photographs of physical masks with natural ambient light; never AI-generate or repaint product imagery.
-4. **Precise Structure, Gentle Voice** — Sharp 0 px geometry, tabular numerals, WCAG AA contrast, and verifiable data paired with clear, warm, non-exaggerated copy.
+1. **Keep the character in focus.** Use photographs of people wearing masks to show the character’s expression. Keep the background, type and lines simple.
+2. **Emphasize one point per page.** Group related content with alignment, spacing and fine lines. Use magenta for a single point of emphasis and keep it within 8% of each slide. Avoid stacked frames and decorative gradients.
+3. **Use real photographs.** Preserve the light and surroundings when photographing people and products. Never use AI to generate or redraw product or character photos.
+4. **Make text and graphics easy to read.** Use square corners, tabular figures and sufficient contrast. Check that the data can be verified. Write clearly and warmly without exaggerating.
 
 ## Themes & Color
 
@@ -81,7 +81,7 @@ Presentations default to the **dark theme**. Long-form reading reports default t
 
 **Use white text on magenta fills (`4.72:1` contrast).** Brand magenta `#E0106A` fails small-text contrast on both page canvases — use soft pink `#FF6FA5` for accent text on dark backgrounds and deep magenta `#A50B4D` on light backgrounds.
 
-Maintain at least **4.5:1** contrast for normal text and **3:1** for key graphics and axis lines. When overlaying white text on photography, apply a dark gradient scrim (`--kig-scrim-dark-bottom`: `rgba(8,8,10,0)` to `rgba(8,8,10,0.72)`, or `--kig-scrim-dark-left`: `0.78` to `0`) and **never cover the subject's face**.
+Maintain at least **4.5:1** contrast for normal text and **3:1** for key graphics and axis lines. Check text over photos against the actual background. For live presentations, place text on a solid panel beside the photo and avoid dark gradient blends.
 
 **Accessibility & Non-Color Redundancy**: Never rely on color alone to convey meaning. Pair chart colors and semantic states with solid vs. dashed lines, filled vs. hollow point shapes, or direct text labels so red-green colorblind readers and grayscale printouts remain legible. On the web, respect `prefers-color-scheme` when no explicit `data-theme` is set and honor `prefers-reduced-motion`.
 
@@ -146,10 +146,17 @@ Chart panels, bars, tables, color blocks, and inline body images default to **sh
 
 Use rounded corners only where physical craft or explicit UI layout requires them — such as die-cut business cards (`R4.9 mm`) and pill badges on product pages. Preserve original geometry on brand marks, data points, and portrait discs.
 
-### Iconography & QR Codes
+### Iconography
 
-- **Icons**: Design or select monochrome icons on a **`24 px` grid** with **`1.5–2 px` uniform stroke**, colored using `text.primary`, `text.secondary`, or `accent.text`. Do not mix outlined and filled icons in one group, and avoid multi-color gradients or 3D skeuomorphic icons.
-- **QR Codes**: Minimum print width **`15 mm`** with a quiet zone of at least **4 modules** on a clean light solid plate (`#FFFFFF` or `#F2F2F4`). Export as vector paths in print PDFs and scan-test every exported proof on a real phone.
+Design or select monochrome icons on a **`24 px` grid** with **`1.5–2 px` uniform stroke**, colored using `text.primary`, `text.secondary`, or `accent.text`. Do not mix outlined and filled icons in one group, and avoid multi-color gradients or 3D skeuomorphic icons.
+
+### QR Codes
+
+**Use dark modules for the entire code, including all three finder patterns.** Black on white is preferred. Ink (`#0B0B0F`) also works. Use a solid white (`#FFFFFF`) or light gray (`#F2F2F4`) background.
+
+On a dark page or a photograph, place the code on a solid white background. Do not invert the code or use light modules. Some scanners have trouble reading them.
+
+Leave a clear margin (quiet zone) of at least **4 modules** on every side. One module is the smallest square in the code. Print the code at least **`15 mm`** wide. Export it as vector paths in the print PDF and test the exported code at its final size with a phone.
 
 ## Brand Marks
 
@@ -249,37 +256,37 @@ Use **at most three data colors per chart**. When categories exceed three, fold 
 
 ### Chart Templates
 
-Select templates by the analytical question, or design custom views following the same palette and grid rules. All sample figures below are fictional placeholders; document methodology underneath estimated charts.
+Choose a chart to match the comparison, or design your own. All examples use fictional data. For estimates, you can note the method below the chart.
 
-- **What are the values across groups?** — Side-by-side KPI metrics
+Use **side-by-side metrics** to compare the same measure across groups, such as attendance at the morning, afternoon and evening sessions.
 
 ![Side-by-side KPI metrics](art/en/dataviz-metrics.png)
 
-- **How many items belong to each category?** — Unit / icon matrix
+An **icon array** groups a small number of items by category or status. Each icon here represents one camera.
 
 ![Unit icon matrix](art/en/dataviz-icons.png)
 
-- **How far apart are the options?** — Dot plot
+A **unit chart** uses dots to show quantities. Each filled dot represents five people, making it easy to compare the capacity of three possible schedules.
 
 ![Dot plot](art/en/dataviz-dots.png)
 
-- **How do totals and composition differ?** — Stacked horizontal bars
+**Stacked bars** show totals and their components. Each bar represents attendance at one session, split between advance bookings and walk-ins.
 
 ![Stacked bar chart](art/en/dataviz-composition.png)
 
-- **What share does one factor hold in each group?** — Small-multiple donut charts
+Use **side-by-side donut charts** to compare the share of one category across groups. The magenta arc shows the share of first-time participants. The center shows total attendance for each workshop.
 
 ![Small-multiple donut charts](art/en/dataviz-rings.png)
 
-- **How to show share alongside detail?** — Donut paired with bars or breakdown table
+A **donut chart** highlights one percentage. Pair it with **bars or a table** to show the counts and percentages for every option.
 
 ![Donut with breakdown](art/en/dataviz-breakdown.png)
 
-- **How do values evolve over time?** — Line chart
+A **line chart** shows change over time. Solid and dashed lines distinguish daily attendance at two editions of the event.
 
 ![Line chart](art/en/dataviz-trend.png)
 
-- **What are the lower and upper bounds per group?** — Range / dumbbell chart
+A **range chart** compares the limits of each group. Open dots mark the shortest waits, and filled dots mark the longest.
 
 ![Range comparison chart](art/en/dataviz-range.png)
 
@@ -291,8 +298,11 @@ Left-align text, right-align numbers, and align decimals along the decimal point
 
 ### Live Presentations
 
-![Projection slide example with Remi](art/en/talk.png)
-*Live projection example (`38 pt` heading, `22 pt` body) featuring official character Remi on stage.*
+![The example highlights “one point” in white on magenta with a gray footer and a separate portrait. Four mistakes follow: pink type alone, a dark gradient over the face, oversized number cards and cropped chins.](art/en/talk.png)
+
+<p align="center"><sub>This slide uses a 40 pt title, 24 pt body text and a 14 pt gray footer at the lower left.</sub></p>
+
+Align the photo edge across the cover and content slides. For emphasis, set just the key phrase in white on magenta. When showing masks side by side, frame each photo separately to keep the whole face visible.
 
 - Dedicate each slide to **one key takeaway**; leave detail for spoken narration. Keep key numbers and units at least as large as body text; citations may use `14 pt`.
 - Lay out slides at projection sizes and **disable auto-fit text shrinking** — tighten copy or split slides instead.
@@ -320,7 +330,7 @@ E-commerce product pages and exhibition backdrops below serve as reference examp
 | E-Commerce Product Page (Ref.) | 1440 px canvas width; hero image 1440 × 1440 px | — | sRGB; body text >= 42 px, 64 px left & right margins |
 | Exhibition Backdrop (Ref.) | Per booth construction drawing | Per fabricator spec | sRGB; export 70–150 dpi based on viewing distance |
 
-- Business cards and brochures use `3 mm` bleed on all sides. Outline text, marks, and QR codes as vectors in print PDFs; place QR codes on light surfaces and test-scan exported files.
+- Business cards and brochures use `3 mm` bleed on all sides. Outline text, marks, and QR codes as vectors in print PDFs. Use dark QR modules on a solid light background and test the exported files with a phone.
 - Embed the printer's requested CMYK ICC profile (e.g., `Coated FOGRA39` or `Japan Color 2001 Coated`) for print; use `sRGB` for screens. Use real photography — no AI generation or repainting.
 - Brochure fold creases sit at `71.25`, `142.5`, and `213.75 mm` from the left trim edge. Product hero shots may be masked cleanly in photo-editing software.
 
@@ -332,13 +342,13 @@ Run through these 10 checks before shipping any external presentation, report, p
 | --- | --- |
 | **1** | Brand naming: 偶域 KIGLAND on first CN mention (then KIGLAND); always all-caps KIGLAND in EN. |
 | **2** | Theme & magenta: Dark default for decks, light default for long reports; magenta <= 8% area and <= 1 focal point per slide. |
-| **3** | Contrast: Text >= 4.5:1 (white on #E0106A is 4.72:1); graphics/axes >= 3:1; photo overlays use scrim and never cover faces. |
+| **3** | Text contrast ≥ 4.5:1 (white on #E0106A is 4.72:1). Key graphics and axes ≥ 3:1. Keep text and overlays off faces. |
 | **4** | Typography: Noto Sans SC + Outfit; CJK max weight 700; tabular-nums on tables/metrics; projection auto-shrink disabled. |
 | **5** | Geometry: Sharp 0 px corners on charts, tables, blocks, and body images (exceptions only for die-cut cards R4.9 mm and product pills). |
 | **6** | Brand marks: Original SVG used proportionally; clear space >= H/4; single-color crafts use *-mono-*.svg; co-branding uses 1 px divider with 0.5H gap. |
 | **7** | Photography: Real-world mask photos only (no AI generation/repainting); eyes near upper third; no text/marks over face. |
 | **8** | Charts & tables: <= 3 data series per chart; bars start at 0; distinguishable in grayscale; left-aligned text, right-aligned numbers, — for missing values. |
-| **9** | Print prepress: Bleed 3 mm on cards/brochures, safe margin >= 4 mm, outlined vectors, QR >= 15 mm on light plate and scan-tested. |
+| **9** | Cards and brochures have 3 mm bleed and a safe margin of at least 4 mm. Text is outlined. QR codes use dark modules on a solid light background, measure at least 15 mm per side, have a quiet zone of at least 4 modules on all sides and pass a phone scan test. |
 | **10** | Proofing & licensing: 100% physical proof printed from KIGLAND-print-test.pdf on final stock; CC BY 4.0 attribution and trademark limits respected. |
 
 ## Design Tokens, License & Governance

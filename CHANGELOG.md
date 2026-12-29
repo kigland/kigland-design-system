@@ -7,6 +7,13 @@ This repository follows **Semantic Versioning (SemVer)**:
 - **`MINOR`** (`x.Y.0`): Additive tokens, brand marks, diagrams, or new guideline sections that remain backwards-compatible.
 - **`MAJOR`** (`X.0.0`): Renaming or removing existing tokens or official brand mark filenames (preceded by a deprecation notice).
 
+## [1.3.1] - 2026-12-29
+
+### Changed
+- Separated QR guidance from iconography and clarified that QR codes keep dark modules on a solid light background in both themes.
+- Rewrote the guidance for eight chart types and shortened the Chinese unit chart title.
+- Aligned the cover and live slide photos. Added four examples of common mistakes with title emphasis, gradients, number cards and portrait cropping. The underlying design values are unchanged.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

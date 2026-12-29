@@ -1,4 +1,4 @@
-// KIGLAND Design System v1.3.0 (2026-12-28) — TypeScript declarations
+// KIGLAND Design System v1.3.1 (2026-12-29) — TypeScript declarations
 // Compiled from src/tokens/; do not edit manually.
 
 export type ThemeName = 'light' | 'dark';
@@ -56,8 +56,8 @@ export interface TypographyRole {
 }
 
 export interface KiglandTokens {
-  readonly version: '1.3.0';
-  readonly released: '2026-12-28';
+  readonly version: '1.3.1';
+  readonly released: '2026-12-29';
   readonly themes: {
     readonly light: Readonly<Record<SemanticColorToken, string>>;
     readonly dark: Readonly<Record<SemanticColorToken, string>>;

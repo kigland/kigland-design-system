@@ -2,19 +2,19 @@
 
 [English](README.md) | **简体中文** · [**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [shadcn 组件库](registry.json) · [变更日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [`llms.txt`](llms.txt)
 
-> 版本 `v1.3.0` · 发布于 `2026-12-28` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
-> 快速入口：[**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
+> 版本 `v1.3.1` · 更新于 `2026-12-29` · 公开副本供外部合作方、设计师、前端与 AI Agent 直接读取。
+> 常用文件和链接　[**在线 Storybook**](https://kigland.github.io/kigland-design-system/) · [`registry.json`](registry.json) · [`src/tokens/`](src/tokens/$themes.json) · [`kigland.dtcg.tokens.json`](tokens/kigland.dtcg.tokens.json) · [`kigland.tokens.css`](tokens/kigland.tokens.css) · [`kigland.shadcn.css`](tokens/kigland.shadcn.css) · [`kigland.tailwind.css`](tokens/kigland.tailwind.css) · [`kigland.tokens.mjs`](tokens/kigland.tokens.mjs) · [`KIGLAND-logos.zip`](dist/KIGLAND-logos.zip)
 
-![banner.png](art/banner.png)
+![封面左侧是白色标题「品牌视觉规范」和灰色副标题「标志、配色、字体与影像」，右侧是 Remi 的现场照片。](art/banner.png)
 
 ## 使用说明
 
 | 项目 | 内容 |
 | --- | --- |
-| **说明** | 本指南是 偶域 KIGLAND 对外公开的视觉与物料规范，面向外部合作方、媒体与设计印前伙伴。<br/>涵盖主题、配色、字体、LOGO 标志、图像、演示文稿、数据呈现等规范。 |
-| **用途** | 覆盖：**演示稿、报告、图表、标志与印刷品**，暂不含软件 UX / UI / components |
-| **AI / Agent 使用** | **使用 Agent 翻新 / 优化设计时**，请使用下面 Prompt：<br/>见下方 Prompt 代码块 |
-| **文案要求** | 文案参照[《KIGLAND 中文文档的写作规范》](https://github.com/kigland/kigland-writing)，公开副本与附件托管在 [kigland-design-system](https://github.com/kigland/kigland-design-system)，外部读者以公开仓库为准。项目、印厂或合作方另有明确要求时，以其要求为准。 |
+| **说明** | 这份指南供偶域 KIGLAND 的合作方、媒体、设计师和印前人员使用。<br/>内容涵盖主题、配色、字体、标志、影像、演示稿和数据呈现。 |
+| **用途** | 适用于**演示稿、报告、图表、标志和印刷品**，暂不涉及软件的用户体验、界面设计和组件。 |
+| **AI / Agent 使用** | 请 Agent 重新排版报告时，可使用以下提示词。 |
+| **文案要求** | 文案参照[《KIGLAND 中文文档的写作规范》](https://github.com/kigland/kigland-writing)。公开副本和附件见 [kigland-design-system](https://github.com/kigland/kigland-design-system)。外部读者以公开仓库为准。项目、印厂或合作方另有明确要求时，以其要求为准。 |
 
 ```text
 阅读 https://github.com/kigland/kigland-design-system 中的《KIGLAND 设计系统》，把报告改成适合阅读的设计。统一标题层级、字号和间距。参考「常用图表模板」，按读者关心的问题重绘图表。保留原有数字、单位、统计口径、来源和结论。
@@ -22,15 +22,15 @@
 
 ### 设计原则
 
-遇到规范未列举的新载体或联名物料时，按以下四条原则判断：
+设计新物料或联名物料时，如果没有对应的规范，可参考以下四条原则。
 
-**1. 角色居中，版面退后。**真人佩戴与角色神态承载情绪；底色、字体和线条保持中性克制，不抢主体风头。
+**1. 突出角色。**用真人佩戴头壳的照片表现角色的神态。底色、字体和线条尽量简洁，让读者先看到角色。
 
-**2. 一页一重点，克制用品红。**品红只作单一视觉锚点（演示稿面积 ≤ 8%）；用留白与细线分组，少堆边框与渐变。
+**2. 每页只突出一个重点。**用留白和细线分组，少用边框和渐变。用一处品红强调重点，面积不超过演示稿单页的 8%。
 
-**3. 实拍优先，拒绝伪造。**产品与人物统一用实物实拍并保留现场光影；不用 AI 生成或重绘产品照片。
+**3. 使用实拍照片。**拍摄人物和产品时，保留现场的光影。不用 AI 生成或重绘产品照片。
 
-**4. 结构精准，表达温柔。**直角几何、等宽数字与达标对比度构成骨架；文案清晰、克制、温柔、不夸大。
+**4. 让图文易读。**图表和色块用直角，表格和指标用等宽数字。文字和图形与背景的对比度要达标。文案要清楚，语气温和，不夸大。
 
 ## 主题与配色
 
@@ -52,9 +52,9 @@
 
 **品红色块上用白字，对比度为 4.72∶1。**品牌色 #E0106A 用于小字时，在两种页面背景上的对比度都不足。强调文字在暗底上用浅粉，在亮底上用深品红。
 
-普通文字与背景的对比度至少为 4.5∶1，关键图形和线条至少为 3∶1。照片上叠白字时，底部或左侧加暗色渐暗遮罩（rgba(8,8,10,0) 至 0.72–0.78），遮罩不盖面部。
+普通文字与背景的对比度至少为 4.5∶1，关键图形和线条至少为 3∶1。照片上叠字时，按文字下方的实际背景检查对比度。现场演示建议把文字放在纯色区，不推荐用暗色渐变衔接照片。
 
-不仅靠颜色区分信息。图表和状态提示同时配合实线/虚线、实心/空心点形或文字标签，让红绿色盲读者和黑白打印件同样可读。
+除了颜色，图表和状态提示还要用线型、标记或文字区分信息。例如，用实线和虚线、实心点和空心点区分两组数据。这样，红绿色盲读者也能读懂图表，黑白打印后也能区分各组。
 
 ### 底色与状态色
 
@@ -111,11 +111,17 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 圆角仅用于有明确工艺或版式要求的物料，如名片裁切（R4.9 mm）和商品页的胶囊标签。标志、数据圆点和人像圆盘保留原形。
 
-### 图标与二维码
+### 图标
 
 功能与数据图标基于 24 px 网格，统一用 1.5–2 px 单色描边（取 text.primary、text.secondary 或 accent.text）；同组不混用描边与实心，不用多彩渐变或拟物立体图标。
 
-印刷二维码边长不小于 15 mm，四周留至少 4 个模块静区，放在浅色实底（#FFFFFF 或 #F2F2F4）上；导出 PDF 转为矢量路径后，用真机扫码验证。
+### 二维码
+
+**二维码的码点和三个定位方块必须用深色**，首选黑码白底。码点也可用墨色（#0B0B0F），背景用纯白（#FFFFFF）或浅灰（#F2F2F4）实底。
+
+在深色页面或照片上，给二维码单独加白底。不要反白或使用亮色码点，以免部分设备无法识别。
+
+四周各留至少 4 个模块宽的空白（静区）。一个模块是二维码中最小的方格。印刷时二维码边长不小于 15 mm。送印 PDF 中的二维码转为矢量路径，导出后用手机按成品尺寸试扫。
 
 ## 标志
 
@@ -156,7 +162,7 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 标志四周留白至少为标志高度的 1/4。高 48 px 时，至少留 12 px。
 
-在屏幕上，图形标建议至少宽 40 px，横标和公司署名 144 px，商品页组合标 160 px。
+在屏幕上显示标志时，建议图形标至少宽 40 px，横标和公司署名至少宽 144 px，商品页组合标至少宽 160 px。
 
 ![clearance.png](art/clearance.png)
 
@@ -170,7 +176,7 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 ### 品牌架构与联合署名
 
-偶域 KIGLAND、KIG.LAND、开源人形 OPENDOLL 与官方角色 Remi 分工明确，按场景对应使用，不混写。
+品牌名、域名、公司署名和角色名各有用途，按下表选用，不要混用。
 
 | 品牌层级 | 定位 | 使用边界 |
 | --- | --- | --- |
@@ -203,7 +209,9 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 ![series.png](art/series.png)
 
-单图最多用三种数据色，分类超过三组时合并次要项为「其他」，或拆成并列小图。同组数据跨图保持配色、线型和标记一致。强调折线用 chart.focus，柱条用 accent.fill，文字用 accent.text。chart.axis 只画坐标轴线，刻度文字改用 text.primary 或 text.muted。柱条从零起画，黑白打印也应能区分各组。
+每张图最多用三种数据色。类别超过三组时，把次要项合并为「其他」，或拆成并列的小图。同一组数据在不同图中要用相同的颜色、线型和标记。
+
+重点折线用 chart.focus，柱条用 accent.fill，强调文字用 accent.text。坐标轴线用 chart.axis，刻度文字用 text.primary 或 text.muted。柱条从零起画，黑白打印时也要能区分各组。
 
 | 用途 | 暗色 | 亮色 | 颜色变量 |
 | --- | --- | --- | --- |
@@ -215,37 +223,37 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 ### 常用图表模板
 
-模板可按需选用，也可自行设计。数据均为虚构。估算时可在图下注明方法。
+可按比较的内容选用以下图表，也可以自行设计。示例数据均为虚构。使用估算值时，可在图下注明估算方法。
 
-各组数值是多少？ **并列指标**
+用**并列指标**比较各组的同一项数据，例如不同场次的到场人数。
 
 ![dataviz-metrics.png](art/dataviz-metrics.png)
 
-每类有几件？ **图标阵列**
+物品较少时，可以用**图标阵列**按类别或状态分组。图中每个图标代表一台相机。
 
 ![dataviz-icons.png](art/dataviz-icons.png)
 
-各方案相差多少？ **点阵图**
+用**点阵图**比较三种方案下的接待人数。每个实心点代表 5 人。
 
-![dataviz-dots.png](art/dataviz-dots.png)
+![合影区每日可接待人数。三种方案分别可接待 100、140 和 200 人，数据均为虚构。](art/dataviz-dots.png)
 
-总量和构成有何不同？ **堆叠条形图**
+**堆叠条形图**同时显示总量和构成。长条的总长度表示该场的到场人数，两段分别表示提前预约和现场报名的人数。
 
 ![dataviz-composition.png](art/dataviz-composition.png)
 
-同一项在各组占多少？ **并列环形图**
+**并列环形图**适合比较同一类别在各组中的占比。品红色圆弧表示新学员的占比，圆心标出每期的总人数。
 
 ![dataviz-rings.png](art/dataviz-rings.png)
 
-如何兼顾占比和明细？ **环形图配条形图或明细表**
+用**环形图**突出一项占比，再配上**条形图或明细表**，列出各项的人数和占比。
 
 ![dataviz-breakdown.png](art/dataviz-breakdown.png)
 
-数值随时间怎么变？ **折线图**
+**折线图**展示数据随时间的变化。图中用实线和虚线区分两届展会，便于比较每天的到场人数。
 
 ![dataviz-trend.png](art/dataviz-trend.png)
 
-各组上下限是多少？ **区间对比图**
+**区间对比图**适合比较各组的上下限。图中用空心点表示最短等候时间，实心点表示最长等候时间。
 
 ![dataviz-range.png](art/dataviz-range.png)
 
@@ -257,16 +265,19 @@ A4 报告正文左右各留 28 mm，每行约 40 字。上下留 18 mm，图表�
 
 ### 现场演示
 
-![投影示例（标题 38 pt，正文 22 pt）。图为活动现场的官方角色 Remi。](art/talk.png)
-*投影示例（标题 38 pt，正文 22 pt）。图为活动现场的官方角色 Remi。*
+![正例用白字配品红底突出「一个重点」，左下角是灰色页脚，右侧是 Remi 实拍。下方四个反例分别展示只改字色、渐变压暗人脸、数字卡片盖过标题和裁掉嘴与下巴。](art/talk.png)
 
-一页讲一个重点，细节留给讲者。关键数字和单位的字号不小于正文。出处等补充信息可用 14 pt。
+<p align="center"><sub>模板说明　标题 40 pt，正文 24 pt，左下角的灰色页脚 14 pt。</sub></p>
 
-按投影字号排版，关闭文本框自动缩小。文字放不下时，精简或拆页。
+封面和内容页的照片从同一位置开始。标题需要强调时，只给关键词加品红底，字用白色。并排展示头壳时，逐张调整取景，保留完整的脸。
 
-PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）或苹方（macOS），英文和数字可用 Arial。
+每页只讲一个重点，细节由讲者补充。关键数字和单位至少与正文一样大。来源等注释可用 14 pt。
 
-现场检查缺字、换行和溢出。在最后一排试读标题、正文、关键数字和单位。
+按现场投影的字号排版，关闭文本框的自动缩小功能。文字放不下时，精简内容或分成多页。
+
+制作 PPT 时，优先嵌入字体。如果缺少原字体，Windows 可试用微软雅黑，macOS 可试用苹方。英文和数字可用 Arial。
+
+现场播放时，检查有无缺字、换行不当或文字溢出。到最后一排试读标题、正文、关键数字和单位。
 
 ### 印刷品
 
@@ -292,7 +303,7 @@ PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）
 | 电商商品页（参考） | 画布宽 1440 px，主图 1440 × 1440 px | — | sRGB；正文不小于 42 px，左右各留 64 px |
 | 展会背板（参考） | 按搭建方图纸确定 | 按搭建方要求 | sRGB；按视距导出 70–150 dpi |
 
-名片和折页每边出血 3 mm。送印 PDF 中的文字、标志和二维码转为矢量路径。二维码用浅底，导出后扫码验证。
+名片和折页每边出血 3 mm。送印 PDF 中的文字、标志和二维码转为矢量路径。二维码用深色码点配浅色实底，导出后用手机试扫。
 
 印刷品按印厂要求嵌入 CMYK 色彩配置（如 Coated FOGRA39 或 Japan Color 2001 Coated）。屏幕物料用 sRGB。照片用实拍，不用 AI 生成或重绘。
 
@@ -300,30 +311,38 @@ PPT 优先嵌入字体。缺少原字体时，可试用微软雅黑（Windows）
 
 ### 交付前验收自检
 
-对外提交演示稿、报告、商品页或印刷稿前，按以下十项逐条核对：
+提交演示稿、报告、商品页或印刷稿前，请核对下表中的十项要求。
 
 | 检查项 | 验收标准 |
 | --- | --- |
 | **1. 品牌称呼** | 中文首提写「偶域 KIGLAND」，后文写「KIGLAND」；英文全大写。 |
 | **2. 主题与品红** | 演示稿默认暗色，长报告默认亮色；单页品红不超过 8%，最多突出一处。 |
-| **3. 对比度与遮罩** | 正文 ≥ 4.5∶1，关键图形 ≥ 3∶1；照片叠白字加渐暗遮罩，不压面部。 |
+| **3. 对比度与遮罩** | 正文 ≥ 4.5∶1，关键图形 ≥ 3∶1。文字和遮罩不压住人脸。 |
 | **4. 字体与数字** | 用 Noto Sans SC + Outfit；中文最粗 700；表格和指标开等宽数字。 |
 | **5. 直角几何** | 图表、表格、色块和正文配图用直角；名片 R4.9 mm 与商品胶囊除外。 |
 | **6. 标志与联名** | 原件等比缩放，留白 ≥ H/4；单色工艺用 mono 标；联名竖线各留 0.5H。 |
 | **7. 实拍影像** | 用真实佩戴实拍，不用 AI 生成或重绘；眼睛在上方 1/3，图文不遮脸。 |
 | **8. 图表与表格** | 单图 ≤ 3 色，柱条从零起画，黑白可辨；文字左对齐，数字右对齐。 |
-| **9. 印前与二维码** | 名片折页出血 3 mm，安全距 ≥ 4 mm，文字转曲；二维码 ≥ 15 mm 且扫码通过。 |
+| **9. 印前与二维码** | 名片和折页每边出血 3 mm，安全距 ≥ 4 mm，文字转曲。二维码用深色码点配浅色实底，边长 ≥ 15 mm，四周静区 ≥ 4 个模块，手机扫码通过。 |
 | **10. 打样与授权** | 送印前按 100% 打印校样签样；遵守 CC BY 4.0 署名与商标范围。 |
 
 ## 设计变量与下载
 
-设计变量（Design Token）是颜色、字号等数值的名称。附件含规范参数与选图建议，供设计工具、前端与 Agent 读取。
+设计变量（Design Token）是颜色、字号等数值的名称。附件列出这些参数和图表选用建议，供设计工具、前端开发人员和 Agent 使用。
 
 本文档与设计变量采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可，可署名引用。标志与商标保留所有权利，仅限按本规范用于报道、合作与约定场景；未经书面授权，不得用于商业售卖或暗示官方背书。
 
-v1.3.0（2026-12-28），设计变量文件 [`kigland.tokens.json`](tokens/kigland.tokens.json)，公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供在线 [Storybook](https://kigland.github.io/kigland-design-system/) 与 shadcn Registry（`npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/all.json`）、完整分层 W3C DTCG 源文件（`src/tokens/` + `$themes.json`）、零依赖编译器、CSS/Tailwind v4/shadcn 桥接、ESM/CJS/TypeScript（`@kigland/design-tokens`）、`.pen` 变量映射与 `llms.txt`。品牌授权、官方图库与合作咨询联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
+v1.3.1（2026-12-29）　[下载设计变量文件 `kigland.tokens.json`](tokens/kigland.tokens.json)
+
+公开仓库 [kigland-design-system](https://github.com/kigland/kigland-design-system) 提供分层的 W3C DTCG 源文件（`src/tokens/` 与 `$themes.json`），以及 CSS、Tailwind v4 和 shadcn 的样式文件。`@kigland/design-tokens` 支持 ESM、CJS 和 TypeScript。仓库还提供 `.pen` 变量映射和 `llms.txt`。
+
+可在 [Storybook](https://kigland.github.io/kigland-design-system/) 预览组件，通过 shadcn/ui 组件注册表安装（`npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/all.json`）。
+
+如需品牌授权、官方图库或洽谈合作，请联系 [service@kig.land](mailto:service@kig.land)（[www.kig.land](https://www.kig.land)）。
 
 ### 更新记录
+
+v1.3.1（2026-12-29）改写八种图表的选用说明，简化点阵图标题。对齐封面和现场演示的图文位置，补充标题强调、渐变、数字卡片和人像裁切的正误对照。将二维码单列一节，明确要求深色码点配浅色实底。
 
 v1.3.0（2026-12-28）新增 shadcn/ui 组件注册表与在线 Storybook（GitHub Pages）：`scripts/build_tokens.py` 自动编译 `tokens/kigland.shadcn.css` 将 KIGLAND Token 桥接到标准 shadcn 变量；新增 `registry/kigland/` 源码与 `scripts/build_registry.py`（编译 `registry.json` 与 12 份 `public/r/*.json`，含 `theme`、`button`、`badge`、`card`、`alert`、`input`、`table`、`metric-card`、`scrim-card`、`report-layout` 与一键 `all`）；新增独立 `storybook/`（Storybook 11 + React 19 + Tailwind v4 + `addon-a11y` 零违规 + Light/Dark 切换）并自动部署至 GitHub Pages。
 
@@ -354,7 +373,7 @@ npx shadcn@latest add https://kigland.github.io/kigland-design-system/r/button.j
 
 **方式二：框架无关 Token 包（零运行时依赖）**
 
-可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.3.0`）或直接引用编译产物：
+可直接通过 GitHub 安装包（`npm install github:kigland/kigland-design-system#v1.3.1`）或直接引用编译产物：
 
 ```css
 @import "@kigland/design-tokens/css";

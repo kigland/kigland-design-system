@@ -121,7 +121,7 @@ def kebab(path: str) -> str:
 def compile_all() -> dict:
     pkg = load_json(ROOT / 'package.json')
     version = pkg['version']
-    released = '2026-12-28'
+    released = '2026-12-29'
     repo_url = 'https://github.com/kigland/kigland-design-system'
     license_url = 'https://creativecommons.org/licenses/by/4.0/'
 
